@@ -36,6 +36,9 @@ ROI_LABELS = _resolve("roi_labels")
 FBCNN = _resolve("fbcnn")
 
 def get_roi(row, path, h = 1024//4, w = 1024//4):
-    file_name = row.roi.split("-")[0]
+    try:
+        file_name = row["name"].split("-")[0]
+    except (AttributeError, KeyError):
+        file_name = row["roi"].split("-")[0]
     image = cv2.imread(f"{path}/{file_name}.png", cv2.IMREAD_GRAYSCALE)
     return image[row.y:row.y+h, row.x:row.x+w]

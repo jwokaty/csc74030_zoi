@@ -146,19 +146,20 @@ def chain_code_features(image):
     values = np.zeros(8) if sum(values) == 0 else values / sum(values)
     return {f"chain_code_{i}": v for i, v in enumerate(values)}
 
-def get_areas(image):
-    """image must be binary"""
-
-    #image = get_binary_image(image)
+def get_max_contour(image):
     if not is_binary(image):
         raise ValueError("Must be a binary image; use get_binary_image")
     contours, _ = cv2.findContours(image, cv2.RETR_EXTERNAL, 
                                     cv2.CHAIN_APPROX_SIMPLE)
-
     if len(contours) == 0:
         return 0, 0, 0
+    return max(contours, key=cv2.contourArea)
 
-    contour = max(contours, key=cv2.contourArea)
+
+def get_areas(image):
+    """image must be binary"""
+
+    contour = get_max_contour(image)
     area = cv2.contourArea(contour)
     convex_area = cv2.contourArea(cv2.convexHull(contour))
     perimeter = cv2.arcLength(contour, True)
