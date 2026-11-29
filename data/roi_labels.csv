@@ -1,4 +1,4 @@
-roi,label,antibiotic,diameter,y,x
+name,label,antibiotic,diameter,y,x
 4_37_1__denoised-y0-x0,resistant,am10,6,0,0
 4_37_1__denoised-y0-x1,susceptible,fep,27,0,256
 4_37_1__denoised-y0-x2,resistant,fox,14,0,512
