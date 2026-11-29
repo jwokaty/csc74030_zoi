@@ -3,6 +3,10 @@
 import numpy as np
 import cv2
 
+# Suggested by Claude Sonnet 5.5
+def is_binary(image):
+    values = np.unique(image)
+    return bool(len(values) <= 2 and (set(values.tolist()) <= {0, 1, 255} or image.dtype == bool))
 
 def glcm(image, directions=[0, 45, 90, 135], d=1):
     """Reduces to 16"""
@@ -65,7 +69,9 @@ def N(image, s):
 def box_count(image):
     """image: binary image"""
 
-    image = get_binary_image(image)
+    #image = get_binary_image(image)
+    if not is_binary(image):
+        raise ValueError("Must be a binary image; use get_binary_image")
     height, width = image.shape[:2]
     gcd = math.gcd(height, width)
 
@@ -95,7 +101,10 @@ def box_count_features(image):
     
 def get_chain_code(image):
     """image must be binary"""
-    image = get_binary_image(image)
+    #image = get_binary_image(image)
+    if not is_binary(image):
+        raise ValueError("Must be a binary image; use get_binary_image")
+
     contours, hierarchy = cv2.findContours(image, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
     canvas = cv2.cvtColor(image, cv2.COLOR_GRAY2BGR)
     return contours, cv2.drawContours(canvas, contours, -1, (0,255,0), 1)
@@ -140,24 +149,21 @@ def chain_code_features(image):
 def get_areas(image):
     """image must be binary"""
 
-    image = get_binary_image(image)
+    #image = get_binary_image(image)
+    if not is_binary(image):
+        raise ValueError("Must be a binary image; use get_binary_image")
     contours, _ = cv2.findContours(image, cv2.RETR_EXTERNAL, 
                                     cv2.CHAIN_APPROX_SIMPLE)
 
     if len(contours) == 0:
         return 0, 0, 0
 
-    num_of_contours = len(contours)
-    net_area = np.count_nonzero(image == 255)
-    convex_areas = np.zeros(num_of_contours)
-    perimeters = np.zeros(num_of_contours)
+    contour = max(contours, key=cv2.contourArea)
+    area = cv2.contourArea(contour)
+    convex_area = cv2.contourArea(cv2.convexHull(contour))
+    perimeter = cv2.arcLength(contour, True)
 
-    for i in range(len(contours)):
-        hull = cv2.convexHull(contours[i])
-        convex_areas[i] = cv2.contourArea(hull)
-        perimeters[i] = cv2.arcLength(hull, closed=True)
-
-    return net_area, np.mean(convex_areas), np.mean(perimeters)
+    return area, convex_area, perimeter
 
 def areas_features(image):
     net_area, convex_area, perimeter = get_areas(image)
