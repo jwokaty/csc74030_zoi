@@ -143,10 +143,123 @@ We also use min-max normalization on the features:$$\frac{X - X_{\min}}{X_{\max}
 ## 7. Classification and Inference (45 points)
 
 ::: {style="font-size: 0.65em;"}
+62.4% of our ROIs are susceptible, so always answering "susceptible" scores 62.4%. Every accuracy below is read against that.
 
+All 16 ROIs on a plate share illumination and scanner pass, so we group by plate with `GroupKFold(n_splits=5)`. Otherwise a model can score well by recognizing the plate rather than the zone.
+
+We report macro-F1 too, since `intermediate` is 2.6% of the data.
 :::
 
-![](images10/)
+------------------------------------------------------------------------
+
+## 7. Classification and Inference (45 points)
+
+::: {style="font-size: 0.6em;"}
+| model | accuracy | macro-F1 |
+|-------------------------------|------------|------------|
+| majority-class baseline | 0.624 | 0.256 |
+| LinearSVC, balanced | 0.831 | 0.599 |
+| LinearSVC, unweighted | 0.846 | 0.592 |
+| LogisticRegression, balanced | 0.817 | **0.602** |
+| LogisticRegression, unweighted | **0.847** | 0.589 |
+
+Dropping the class weights buys 3 accuracy points and costs macro-F1. `intermediate` reaches only 0.20 recall.
+:::
+
+![](images10/classification.png){fig-align="center"}
+
+------------------------------------------------------------------------
+
+## 7. Do our distortions hurt? (45 points)
+
+::: {style="font-size: 0.65em;"}
+| group | n | accuracy | own baseline | lift |
+|---------------|----------|---------------|---------------|---------------|
+| undistorted | 2612 | 0.820 | 0.633 | **+18.7** |
+| distorted | 576 | 0.806 | 0.583 | **+22.3** |
+
+The two groups have different class balance, so we score each against its own baseline. The distorted plates gain more, not less. Our preprocessing holds up.
+:::
+
+------------------------------------------------------------------------
+
+## 7. Which features earn their place (45 points)
+
+::: {style="font-size: 0.6em;"}
+| family | columns | accuracy | macro-F1 |
+|-------------------|-------------|-------------|-------------|
+| Haralick | 5 | 0.469 | 0.393 |
+| chain code | 8 | 0.508 | 0.410 |
+| area, convex area, perimeter | 3 | 0.614 | 0.463 |
+| box counting | 1 | 0.636 | 0.464 |
+| LBP | 256 | 0.797 | 0.585 |
+| **all six** | **273** | **0.817** | **0.602** |
+| all except LBP | 17 | 0.639 | 0.520 |
+
+LBP is 256 of our 273 columns and earns them: removing it costs 17.8 points. Box counting gives the best return per column.
+:::
+
+![](images10/ablation.png){fig-align="center"}
+
+------------------------------------------------------------------------
+
+## 7. The ceiling this task has (45 points)
+
+::: {style="font-size: 0.6em;"}
+| drug | resistant | intermediate | susceptible |
+|----------------|----------------|----------------|----------------|
+| `mem` | 6-15 mm | 17-21 mm | 22-38 mm |
+| `caz` | 6-18 mm | 19-21 mm | 22-33 mm |
+| `cip` | 6-21 mm | 22-32 mm | 25-40 mm |
+| `fep` | 6-23 mm | 24-26 mm | 27-40 mm |
+
+Breakpoints are antibiotic-specific. A 20 mm zone is susceptible for `mem` and resistant for `fep`, and nothing in the pixels says which drug is on the disk. The diameter, however, is a property of the image.
+:::
+
+------------------------------------------------------------------------
+
+## 7. Predicting the diameter (45 points)
+
+::: {style="font-size: 0.65em;"}
+Ridge regression, same 273 features, same folds. Only the target changes.
+
+| | |
+|------------------------------------|------------------------------------|
+| mean absolute error | **3.01 mm** |
+| R-squared | **0.809** |
+| MAE from guessing the mean | 7.61 mm |
+:::
+
+![](images10/diameter.png){fig-align="center"}
+
+------------------------------------------------------------------------
+
+## 7. Two-stage inference (45 points)
+
+::: {style="font-size: 0.6em;"}
+Regress the diameter, then apply the breakpoint as a lookup. Both are fitted on training folds only.
+
+| | accuracy | macro-F1 |
+|------------------------------------|----------------|----------------|
+| direct classification | 0.817 | 0.602 |
+| two-stage: regress then look up | **0.854** | **0.660** |
+| the same lookup on TRUE diameters | **0.984** | **0.916** |
+
+Two-stage wins on both metrics, and `intermediate` recall rises from 0.20 to 0.43. The last row is an oracle: a perfect diameter would reach 98.4%, so the task reduces to measuring a diameter.
+:::
+
+------------------------------------------------------------------------
+
+## Conclusion
+
+::: {style="font-size: 0.65em;"}
+-   0.854 accuracy and 0.660 macro-F1 against a 0.624 baseline, with whole plates held out.
+-   Our preprocessing is robust to the distortions from section 1.
+-   LBP carries the signal, worth 17.8 points. Box counting gives the most per column.
+-   We recommend the two-stage system: measure the diameter, then look up the breakpoint. The clinical rule stays a table that can be updated without retraining.
+
+Limitations: labels come from SIRscan, not a clinician. A 256 px ROI covers about 28 mm, so roughly a quarter of zones are clipped. `intermediate` has 84 examples. Nothing is tuned.
+:::
 
 ------------------------------------------------------------------------
 
