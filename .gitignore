@@ -24,8 +24,8 @@ external/*
 !external/.gitkeep
 
 # Rendered slides
-slides/*
-!slides/.gitkeep
+#slides/*
+#!slides/.gitkeep
 
 # Personal path settings (copy config.local.example.toml)
 config.local.toml

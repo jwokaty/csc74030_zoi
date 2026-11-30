@@ -1,0 +1,167 @@
+---
+title: "csc74030 Homework 10"
+author: "Andres Wokaty and Tamoghna Chakraborty"
+format:
+  revealjs:
+    theme: default
+    smaller: true
+
+editor: visual
+---
+
+## Project
+
+### Background
+
+Gram negative bacteria, like E. coli, have a strong barrier that makes them resistant to antibiotics \[3\]. A common two-step process first evaluates the minimal inhibitory concentrations (MICs) that depict inhibition of bacterial growth and can be used to classify a specimen as susceptible (responsive to treatment) or resistant \[2\]. Resistance is confirmed via a secondary diagnostic \[2\]. Kirby-Baurer disk diffusion is a common method used to initially screen for resistance; however, "reading and interpretation" are difficult to reproduce \[2\].
+
+![](images10/plate.png){width="300"}
+
+::: {style="font-size: 0.4em;"}
+1.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
+:::
+
+------------------------------------------------------------------------
+
+### Abstract
+
+This project aims to develop a system to classify antibiotic resistance observed on agar plates depicting the minimal inhibitory concentrations (MICs) of bacteria to antibiotics labeled by discs. The system will employ computer vision techniques, such as enhancement, edge detection and object segmentation, to preprocess regions of interest of images taken by a SIRweb/SIRscan system. It will also use a pretrained CNN to analyze the MICs before classifying resistance as susceptible, intermediate, or resistant.
+
+------------------------------------------------------------------------
+
+### Significance
+
+-   The system has the potential to speed up and reduce costs related to evaluation.
+-   Using computer vision techniques with a pretrained CNN further evaluates the reliability of using machine learning for diagnostics.
+
+------------------------------------------------------------------------
+
+## Pipeline
+
+Our pipeline consists of data preparation, processing, generation of a dataset
+with artificially distorted regions of interest (ROI), preprocessing to reduce
+distortions
+
+![](images10/pipeline.png){fig-align="center"}
+
+------------------------------------------------------------------------
+
+## Dataset
+
+::: {style="font-size: 0.65em;"}
+We have 225 1024 x 1024 inoculated plates with 16 antibiotics disks that may have zones of inhibition (evidence that the bacteria is susceptible to the antibiotic). We divide each plate into 16 regions of interest (ROI). We drop ROIs labeled `not read`, which are less than the number of `intermediate`, and have a remainder of 3188 images. We have three classes of resistance: susceptible, resistant, and intermediate. The diameter class ranges from 6 to 42.
+
+| resistance   | count | \% label |
+|--------------|-------|----------|
+| susceptible  | 1989  | 61.4     |
+| resistant    | 1115  | 34.4     |
+| intermediate | 84    | 2.6      |
+:::
+
+![](images10/classes.png){fig-align="center"}
+
+------------------------------------------------------------------------
+
+## 1. Image Database (5)
+
+::: {style="font-size: 0.65em;"}
+We modify a set of whole slide images to simulate real world problems. We use 13 plates \* 16 roi = 208 rois with JPEG compression noise. We select all other images processed by FBCNN, a CNN to remove JPEG compression noise, as part of the high quality set. From the high quality set, we also brighten, darken, undo gamma correction, add gaussian noise, or add salt and pepper noise to an additional 23 plates \* 16 roi = 368 rois. Note: JPEG compression and Gaussian noise are difficult to detect at this scale by the eye.
+:::
+
+![](images10/distortions.png){fig-align="center"}
+
+------------------------------------------------------------------------
+
+## 2. Image filtering & enhancement (10)
+
+::: {style="font-size: 0.65em;"}
+We use adaptive local noise reduction to address salt and pepper noise. We also
+histogram equalization to improve contrast. However, we can see that the images
+are improved but still affected by distortions.
+:::
+
+![](images10/preprocessing1.png)
+
+------------------------------------------------------------------------
+
+## 2. Image filtering & enhancement (10)
+
+![](images10/preprocessing2.png)
+
+------------------------------------------------------------------------
+
+## 3. Image Segmentation (5)
+
+::: {style="font-size: 0.65em;"}
+We'll use a custom threshold function that uses 3 levels then combines the thresholds of the disk with the zone of inhibition. Note that our function not only struggles with salt and pepper noise but has difficult differentiating plate edges as in the top row and glare in the bottom row.
+:::
+
+![](images10/segmentation.png)
+
+------------------------------------------------------------------------
+
+## 4. Binary Object Feature Extraction (5)
+
+
+::: {style="font-size: 0.5em;"}
+We will use the segmented image to get the area, convex area, and perimeter.
+:::
+
+![](images10/geometric_features.png)
+
+------------------------------------------------------------------------
+
+## 5. Texture and Shape Feature Extraction (25)
+
+::: {style="font-size: 0.65em;"}
+We will add the following as features:
+
+-   Haralick energy
+-   Haralick entropy
+-   Haralick contrast
+-   Haralick max probability
+-   Haralick homogeneity
+-   box counting
+-   chain code
+-   Local Binary Pattern will also be added.
+
+For Haralick, we use 4 directions and d=1. For LBP, we do a simple version were we examine 8 neighbors.
+:::
+
+------------------------------------------------------------------------
+
+## 6. Feature Concatenation and Normalization (5 points)
+
+::: {style="font-size: 0.65em;"}
+We use all the features created in steps 5 and 6. Rather than using the resistance class labels, we'll try to predict the **diameter** of the zone of inhibition.
+
+We also use min-max normalization on the features:$$\frac{X - X_{\min}}{X_{\max} - X_{\min}}$$
+:::
+
+------------------------------------------------------------------------
+
+## 7. Classification and Inference (45 points)
+
+::: {style="font-size: 0.65em;"}
+
+:::
+
+![](images10/)
+
+------------------------------------------------------------------------
+
+## References
+
+::: smaller
+1.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. https://doi.org/10.5061/dryad.5dv41nsfj
+
+2.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms? Journal of Clinical Microbiology. https://doi.org/10.1128/jcm.00689-24
+
+3.  Lab Tests Guide. (2023). Gram positive vs gram negative bacteria. https://www.labtestsguide.com/gram-positive-vs-gram-negative-bacteria
+
+4.  FBCNN: Jiang, J., Zhang, K., and Timofte, R. "Towards Flexible Blind JPEG Artifacts Removal." ICCV 2021. Code: https://github.com/jiaxi-jiang/FBCNN (Apache License 2.0). The denoising code is adapted from main_test_fbcnn_gray.py.
+:::
+
+## AI Acknowledgement
+
+Claude Sonnet 5.5 was used clarify concepts, troubleshoot, and write code to display image results more beneficially for the presentation. I also asked it to create a diagram of the pipeline.
