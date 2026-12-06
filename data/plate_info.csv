@@ -1,0 +1,226 @@
+plate,species,no_mechanism,esbl,ampc,carbapenemase
+1_1_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+1_2_1__denoised,Klebsiella pneumoniae,TRUE,FALSE,FALSE,FALSE
+1_3_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+1_4_1__denoised,Klebsiella pneumoniae,TRUE,FALSE,FALSE,FALSE
+1_5_1__denoised,Proteus mirabilis,TRUE,FALSE,FALSE,FALSE
+1_6_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+1_7_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+1_8_1__denoised,Klebsiella oxytoca,TRUE,FALSE,FALSE,FALSE
+1_9_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+1_10_1__denoised,Klebsiella aerogenes,FALSE,FALSE,TRUE,FALSE
+2_1_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+2_2_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+2_3_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,FALSE,FALSE
+2_4_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+2_5_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+2_6_1__denoised,Proteus mirabilis,FALSE,TRUE,FALSE,FALSE
+2_7_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+2_8_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,FALSE,FALSE
+2_9_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+2_10_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+3_1_1__denoised,Klebsiella pneumoniae,TRUE,FALSE,FALSE,FALSE
+3_2_1__denoised,Enterobacter cloacae,FALSE,FALSE,TRUE,FALSE
+3_3_1__denoised,Klebsiella pneumoniae,TRUE,FALSE,FALSE,FALSE
+3_4_1__denoised,Enterobacter cloacae,FALSE,FALSE,TRUE,FALSE
+3_5_1__denoised,Citrobacter freundii,FALSE,FALSE,TRUE,FALSE
+3_6_1__denoised,Klebsiella pneumoniae,TRUE,FALSE,FALSE,FALSE
+3_7_1__denoised,Enterobacter cloacae,FALSE,FALSE,TRUE,FALSE
+3_8_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+3_9_1__denoised,Klebsiella pneumoniae,TRUE,FALSE,FALSE,FALSE
+3_10_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+3_11_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+3_12_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+3_13_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+3_14_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+3_15_1__denoised,Klebsiella pneumoniae,TRUE,FALSE,FALSE,FALSE
+3_16_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+3_17_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+3_18_1__denoised,Morganella morganii,FALSE,FALSE,TRUE,FALSE
+3_19_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+3_20_1__denoised,Klebsiella pneumoniae,TRUE,FALSE,FALSE,FALSE
+4_1_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_2_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_3_1__denoised,Morganella morganii,FALSE,FALSE,TRUE,FALSE
+4_4_1__denoised,Proteus mirabilis,TRUE,FALSE,FALSE,FALSE
+4_5_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_6_1__denoised,Klebsiella aerogenes,FALSE,FALSE,TRUE,FALSE
+4_7_1__denoised,Citrobacter freundii,FALSE,FALSE,TRUE,FALSE
+4_8_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_9_1__denoised,Klebsiella pneumoniae,TRUE,FALSE,FALSE,FALSE
+4_10_1__denoised,Klebsiella pneumoniae,TRUE,FALSE,FALSE,FALSE
+4_11_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_12_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_13_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_14_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_15_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_16_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_17_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_18_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_19_1__denoised,Proteus mirabilis,TRUE,FALSE,FALSE,FALSE
+4_20_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_21_1__denoised,Klebsiella oxytoca,TRUE,FALSE,FALSE,FALSE
+4_22_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_23_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_24_1__denoised,Serratia marcescens,FALSE,FALSE,TRUE,FALSE
+4_25_1__denoised,Klebsiella oxytoca,TRUE,FALSE,FALSE,FALSE
+4_26_1__denoised,Klebsiella pneumoniae,TRUE,FALSE,FALSE,FALSE
+4_27_1__denoised,Enterobacter cloacae-Komplex,FALSE,FALSE,TRUE,FALSE
+4_28_1__denoised,Klebsiella oxytoca,TRUE,FALSE,FALSE,FALSE
+4_29_1__denoised,Klebsiella oxytoca,TRUE,FALSE,FALSE,FALSE
+4_30_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_31_1__denoised,Proteus vulgaris,TRUE,FALSE,FALSE,FALSE
+4_32_1__denoised,Citrobacter freundii,FALSE,FALSE,TRUE,FALSE
+4_33_1__denoised,Klebsiella aerogenes,FALSE,FALSE,TRUE,FALSE
+4_34_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_35_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_36_1__denoised,Proteus mirabilis,TRUE,FALSE,FALSE,FALSE
+4_37_1__denoised,Serratia marcescens,FALSE,FALSE,TRUE,FALSE
+4_38_1__denoised,Serratia marcescens,FALSE,FALSE,TRUE,FALSE
+4_39_1__denoised,Enterobacter cloacae,FALSE,FALSE,TRUE,FALSE
+4_40_1__denoised,Enterobacter cloacae,FALSE,FALSE,TRUE,FALSE
+4_41_1__denoised,Serratia marcescens,FALSE,FALSE,TRUE,FALSE
+4_42_1__denoised,Klebsiella aerogenes,FALSE,FALSE,TRUE,FALSE
+4_43_1__denoised,Serratia marcescens,FALSE,FALSE,TRUE,FALSE
+4_44_1__denoised,Klebsiella aerogenes,FALSE,FALSE,TRUE,FALSE
+4_45_1__denoised,Serratia marcescens,FALSE,FALSE,TRUE,FALSE
+4_46_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_47_1__denoised,Morganella morganii,FALSE,FALSE,TRUE,FALSE
+4_48_1__denoised,Klebsiella pneumoniae,TRUE,FALSE,FALSE,FALSE
+4_49_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_50_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_51_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_52_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_53_1__denoised,Enterobacter cloacae-Komplex,FALSE,FALSE,TRUE,FALSE
+4_54_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_55_1__denoised,Proteus mirabilis,TRUE,FALSE,FALSE,FALSE
+4_56_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_57_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_58_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_59_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_60_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_61_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_62_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_63_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_64_1__denoised,Citrobacter koseri,TRUE,FALSE,FALSE,FALSE
+4_65_1__denoised,Proteus mirabilis,TRUE,FALSE,FALSE,FALSE
+4_66_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_67_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_68_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_69_1__denoised,Escherichia coli,TRUE,FALSE,FALSE,FALSE
+4_70_1__denoised,Klebsiella pneumoniae,TRUE,FALSE,FALSE,FALSE
+5_1_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+5_2_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+5_3_1__denoised,Enterobacter cloacae,FALSE,TRUE,TRUE,FALSE
+5_4_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+5_5_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+5_6_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+5_7_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,FALSE,FALSE
+5_8_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+5_9_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+5_10_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,FALSE,FALSE
+5_11_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,FALSE,FALSE
+5_12_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,FALSE,FALSE
+5_13_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,FALSE,FALSE
+5_14_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+5_15_1__denoised,Klebsiella oxytoca,FALSE,TRUE,TRUE,FALSE
+5_16_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+5_17_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+5_18_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+5_19_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+5_20_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_1_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,FALSE,FALSE
+6_2_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,FALSE,FALSE
+6_3_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,not applicable,FALSE
+6_4_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_5_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_6_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_7_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,FALSE,FALSE
+6_8_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_9_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_10_1__denoised,Proteus mirabilis,FALSE,TRUE,FALSE,FALSE
+6_11_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_12_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,FALSE,FALSE
+6_13_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,FALSE,FALSE
+6_14_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_15_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_16_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_17_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_18_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_19_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_20_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_21_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_22_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_23_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_24_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_25_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_26_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_27_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_28_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_29_1__denoised,Citrobacter koseri,FALSE,TRUE,FALSE,FALSE
+6_30_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_31_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_32_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_33_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_34_1__denoised,Enterobacter cloacae,FALSE,TRUE,TRUE,FALSE
+6_35_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_36_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,FALSE,FALSE
+6_37_1__denoised,Proteus mirabilis,FALSE,TRUE,FALSE,FALSE
+6_38_1__denoised,Proteus mirabilis,FALSE,TRUE,FALSE,FALSE
+6_39_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_40_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_41_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_42_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_43_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_44_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_45_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_46_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_47_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,FALSE,FALSE
+6_48_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_49_1__denoised,Enterobacter cloacae,FALSE,TRUE,TRUE,FALSE
+6_50_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_51_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_52_1__denoised,Escherichia coli,FALSE,TRUE,not applicable,FALSE
+6_53_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_54_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,FALSE,FALSE
+6_55_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_56_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_57_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_58_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_59_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_60_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_61_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_62_1__denoised,Escherichia coli,FALSE,TRUE,not applicable,FALSE
+6_63_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_64_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_65_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,FALSE,FALSE
+6_66_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_67_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_68_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_69_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+6_70_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,FALSE
+7_1_1__denoised,Escherichia coli,FALSE,TRUE,not applicable,TRUE
+7_2_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,not applicable,TRUE
+7_3_1__denoised,Escherichia coli,FALSE,TRUE,not applicable,TRUE
+7_4_1__denoised,Escherichia coli,FALSE,TRUE,not applicable,TRUE
+7_5_1__denoised,Acinetobacter baumannii,FALSE,not applicable,not applicable,TRUE
+7_6_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,not applicable,TRUE
+7_7_1__denoised,Klebsiella pneumoniae,FALSE,not tested,not applicable,TRUE
+7_8_1__denoised,Klebsiella pneumoniae,FALSE,FALSE,FALSE,TRUE
+7_9_1__denoised,Escherichia coli,?,not assessable,not assessable,FALSE
+7_10_1__denoised,Escherichia coli,FALSE,TRUE,FALSE,TRUE
+7_11_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,not applicable,TRUE
+7_12_1__denoised,Pseudomonas aeruginosa,FALSE,not applicable,not applicable,TRUE
+7_13_1__denoised,Acinetobacter baumannii,FALSE,not applicable,not applicable,TRUE
+7_14_1__denoised,Acinetobacter baumannii,FALSE,not applicable,not applicable,TRUE
+7_15_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,not applicable,FALSE
+7_16_1__denoised,Klebsiella pneumoniae,FALSE,FALSE,FALSE,TRUE
+7_17_1__denoised,Acinetobacter baumannii,FALSE,,not applicable,TRUE
+7_18_1__denoised,E. cloacae,FALSE,TRUE,TRUE,TRUE
+7_19_1__denoised,Klebsiella pneumoniae,FALSE,FALSE,not applicable,TRUE
+7_20_1__denoised,Klebsiella pneumoniae,FALSE,TRUE,TRUE,TRUE
+7_21_1__denoised,Escherichia coli,FALSE,TRUE,TRUE,TRUE
+7_22_1__denoised,Escherichia coli,FALSE,FALSE,not applicable,TRUE
+7_23_1__denoised,E. cloacae,FALSE,TRUE,TRUE,TRUE
+7_24_1__denoised,E. cloacae,FALSE,TRUE,TRUE,TRUE
+7_25_1__denoised,Escherichia coli,FALSE,FALSE,not applicable,TRUE
