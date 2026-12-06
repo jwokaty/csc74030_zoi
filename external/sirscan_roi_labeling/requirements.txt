@@ -1,0 +1,9 @@
+# Versions used when the scripts were checked (Python 3.12).
+# rapidocr-onnxruntime 1.4.4 does not install on Python 3.13.
+rapidocr-onnxruntime==1.4.4
+onnxruntime==1.32.0
+numpy==2.5.5
+scipy==1.18.1
+pillow==13.0.0
+pandas==3.1.2
+matplotlib==3.11.2

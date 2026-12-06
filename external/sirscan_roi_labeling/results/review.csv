@@ -1,0 +1,668 @@
+plate,roi,issue,details,status
+1_10_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+1_10_1,1_10_1__denoised-y0-x2,OCR confidence below 0.9,label 'FOX6' confidence 0.89,"written, please check"
+1_10_1,1_10_1__denoised-y2-x0,table digit re-read agrees with label,"first table read '220', crop re-read 22 (conf 1.00), label 22","written, please check"
+1_10_1,1_10_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.83,"written, please check"
+1_2_1,1_2_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.85,"written, please check"
+1_2_1,1_2_1__denoised-y1-x2,OCR confidence below 0.9,label 'CR026' confidence 0.90,"written, please check"
+1_2_1,1_2_1__denoised-y2-x0,table digit re-read agrees with label,"first table read '25 226 282024202422 20 14', crop re-read 24 (conf 1.00), label 24","written, please check"
+1_2_1,1_2_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.61,"written, please check"
+1_3_1,1_3_1__denoised-y0-x3,table digit re-read agrees with label,"first table read '22  30362626 24 2342017326 233222', crop re-read 34 (conf 1.00), label 34","written, please check"
+1_3_1,1_3_1__denoised-y0-x3,OCR confidence below 0.9,table row min confidence 0.60,"written, please check"
+1_4_1,1_4_1__denoised-y1-x3,table digit re-read agrees with label,"first table read '27 2202520223 26', crop re-read 20 (conf 1.00), label 20","written, please check"
+1_4_1,1_4_1__denoised-y1-x3,OCR confidence below 0.9,table row min confidence 0.73,"written, please check"
+1_4_1,1_4_1__denoised-y2-x1,OCR confidence below 0.9,table row min confidence 0.81,"written, please check"
+1_4_1,1_4_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.90,"written, please check"
+1_5_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+1_5_1,1_5_1__denoised-y1-x2,OCR confidence below 0.9,label 'CR038' confidence 0.90,"written, please check"
+1_5_1,1_5_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+1_5_1,1_5_1__denoised-y3-x3,table row paired by elimination,elimination (table text 'IXS'); candidate: susceptible sxt 28,needs review (placeholder left)
+1_5_1,1_5_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.86; candidate: susceptible sxt 28,needs review (placeholder left)
+1_6_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+1_6_1,1_6_1__denoised-y3-x2,diameter differs,"label 6, table 9 (crop re-read '6'); candidate: resistant pef 6",needs review (placeholder left)
+1_6_1,1_6_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.87; candidate: resistant pef 6,needs review (placeholder left)
+1_6_1,1_6_1__denoised-y3-x3,table row paired by elimination,elimination (table text 'IXS'); candidate: susceptible sxt 25,needs review (placeholder left)
+1_6_1,1_6_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.87; candidate: susceptible sxt 25,needs review (placeholder left)
+1_7_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+1_7_1,1_7_1__denoised-y0-x2,OCR confidence below 0.9,label 'FOX15' confidence 0.90,"written, please check"
+1_7_1,1_7_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+1_8_1,1_8_1__denoised-y2-x0,table digit re-read agrees with label,"first table read '26 23 30252619202212', crop re-read 26 (conf 1.00), label 26","written, please check"
+1_8_1,1_8_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.64,"written, please check"
+1_9_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+1_9_1,1_9_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.90,"written, please check"
+2_1_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+2_1_1,(plate),table rows,17 table rows found instead of 16,plate problem (all discs of this plate not written)
+2_1_1,2_1_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.86; candidate: resistant am10 6,needs review (placeholder left)
+2_1_1,2_1_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.73; candidate: resistant cpd 6,needs review (placeholder left)
+2_1_1,2_1_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.81; candidate: resistant pef 6,needs review (placeholder left)
+2_10_1,2_10_1__denoised-y2-x0,antibiotic not in current file,label text 'TCAZ19' read as 'TCAZ'; candidate: intermediate tcaz 19,needs review (placeholder left)
+2_10_1,2_10_1__denoised-y2-x0,table row paired by elimination,elimination (table text 'CAZ'); candidate: intermediate tcaz 19,needs review (placeholder left)
+2_10_1,2_10_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.69,"written, please check"
+2_2_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+2_2_1,(plate),table rows,17 table rows found instead of 16,plate problem (all discs of this plate not written)
+2_2_1,2_2_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.90; candidate: resistant cro 6,needs review (placeholder left)
+2_2_1,2_2_1__denoised-y1-x2,OCR confidence below 0.9,label 'CRO6' confidence 0.89; candidate: resistant cro 6,needs review (placeholder left)
+2_2_1,2_2_1__denoised-y3-x1,diameter differs,"label 6, table 9 (crop re-read '6'); candidate: resistant cip 6",needs review (placeholder left)
+2_2_1,2_2_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.67; candidate: resistant cip 6,needs review (placeholder left)
+2_2_1,2_2_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.82; candidate: resistant pef 6,needs review (placeholder left)
+2_3_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+2_3_1,(plate),table rows,17 table rows found instead of 16,plate problem (all discs of this plate not written)
+2_3_1,2_3_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.68; candidate: resistant am10 6,needs review (placeholder left)
+2_3_1,2_3_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.71; candidate: resistant sxt 6,needs review (placeholder left)
+2_4_1,2_4_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.79,"written, please check"
+2_4_1,2_4_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.82,"written, please check"
+2_5_1,2_5_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.73,"written, please check"
+2_6_1,2_6_1__denoised-y3-x3,antibiotic not in current file,label text 'GSXT6' read as 'GSXT'; candidate: resistant gsxt 6,needs review (placeholder left)
+2_6_1,2_6_1__denoised-y3-x3,table row paired by elimination,elimination (table text 'SXT'); candidate: resistant gsxt 6,needs review (placeholder left)
+2_6_1,2_6_1__denoised-y3-x3,OCR confidence below 0.9,label 'GSXT6' confidence 0.84; candidate: resistant gsxt 6,needs review (placeholder left)
+2_7_1,2_7_1__denoised-y1-x0,antibiotic not in current file,label text 'CCPD6' read as 'CCPD'; candidate: resistant ccpd 6,needs review (placeholder left)
+2_7_1,2_7_1__denoised-y1-x0,table row paired by elimination,elimination (table text 'CPD'); candidate: resistant ccpd 6,needs review (placeholder left)
+2_8_1,2_8_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.86,"written, please check"
+2_8_1,2_8_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.84,"written, please check"
+2_9_1,2_9_1__denoised-y1-x0,antibiotic not in current file,label text 'GCPD 10' read as 'GCPD'; candidate: resistant gcpd 10,needs review (placeholder left)
+2_9_1,2_9_1__denoised-y1-x0,table row paired by elimination,elimination (table text 'CPD'); candidate: resistant gcpd 10,needs review (placeholder left)
+2_9_1,2_9_1__denoised-y1-x0,OCR confidence below 0.9,label 'GCPD 10' confidence 0.84; candidate: resistant gcpd 10,needs review (placeholder left)
+2_9_1,2_9_1__denoised-y1-x1,table digit re-read agrees with label,"first table read '223', crop re-read 22 (conf 1.00), label 22","written, please check"
+2_9_1,2_9_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.77,"written, please check"
+2_9_1,2_9_1__denoised-y2-x2,table digit re-read agrees with label,"first table read '2', crop re-read 21 (conf 1.00), label 21","written, please check"
+2_9_1,2_9_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.62,"written, please check"
+3_1_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+3_1_1,(plate),table rows,17 table rows found instead of 16,plate problem (all discs of this plate not written)
+3_1_1,3_1_1__denoised-y0-x0,table digit re-read agrees with label,"first table read '25 27 2 2 2 122 22272', crop re-read 12 (conf 0.96), label 12; candidate: resistant am10 12",needs review (placeholder left)
+3_1_1,3_1_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.67; candidate: resistant am10 12,needs review (placeholder left)
+3_1_1,3_1_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.67; candidate: susceptible tob 20,needs review (placeholder left)
+3_10_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+3_10_1,3_10_1__denoised-y0-x2,OCR confidence below 0.9,label 'FOX22' confidence 0.90,"written, please check"
+3_10_1,3_10_1__denoised-y2-x0,table digit re-read agrees with label,"first table read '32226 23 283', crop re-read 26 (conf 1.00), label 26","written, please check"
+3_10_1,3_10_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.68,"written, please check"
+3_10_1,3_10_1__denoised-y2-x1,OCR confidence below 0.9,table row min confidence 0.84,"written, please check"
+3_10_1,3_10_1__denoised-y2-x3,table digit re-read agrees with label,"first table read '2', crop re-read 21 (conf 1.00), label 21","written, please check"
+3_10_1,3_10_1__denoised-y3-x3,table row paired by elimination,elimination (table text 'IXS'); candidate: susceptible sxt 28,needs review (placeholder left)
+3_10_1,3_10_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.80; candidate: susceptible sxt 28,needs review (placeholder left)
+3_11_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+3_11_1,3_11_1__denoised-y0-x2,OCR confidence below 0.9,label '3F0X27' confidence 0.82,"written, please check"
+3_11_1,3_11_1__denoised-y2-x1,table digit re-read agrees with label,"first table read '3 327 365', crop re-read 31 (conf 1.00), label 31","written, please check"
+3_11_1,3_11_1__denoised-y2-x1,OCR confidence below 0.9,table row min confidence 0.64,"written, please check"
+3_11_1,3_11_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.52,"written, please check"
+3_12_1,3_12_1__denoised-y2-x2,table digit re-read agrees with label,"first table read '2 20 2 3 25', crop re-read 21 (conf 1.00), label 21","written, please check"
+3_12_1,3_12_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.64,"written, please check"
+3_12_1,3_12_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+3_14_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+3_14_1,3_14_1__denoised-y0-x2,OCR confidence below 0.9,label 'F0X24' confidence 0.89,"written, please check"
+3_15_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+3_15_1,3_15_1__denoised-y0-x2,table digit re-read agrees with label,"first table read '23224222528', crop re-read 24 (conf 1.00), label 24","written, please check"
+3_15_1,3_15_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.73,"written, please check"
+3_15_1,3_15_1__denoised-y2-x1,table result not recognised,table text ''; candidate: not read ff 16,needs review (placeholder left)
+3_16_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+3_17_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+3_17_1,3_17_1__denoised-y0-x2,OCR confidence below 0.9,label 'F0X27' confidence 0.90,"written, please check"
+3_17_1,3_17_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.76,"written, please check"
+3_18_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+3_18_1,3_18_1__denoised-y0-x1,table digit re-read agrees with label,"first table read '3', crop re-read 31 (conf 1.00), label 31","written, please check"
+3_18_1,3_18_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.76,"written, please check"
+3_18_1,3_18_1__denoised-y3-x0,table digit re-read agrees with label,"first table read 'B', crop re-read 28 (conf 1.00), label 28","written, please check"
+3_18_1,3_18_1__denoised-y3-x0,OCR confidence below 0.9,table row min confidence 0.71,"written, please check"
+3_18_1,3_18_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.61,"written, please check"
+3_18_1,3_18_1__denoised-y3-x3,table row paired by elimination,elimination (table text 'IXS'); candidate: susceptible sxt 26,needs review (placeholder left)
+3_18_1,3_18_1__denoised-y3-x3,table digit re-read agrees with label,"first table read '2 28263 2 11', crop re-read 26 (conf 1.00), label 26; candidate: susceptible sxt 26",needs review (placeholder left)
+3_18_1,3_18_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.73; candidate: susceptible sxt 26,needs review (placeholder left)
+3_18_1,3_18_1__denoised-y3-x1,table digit re-read agrees with label,"first table read '3', crop re-read 30 (conf 1.00), label 30","written, please check"
+3_19_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+3_19_1,3_19_1__denoised-y3-x3,table row paired by elimination,elimination (table text 'IXS'); candidate: susceptible sxt 24,needs review (placeholder left)
+3_19_1,3_19_1__denoised-y3-x3,table digit re-read agrees with label,"first table read '20 21515242224 222203262', crop re-read 24 (conf 1.00), label 24; candidate: susceptible sxt 24",needs review (placeholder left)
+3_19_1,3_19_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.66; candidate: susceptible sxt 24,needs review (placeholder left)
+3_2_1,(plate),table rows,15 table rows found instead of 16,plate problem (all discs of this plate not written)
+3_2_1,3_2_1__denoised-y0-x2,missing table row,no table row matched 'FOX'; candidate: resistant fox 6,needs review (placeholder left)
+3_2_1,3_2_1__denoised-y0-x2,OCR confidence below 0.9,label 'F0X6' confidence 0.88; candidate: resistant fox 6,needs review (placeholder left)
+3_2_1,3_2_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.52; candidate: resistant am10 8,needs review (placeholder left)
+3_2_1,3_2_1__denoised-y1-x1,table digit re-read agrees with label,"first table read 'B', crop re-read 6 (conf 0.94), label 6; candidate: resistant amc 6",needs review (placeholder left)
+3_2_1,3_2_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.68; candidate: resistant amc 6,needs review (placeholder left)
+3_2_1,3_2_1__denoised-y3-x3,missing table row,no table row matched 'SXT'; candidate: susceptible sxt 29,needs review (placeholder left)
+3_4_1,3_4_1__denoised-y0-x0,diameter differs,"label 8, table 81 (crop re-read '81'); candidate: resistant am10 8",needs review (placeholder left)
+3_4_1,3_4_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.78; candidate: resistant am10 8,needs review (placeholder left)
+3_4_1,3_4_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.74,"written, please check"
+3_4_1,3_4_1__denoised-y2-x0,OCR confidence below 0.9,label '3CAZ25' confidence 0.89,"written, please check"
+3_5_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+3_5_1,3_5_1__denoised-y0-x2,table digit re-read agrees with label,"first table read '28 23 2 2 2 166 28 2925 23 2 3', crop re-read 6 (conf 0.95), label 6","written, please check"
+3_5_1,3_5_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.67,"written, please check"
+3_5_1,3_5_1__denoised-y0-x2,OCR confidence below 0.9,label 'F0X6' confidence 0.88,"written, please check"
+3_6_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+3_6_1,3_6_1__denoised-y2-x1,table digit re-read agrees with label,"first table read '23 28272620223023', crop re-read 20 (conf 1.00), label 20","written, please check"
+3_6_1,3_6_1__denoised-y2-x1,OCR confidence below 0.9,table row min confidence 0.56,"written, please check"
+3_8_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+3_8_1,3_8_1__denoised-y3-x0,manual row differs from screenshot,manual: susceptible ept 30; automatic: susceptible etp 30; table: susceptible 30,not overwritten; please edit manually
+3_9_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+3_9_1,(plate),disc count,17 disc labels found instead of 16,plate problem (all discs of this plate not written)
+4_1_1,4_1_1__denoised-y0-x3,table digit re-read agrees with label,"first table read '2 332728263032220362223 23', crop re-read 33 (conf 1.00), label 33","written, please check"
+4_1_1,4_1_1__denoised-y0-x3,OCR confidence below 0.9,table row min confidence 0.62,"written, please check"
+4_10_1,4_10_1__denoised-y2-x2,table digit re-read agrees with label,"first table read '1', crop re-read 11 (conf 1.00), label 11","written, please check"
+4_11_1,4_11_1__denoised-y0-x2,OCR confidence below 0.9,label 'FOX27' confidence 0.90,"written, please check"
+4_11_1,4_11_1__denoised-y2-x0,OCR confidence below 0.9,label '3CAZ26' confidence 0.88,"written, please check"
+4_11_1,4_11_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.70,"written, please check"
+4_12_1,4_12_1__denoised-y1-x3,table digit re-read agrees with label,"first table read '2952425242832', crop re-read 24 (conf 1.00), label 24","written, please check"
+4_12_1,4_12_1__denoised-y1-x3,OCR confidence below 0.9,table row min confidence 0.67,"written, please check"
+4_13_1,(plate),disc count,15 disc labels found instead of 16,plate problem (all discs of this plate not written)
+4_14_1,4_14_1__denoised-y0-x3,table digit re-read agrees with label,"first table read '21 44525 2262304426 2363030362', crop re-read 34 (conf 1.00), label 34","written, please check"
+4_14_1,4_14_1__denoised-y0-x3,OCR confidence below 0.9,table row min confidence 0.56,"written, please check"
+4_16_1,4_16_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.76,"written, please check"
+4_16_1,4_16_1__denoised-y1-x3,table digit re-read agrees with label,"first table read '25227', crop re-read 22 (conf 1.00), label 22","written, please check"
+4_16_1,4_16_1__denoised-y1-x3,OCR confidence below 0.9,table row min confidence 0.71,"written, please check"
+4_16_1,4_16_1__denoised-y2-x1,OCR confidence below 0.9,table row min confidence 0.69,"written, please check"
+4_17_1,4_17_1__denoised-y0-x2,table digit re-read agrees with label,"first table read '忆', crop re-read 24 (conf 1.00), label 24","written, please check"
+4_17_1,4_17_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+4_17_1,4_17_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.77,"written, please check"
+4_17_1,4_17_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.88,"written, please check"
+4_17_1,4_17_1__denoised-y3-x0,OCR confidence below 0.9,table row min confidence 0.66,"written, please check"
+4_18_1,4_18_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.89,"written, please check"
+4_18_1,4_18_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.82,"written, please check"
+4_2_1,4_2_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.86,"written, please check"
+4_2_1,4_2_1__denoised-y3-x2,table digit re-read agrees with label,"first table read '3', crop re-read 30 (conf 1.00), label 30","written, please check"
+4_2_1,4_2_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.84,"written, please check"
+4_2_1,4_2_1__denoised-y3-x3,table digit re-read agrees with label,"first table read '30 5272720305 23 17 327', crop re-read 30 (conf 1.00), label 30","written, please check"
+4_2_1,4_2_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.62,"written, please check"
+4_20_1,4_20_1__denoised-y0-x2,OCR confidence below 0.9,label 'FOX27' confidence 0.90,"written, please check"
+4_20_1,4_20_1__denoised-y3-x2,table digit re-read agrees with label,"first table read '30335', crop re-read 31 (conf 1.00), label 31","written, please check"
+4_20_1,4_20_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.60,"written, please check"
+4_22_1,(plate),disc count,15 disc labels found instead of 16,plate problem (all discs of this plate not written)
+4_23_1,4_23_1__denoised-y1-x0,table digit re-read agrees with label,"first table read '32635', crop re-read 26 (conf 1.00), label 26","written, please check"
+4_23_1,4_23_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.71,"written, please check"
+4_23_1,4_23_1__denoised-y2-x3,OCR confidence below 0.9,table row min confidence 0.71,"written, please check"
+4_24_1,4_24_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.88,"written, please check"
+4_24_1,4_24_1__denoised-y1-x1,diameter differs,"label 6, table 9 (crop re-read '6'); candidate: resistant amc 6",needs review (placeholder left)
+4_24_1,4_24_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.74; candidate: resistant amc 6,needs review (placeholder left)
+4_24_1,4_24_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.84,"written, please check"
+4_25_1,(plate),disc count,17 disc labels found instead of 16,plate problem (all discs of this plate not written)
+4_26_1,(plate),table rows,15 table rows found instead of 16,plate problem (all discs of this plate not written)
+4_26_1,4_26_1__denoised-y0-x2,missing table row,no table row matched 'FOX'; candidate: susceptible fox 22,needs review (placeholder left)
+4_26_1,4_26_1__denoised-y1-x3,OCR confidence below 0.9,table row min confidence 0.71; candidate: susceptible tpz 20,needs review (placeholder left)
+4_26_1,4_26_1__denoised-y1-x1,table digit re-read agrees with label,"first table read '2823', crop re-read 21 (conf 1.00), label 21; candidate: susceptible amc 21",needs review (placeholder left)
+4_26_1,4_26_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.89; candidate: susceptible amc 21,needs review (placeholder left)
+4_26_1,4_26_1__denoised-y3-x1,table digit re-read agrees with label,"first table read '272620', crop re-read 26 (conf 1.00), label 26; candidate: susceptible cip 26",needs review (placeholder left)
+4_26_1,4_26_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.84; candidate: susceptible cip 26,needs review (placeholder left)
+4_27_1,4_27_1__denoised-y1-x1,diameter differs,"label 6, table 9 (crop re-read '6'); candidate: resistant amc 6",needs review (placeholder left)
+4_27_1,4_27_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.89; candidate: resistant amc 6,needs review (placeholder left)
+4_28_1,4_28_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.83,"written, please check"
+4_29_1,4_29_1__denoised-y1-x1,table digit re-read agrees with label,"first table read '2232', crop re-read 22 (conf 1.00), label 22","written, please check"
+4_29_1,4_29_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.66,"written, please check"
+4_29_1,4_29_1__denoised-y1-x2,antibiotic not in current file,label text 'CCR028' read as 'CCR0'; candidate: susceptible ccr0 28,needs review (placeholder left)
+4_29_1,4_29_1__denoised-y1-x2,table row paired by elimination,elimination (table text 'CRO'); candidate: susceptible ccr0 28,needs review (placeholder left)
+4_29_1,4_29_1__denoised-y1-x2,OCR confidence below 0.9,label 'CCR028' confidence 0.89; candidate: susceptible ccr0 28,needs review (placeholder left)
+4_3_1,(plate),disc count,15 disc labels found instead of 16,plate problem (all discs of this plate not written)
+4_31_1,4_31_1__denoised-y0-x1,antibiotic not in current file,label text 'SFEP34' read as 'SFEP'; candidate: susceptible sfep 34,needs review (placeholder left)
+4_31_1,4_31_1__denoised-y0-x1,table row paired by elimination,elimination (table text 'FEP'); candidate: susceptible sfep 34,needs review (placeholder left)
+4_31_1,4_31_1__denoised-y0-x1,OCR confidence below 0.9,label 'SFEP34' confidence 0.86; candidate: susceptible sfep 34,needs review (placeholder left)
+4_31_1,4_31_1__denoised-y2-x1,table digit re-read agrees with label,"first table read '30 25 30 2 2 3022', crop re-read 22 (conf 1.00), label 22","written, please check"
+4_31_1,4_31_1__denoised-y2-x1,OCR confidence below 0.9,table row min confidence 0.60,"written, please check"
+4_31_1,4_31_1__denoised-y2-x3,table digit re-read agrees with label,"first table read '2', crop re-read 22 (conf 1.00), label 22","written, please check"
+4_32_1,4_32_1__denoised-y0-x2,diameter differs,"label 6, table 99 (crop re-read '6'); candidate: resistant fox 6",needs review (placeholder left)
+4_32_1,4_32_1__denoised-y0-x2,OCR confidence below 0.9,label 'FOX6' confidence 0.78; candidate: resistant fox 6,needs review (placeholder left)
+4_32_1,4_32_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.65,"written, please check"
+4_32_1,4_32_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.73,"written, please check"
+4_32_1,4_32_1__denoised-y3-x1,OCR confidence below 0.9,label '&CIP27' confidence 0.88,"written, please check"
+4_33_1,4_33_1__denoised-y0-x2,OCR confidence below 0.9,label 'F0X6' confidence 0.89,"written, please check"
+4_33_1,4_33_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+4_33_1,4_33_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.63,"written, please check"
+4_34_1,4_34_1__denoised-y1-x2,table digit re-read agrees with label,"first table read '27 22224225 2182621202322', crop re-read 29 (conf 1.00), label 29","written, please check"
+4_34_1,4_34_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.66,"written, please check"
+4_34_1,4_34_1__denoised-y3-x3,table row paired by elimination,elimination (table text 'IXS'); candidate: susceptible sxt 18,needs review (placeholder left)
+4_34_1,4_34_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.78; candidate: susceptible sxt 18,needs review (placeholder left)
+4_35_1,4_35_1__denoised-y1-x2,table digit re-read agrees with label,"first table read '8', crop re-read 28 (conf 1.00), label 28","written, please check"
+4_35_1,4_35_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.71,"written, please check"
+4_36_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+4_36_1,(plate),table rows,17 table rows found instead of 16,plate problem (all discs of this plate not written)
+4_36_1,4_36_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.85; candidate: resistant am10 6,needs review (placeholder left)
+4_36_1,4_36_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.90; candidate: resistant sxt 6,needs review (placeholder left)
+4_37_1,4_37_1__denoised-y2-x3,manual row differs from screenshot,manual: susceptible cn 10; automatic: susceptible cn 21; table: susceptible 21,not overwritten; please edit manually
+4_38_1,4_38_1__denoised-y2-x0,table digit re-read agrees with label,"first table read '29 2927217', crop re-read 27 (conf 1.00), label 27","written, please check"
+4_38_1,4_38_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.58,"written, please check"
+4_39_1,4_39_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.90,"written, please check"
+4_39_1,4_39_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.82,"written, please check"
+4_39_1,4_39_1__denoised-y2-x0,table digit re-read agrees with label,"first table read '222', crop re-read 21 (conf 1.00), label 21","written, please check"
+4_39_1,4_39_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.89,"written, please check"
+4_39_1,4_39_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.71,"written, please check"
+4_4_1,4_4_1__denoised-y0-x2,table digit re-read agrees with label,"first table read '纪妮', crop re-read 25 (conf 1.00), label 25","written, please check"
+4_4_1,4_4_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.52,"written, please check"
+4_4_1,4_4_1__denoised-y3-x2,table digit re-read agrees with label,"first table read 'E', crop re-read 29 (conf 1.00), label 29","written, please check"
+4_4_1,4_4_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.62,"written, please check"
+4_40_1,4_40_1__denoised-y0-x2,OCR confidence below 0.9,label 'FOX6' confidence 0.87,"written, please check"
+4_40_1,4_40_1__denoised-y0-x1,antibiotic not in current file,label text 'dFEP27' read as 'DFEP'; candidate: susceptible dfep 27,needs review (placeholder left)
+4_40_1,4_40_1__denoised-y0-x1,table row paired by elimination,elimination (table text 'FEP'); candidate: susceptible dfep 27,needs review (placeholder left)
+4_41_1,4_41_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+4_41_1,4_41_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.78,"written, please check"
+4_42_1,4_42_1__denoised-y0-x2,OCR confidence below 0.9,label 'FOX6' confidence 0.89,"written, please check"
+4_42_1,4_42_1__denoised-y1-x2,antibiotic not in current file,label text 'OCR024' read as 'OCR0'; candidate: intermediate ocr0 24,needs review (placeholder left)
+4_42_1,4_42_1__denoised-y1-x2,table row paired by elimination,elimination (table text 'CRO'); candidate: intermediate ocr0 24,needs review (placeholder left)
+4_42_1,4_42_1__denoised-y1-x2,OCR confidence below 0.9,label 'OCR024' confidence 0.87; candidate: intermediate ocr0 24,needs review (placeholder left)
+4_42_1,4_42_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.81,"written, please check"
+4_43_1,4_43_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.80,"written, please check"
+4_43_1,4_43_1__denoised-y2-x0,antibiotic not in current file,label text 'ICAZ24' read as 'ICAZ'; candidate: susceptible icaz 24,needs review (placeholder left)
+4_43_1,4_43_1__denoised-y2-x0,table row paired by elimination,elimination (table text 'CAZ'); candidate: susceptible icaz 24,needs review (placeholder left)
+4_43_1,4_43_1__denoised-y2-x0,table digit re-read agrees with label,"first table read '忆', crop re-read 24 (conf 0.99), label 24; candidate: susceptible icaz 24",needs review (placeholder left)
+4_43_1,4_43_1__denoised-y2-x0,OCR confidence below 0.9,label 'ICAZ24' confidence 0.89; candidate: susceptible icaz 24,needs review (placeholder left)
+4_43_1,4_43_1__denoised-y3-x1,table digit re-read agrees with label,"first table read '25 26  30 20 2', crop re-read 30 (conf 1.00), label 30","written, please check"
+4_43_1,4_43_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.62,"written, please check"
+4_44_1,4_44_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.86,"written, please check"
+4_44_1,4_44_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.81,"written, please check"
+4_45_1,(plate),disc count,15 disc labels found instead of 16,plate problem (all discs of this plate not written)
+4_46_1,4_46_1__denoised-y0-x0,table digit re-read agrees with label,"first table read '2', crop re-read 21 (conf 1.00), label 21","written, please check"
+4_46_1,4_46_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+4_46_1,4_46_1__denoised-y1-x2,table digit re-read agrees with label,"first table read '3', crop re-read 33 (conf 1.00), label 33","written, please check"
+4_46_1,4_46_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.63,"written, please check"
+4_46_1,4_46_1__denoised-y3-x0,table digit re-read agrees with label,"first table read '24 25530232', crop re-read 35 (conf 1.00), label 35","written, please check"
+4_46_1,4_46_1__denoised-y3-x0,OCR confidence below 0.9,table row min confidence 0.66,"written, please check"
+4_46_1,4_46_1__denoised-y3-x3,antibiotic not in current file,label text '9XS7' read as 'XS'; candidate: resistant xs 7,needs review (placeholder left)
+4_46_1,4_46_1__denoised-y3-x3,table row paired by elimination,elimination (table text 'SXT'); candidate: resistant xs 7,needs review (placeholder left)
+4_46_1,4_46_1__denoised-y3-x3,diameter differs,"label 7, table 6 (crop re-read '6'); candidate: resistant xs 7",needs review (placeholder left)
+4_46_1,4_46_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.85; candidate: resistant xs 7,needs review (placeholder left)
+4_46_1,4_46_1__denoised-y3-x3,OCR confidence below 0.9,label '9XS7' confidence 0.66; candidate: resistant xs 7,needs review (placeholder left)
+4_47_1,4_47_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.74,"written, please check"
+4_48_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+4_48_1,(plate),disc count,14 disc labels found instead of 16,plate problem (all discs of this plate not written)
+4_48_1,(plate),table rows,2 table rows found instead of 16,plate problem (all discs of this plate not written)
+4_49_1,4_49_1__denoised-y1-x2,OCR confidence below 0.9,label 'CRO32' confidence 0.90,"written, please check"
+4_49_1,4_49_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.85,"written, please check"
+4_49_1,4_49_1__denoised-y3-x2,diameter differs,"label 6, table 9 (crop re-read '6'); candidate: resistant pef 6",needs review (placeholder left)
+4_5_1,4_5_1__denoised-y1-x2,OCR confidence below 0.9,label 'CR035' confidence 0.90,"written, please check"
+4_50_1,4_50_1__denoised-y0-x3,table digit re-read agrees with label,"first table read '2 33272725273 217 33652524', crop re-read 33 (conf 1.00), label 33","written, please check"
+4_50_1,4_50_1__denoised-y0-x3,OCR confidence below 0.9,table row min confidence 0.60,"written, please check"
+4_51_1,4_51_1__denoised-y1-x2,table digit re-read agrees with label,"first table read '3', crop re-read 31 (conf 1.00), label 31","written, please check"
+4_53_1,4_53_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.89,"written, please check"
+4_53_1,4_53_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.82,"written, please check"
+4_53_1,4_53_1__denoised-y0-x2,OCR confidence below 0.9,label 'FOX6' confidence 0.89,"written, please check"
+4_53_1,4_53_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.83,"written, please check"
+4_53_1,4_53_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.88,"written, please check"
+4_54_1,4_54_1__denoised-y2-x0,table digit re-read agrees with label,"first table read '忆', crop re-read 24 (conf 1.00), label 24","written, please check"
+4_54_1,4_54_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.88,"written, please check"
+4_55_1,4_55_1__denoised-y2-x0,table digit re-read agrees with label,"first table read '24 5 29 229 2930325', crop re-read 29 (conf 1.00), label 29","written, please check"
+4_55_1,4_55_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.61,"written, please check"
+4_55_1,4_55_1__denoised-y2-x1,table digit re-read agrees with label,"first table read '3', crop re-read 31 (conf 1.00), label 31","written, please check"
+4_55_1,4_55_1__denoised-y3-x2,table digit re-read agrees with label,"first table read '忆', crop re-read 24 (conf 1.00), label 24","written, please check"
+4_55_1,4_55_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.86,"written, please check"
+4_58_1,4_58_1__denoised-y1-x2,antibiotic not in current file,label text 'CCRO33' read as 'CCRO'; candidate: susceptible ccro 33,needs review (placeholder left)
+4_58_1,4_58_1__denoised-y1-x2,table row paired by elimination,elimination (table text 'CRO'); candidate: susceptible ccro 33,needs review (placeholder left)
+4_58_1,4_58_1__denoised-y1-x2,OCR confidence below 0.9,label 'CCRO33' confidence 0.78; candidate: susceptible ccro 33,needs review (placeholder left)
+4_58_1,4_58_1__denoised-y2-x0,OCR confidence below 0.9,label '3CAZ29' confidence 0.86,"written, please check"
+4_58_1,4_58_1__denoised-y3-x3,table digit re-read agrees with label,"first table read '3', crop re-read 31 (conf 1.00), label 31","written, please check"
+4_59_1,4_59_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.60,"written, please check"
+4_59_1,4_59_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.85,"written, please check"
+4_6_1,4_6_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.75,"written, please check"
+4_60_1,(plate),disc count,15 disc labels found instead of 16,plate problem (all discs of this plate not written)
+4_61_1,4_61_1__denoised-y0-x3,table digit re-read agrees with label,"first table read '2 227 242832263328', crop re-read 33 (conf 1.00), label 33","written, please check"
+4_61_1,4_61_1__denoised-y0-x3,OCR confidence below 0.9,table row min confidence 0.68,"written, please check"
+4_61_1,4_61_1__denoised-y1-x3,antibiotic not in current file,label text 'ETPZ24' read as 'ETPZ'; candidate: susceptible etpz 24,needs review (placeholder left)
+4_61_1,4_61_1__denoised-y1-x3,table row paired by elimination,elimination (table text 'TPZ'); candidate: susceptible etpz 24,needs review (placeholder left)
+4_61_1,4_61_1__denoised-y1-x3,OCR confidence below 0.9,label 'ETPZ24' confidence 0.90; candidate: susceptible etpz 24,needs review (placeholder left)
+4_61_1,4_61_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.85,"written, please check"
+4_61_1,4_61_1__denoised-y2-x0,OCR confidence below 0.9,label '2CAZ27' confidence 0.90,"written, please check"
+4_62_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+4_62_1,4_62_1__denoised-y0-x2,table digit re-read agrees with label,"first table read '27 222 272726 23 285', crop re-read 27 (conf 1.00), label 27","written, please check"
+4_62_1,4_62_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.61,"written, please check"
+4_62_1,4_62_1__denoised-y3-x0,table digit re-read agrees with label,"first table read '6 2 3 3 19', crop re-read 38 (conf 1.00), label 38","written, please check"
+4_62_1,4_62_1__denoised-y3-x0,OCR confidence below 0.9,table row min confidence 0.58,"written, please check"
+4_63_1,4_63_1__denoised-y0-x2,antibiotic not in current file,label text 'SFOX28' read as 'SFOX'; candidate: susceptible sfox 28,needs review (placeholder left)
+4_63_1,4_63_1__denoised-y0-x2,table row paired by elimination,elimination (table text 'FOX'); candidate: susceptible sfox 28,needs review (placeholder left)
+4_63_1,4_63_1__denoised-y0-x2,OCR confidence below 0.9,label 'SFOX28' confidence 0.87; candidate: susceptible sfox 28,needs review (placeholder left)
+4_63_1,4_63_1__denoised-y2-x0,table digit re-read agrees with label,"first table read '3', crop re-read 31 (conf 1.00), label 31","written, please check"
+4_63_1,4_63_1__denoised-y2-x3,table digit re-read agrees with label,"first table read '36 2235', crop re-read 22 (conf 1.00), label 22","written, please check"
+4_63_1,4_63_1__denoised-y2-x3,OCR confidence below 0.9,table row min confidence 0.63,"written, please check"
+4_63_1,4_63_1__denoised-y3-x2,table digit re-read agrees with label,"first table read '3', crop re-read 31 (conf 1.00), label 31","written, please check"
+4_64_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+4_64_1,4_64_1__denoised-y2-x1,table result not recognised,table text ''; candidate: not read ff 29,needs review (placeholder left)
+4_64_1,4_64_1__denoised-y2-x1,table digit re-read agrees with label,"first table read 'N.read', crop re-read 29 (conf 1.00), label 29; candidate: not read ff 29",needs review (placeholder left)
+4_65_1,4_65_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+4_65_1,4_65_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.90,"written, please check"
+4_66_1,4_66_1__denoised-y0-x3,table digit re-read agrees with label,"first table read '25 330252523 232 2422 325 2223', crop re-read 32 (conf 1.00), label 32","written, please check"
+4_66_1,4_66_1__denoised-y0-x3,OCR confidence below 0.9,table row min confidence 0.56,"written, please check"
+4_67_1,4_67_1__denoised-y0-x3,table digit re-read agrees with label,"first table read '妮', crop re-read 34 (conf 1.00), label 34","written, please check"
+4_67_1,4_67_1__denoised-y0-x3,OCR confidence below 0.9,table row min confidence 0.74,"written, please check"
+4_67_1,4_67_1__denoised-y2-x0,table digit re-read agrees with label,"first table read '3', crop re-read 30 (conf 1.00), label 30","written, please check"
+4_67_1,4_67_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.83,"written, please check"
+4_68_1,4_68_1__denoised-y0-x2,table digit re-read agrees with label,"first table read 'Z12', crop re-read 25 (conf 1.00), label 25","written, please check"
+4_68_1,4_68_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.54,"written, please check"
+4_68_1,4_68_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+4_68_1,4_68_1__denoised-y2-x2,table digit re-read agrees with label,"first table read '6 5242033 27', crop re-read 20 (conf 1.00), label 20","written, please check"
+4_68_1,4_68_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.72,"written, please check"
+4_69_1,4_69_1__denoised-y2-x1,OCR confidence below 0.9,table row min confidence 0.79,"written, please check"
+4_69_1,4_69_1__denoised-y2-x3,table digit re-read agrees with label,"first table read '215', crop re-read 22 (conf 1.00), label 22","written, please check"
+4_69_1,4_69_1__denoised-y3-x0,table digit re-read agrees with label,"first table read '35', crop re-read 36 (conf 1.00), label 36","written, please check"
+4_69_1,4_69_1__denoised-y3-x0,OCR confidence below 0.9,table row min confidence 0.64,"written, please check"
+4_69_1,4_69_1__denoised-y3-x3,table digit re-read agrees with label,"first table read '283', crop re-read 28 (conf 1.00), label 28","written, please check"
+4_69_1,4_69_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.58,"written, please check"
+4_7_1,4_7_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.89,"written, please check"
+4_7_1,4_7_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.86,"written, please check"
+4_7_1,4_7_1__denoised-y2-x3,table digit re-read agrees with label,"first table read '6 252633 2319425335', crop re-read 23 (conf 1.00), label 23","written, please check"
+4_7_1,4_7_1__denoised-y2-x3,OCR confidence below 0.9,table row min confidence 0.68,"written, please check"
+4_70_1,4_70_1__denoised-y3-x3,table digit re-read agrees with label,"first table read 'B', crop re-read 28 (conf 1.00), label 28","written, please check"
+4_70_1,4_70_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.52,"written, please check"
+4_8_1,4_8_1__denoised-y3-x3,table digit re-read agrees with label,"first table read '29 2 225 242930 2 17 32', crop re-read 29 (conf 1.00), label 29","written, please check"
+4_8_1,4_8_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.64,"written, please check"
+4_8_1,4_8_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.73,"written, please check"
+4_9_1,4_9_1__denoised-y0-x2,OCR confidence below 0.9,label 'F0X22' confidence 0.90,"written, please check"
+4_9_1,4_9_1__denoised-y1-x3,antibiotic not in current file,label text 'FTPZ22' read as 'FTPZ'; candidate: susceptible ftpz 22,needs review (placeholder left)
+4_9_1,4_9_1__denoised-y1-x3,table row paired by elimination,elimination (table text 'TPZ'); candidate: susceptible ftpz 22,needs review (placeholder left)
+4_9_1,4_9_1__denoised-y2-x3,table digit re-read agrees with label,"first table read '2', crop re-read 22 (conf 1.00), label 22","written, please check"
+4_9_1,4_9_1__denoised-y2-x0,table digit re-read agrees with label,"first table read '30225 22529', crop re-read 25 (conf 1.00), label 25","written, please check"
+4_9_1,4_9_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.60,"written, please check"
+5_1_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+5_1_1,5_1_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.66,"written, please check"
+5_11_1,5_11_1__denoised-y0-x2,OCR confidence below 0.9,label '3F0X24' confidence 0.88,"written, please check"
+5_11_1,5_11_1__denoised-y1-x2,OCR confidence below 0.9,label 'CR012' confidence 0.90,"written, please check"
+5_11_1,5_11_1__denoised-y2-x1,OCR confidence below 0.9,table row min confidence 0.90,"written, please check"
+5_12_1,5_12_1__denoised-y3-x3,manual row corrected in new file,"diameter was ""&""; you decided it should be 6; automatic reading was resistant sxt 6",applied in roi_labels_new.csv only
+5_13_1,5_13_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.68,"written, please check"
+5_14_1,5_14_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.81,"written, please check"
+5_14_1,5_14_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.85,"written, please check"
+5_14_1,5_14_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.82,"written, please check"
+5_15_1,5_15_1__denoised-y0-x0,diameter differs,"label 6, table 9 (crop re-read '6'); candidate: resistant am10 6",needs review (placeholder left)
+5_15_1,5_15_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.84; candidate: resistant am10 6,needs review (placeholder left)
+5_15_1,5_15_1__denoised-y0-x2,OCR confidence below 0.9,label 'FOX6' confidence 0.90,"written, please check"
+5_15_1,5_15_1__denoised-y1-x2,OCR confidence below 0.9,label 'CR018' confidence 0.90,"written, please check"
+5_15_1,5_15_1__denoised-y1-x3,OCR confidence below 0.9,table row min confidence 0.88,"written, please check"
+5_15_1,5_15_1__denoised-y2-x3,OCR confidence below 0.9,table row min confidence 0.68,"written, please check"
+5_16_1,5_16_1__denoised-y1-x1,manual row differs from screenshot,manual: resistant AMC 6; automatic: resistant amc 16; table: resistant 16,not overwritten; please edit manually
+5_17_1,5_17_1__denoised-y1-x0,diameter differs,"label 6, table 9 (crop re-read '6'); candidate: resistant cpd 6",needs review (placeholder left)
+5_17_1,5_17_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.89,"written, please check"
+5_18_1,5_18_1__denoised-y3-x0,OCR confidence below 0.9,table row min confidence 0.79,"written, please check"
+5_19_1,5_19_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.68,"written, please check"
+5_19_1,5_19_1__denoised-y3-x2,diameter differs,"label 6, table 9 (crop re-read '6'); candidate: resistant pef 6",needs review (placeholder left)
+5_2_1,5_2_1__denoised-y2-x3,table digit re-read agrees with label,"first table read '2', crop re-read 22 (conf 1.00), label 22","written, please check"
+5_20_1,5_20_1__denoised-y1-x2,OCR confidence below 0.9,label 'CRO9' confidence 0.89,"written, please check"
+5_20_1,5_20_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.77,"written, please check"
+5_20_1,5_20_1__denoised-y2-x2,OCR confidence below 0.9,label 'TOB8' confidence 0.88,"written, please check"
+5_20_1,5_20_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.75,"written, please check"
+5_20_1,5_20_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.64,"written, please check"
+5_3_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+5_3_1,5_3_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.85,"written, please check"
+5_3_1,5_3_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.82,"written, please check"
+5_4_1,5_4_1__denoised-y1-x0,diameter differs,"label 6, table 9 (crop re-read '6'); candidate: resistant cpd 6",needs review (placeholder left)
+5_4_1,5_4_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.72,"written, please check"
+5_4_1,5_4_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.77,"written, please check"
+5_6_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+5_6_1,5_6_1__denoised-y0-x0,table digit re-read agrees with label,"first table read '9', crop re-read 6 (conf 0.97), label 6","written, please check"
+5_6_1,5_6_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.64,"written, please check"
+5_6_1,5_6_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.78,"written, please check"
+5_6_1,5_6_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.80,"written, please check"
+5_8_1,(plate),disc count,15 disc labels found instead of 16,plate problem (all discs of this plate not written)
+5_9_1,5_9_1__denoised-y0-x3,table digit re-read agrees with label,"first table read '3', crop re-read 31 (conf 1.00), label 31","written, please check"
+5_9_1,5_9_1__denoised-y2-x1,diameter differs,"label 6, table 9 (crop re-read '6'); candidate: resistant ff 6",needs review (placeholder left)
+5_9_1,5_9_1__denoised-y2-x1,OCR confidence below 0.9,table row min confidence 0.89; candidate: resistant ff 6,needs review (placeholder left)
+5_9_1,5_9_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.85,"written, please check"
+6_1_1,6_1_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.85,"written, please check"
+6_1_1,6_1_1__denoised-y1-x2,OCR confidence below 0.9,label 'CR06' confidence 0.90,"written, please check"
+6_1_1,6_1_1__denoised-y2-x1,OCR confidence below 0.9,label '2FF10' confidence 0.89,"written, please check"
+6_1_1,6_1_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.72,"written, please check"
+6_10_1,6_10_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.90,"written, please check"
+6_10_1,6_10_1__denoised-y2-x3,OCR confidence below 0.9,table row min confidence 0.86,"written, please check"
+6_11_1,6_11_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.89,"written, please check"
+6_11_1,6_11_1__denoised-y0-x2,OCR confidence below 0.9,label 'FOX28' confidence 0.90,"written, please check"
+6_11_1,6_11_1__denoised-y1-x3,table digit re-read agrees with label,"first table read '26 281825 33 23', crop re-read 25 (conf 1.00), label 25","written, please check"
+6_11_1,6_11_1__denoised-y1-x3,OCR confidence below 0.9,table row min confidence 0.72,"written, please check"
+6_13_1,6_13_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.83,"written, please check"
+6_13_1,6_13_1__denoised-y0-x2,OCR confidence below 0.9,label 'FOX18' confidence 0.89,"written, please check"
+6_13_1,6_13_1__denoised-y1-x2,OCR confidence below 0.9,label 'CRO9' confidence 0.88,"written, please check"
+6_13_1,6_13_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.70,"written, please check"
+6_13_1,6_13_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.90,"written, please check"
+6_13_1,6_13_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.74,"written, please check"
+6_14_1,6_14_1__denoised-y1-x0,antibiotic not in current file,label text 'OCPD6' read as 'OCPD'; candidate: resistant ocpd 6,needs review (placeholder left)
+6_14_1,6_14_1__denoised-y1-x0,table row paired by elimination,elimination (table text 'CPD'); candidate: resistant ocpd 6,needs review (placeholder left)
+6_14_1,6_14_1__denoised-y1-x0,OCR confidence below 0.9,label 'OCPD6' confidence 0.88; candidate: resistant ocpd 6,needs review (placeholder left)
+6_14_1,6_14_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.80,"written, please check"
+6_14_1,6_14_1__denoised-y2-x0,table digit re-read agrees with label,"first table read '9', crop re-read 6 (conf 0.95), label 6","written, please check"
+6_16_1,6_16_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.78,"written, please check"
+6_16_1,6_16_1__denoised-y1-x2,OCR confidence below 0.9,label 'CRO6' confidence 0.89,"written, please check"
+6_16_1,6_16_1__denoised-y2-x3,OCR confidence below 0.9,table row min confidence 0.86,"written, please check"
+6_17_1,6_17_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+6_17_1,6_17_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+6_17_1,6_17_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.81,"written, please check"
+6_17_1,6_17_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.89,"written, please check"
+6_17_1,6_17_1__denoised-y3-x0,table digit re-read agrees with label,"first table read '22032225', crop re-read 32 (conf 1.00), label 32","written, please check"
+6_17_1,6_17_1__denoised-y3-x0,OCR confidence below 0.9,table row min confidence 0.69,"written, please check"
+6_18_1,6_18_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.80,"written, please check"
+6_18_1,6_18_1__denoised-y1-x1,table digit re-read agrees with label,"first table read '2025', crop re-read 20 (conf 1.00), label 20","written, please check"
+6_18_1,6_18_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.80,"written, please check"
+6_18_1,6_18_1__denoised-y2-x2,table digit re-read agrees with label,"first table read '23', crop re-read 21 (conf 1.00), label 21","written, please check"
+6_18_1,6_18_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.83,"written, please check"
+6_19_1,6_19_1__denoised-y2-x1,OCR confidence below 0.9,label '2FF30' confidence 0.89,"written, please check"
+6_19_1,6_19_1__denoised-y2-x3,OCR confidence below 0.9,label '6CN6' confidence 0.86,"written, please check"
+6_19_1,6_19_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.89,"written, please check"
+6_2_1,6_2_1__denoised-y0-x2,table digit re-read agrees with label,"first table read '2326', crop re-read 23 (conf 1.00), label 23","written, please check"
+6_2_1,6_2_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.69,"written, please check"
+6_2_1,6_2_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.74,"written, please check"
+6_2_1,6_2_1__denoised-y1-x3,table digit re-read agrees with label,"first table read '2', crop re-read 21 (conf 1.00), label 21","written, please check"
+6_2_1,6_2_1__denoised-y1-x3,OCR confidence below 0.9,table row min confidence 0.90,"written, please check"
+6_2_1,6_2_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.82,"written, please check"
+6_2_1,6_2_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.76,"written, please check"
+6_20_1,6_20_1__denoised-y0-x2,antibiotic not in current file,label text 'PFOX21' read as 'PFOX'; candidate: susceptible pfox 21,needs review (placeholder left)
+6_20_1,6_20_1__denoised-y0-x2,table row paired by elimination,elimination (table text 'FOX'); candidate: susceptible pfox 21,needs review (placeholder left)
+6_20_1,6_20_1__denoised-y0-x2,OCR confidence below 0.9,label 'PFOX21' confidence 0.84; candidate: susceptible pfox 21,needs review (placeholder left)
+6_20_1,6_20_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.85,"written, please check"
+6_22_1,6_22_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+6_22_1,6_22_1__denoised-y3-x2,antibiotic not in current file,label text 'PPEF6' read as 'PPEF'; candidate: resistant ppef 6,needs review (placeholder left)
+6_22_1,6_22_1__denoised-y3-x2,table row paired by elimination,elimination (table text 'PEF'); candidate: resistant ppef 6,needs review (placeholder left)
+6_22_1,6_22_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.65,"written, please check"
+6_23_1,6_23_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.90,"written, please check"
+6_23_1,6_23_1__denoised-y1-x3,antibiotic not in current file,label text 'ZTPZ25' read as 'ZTPZ'; candidate: susceptible ztpz 25,needs review (placeholder left)
+6_23_1,6_23_1__denoised-y1-x3,table row paired by elimination,elimination (table text 'TPZ'); candidate: susceptible ztpz 25,needs review (placeholder left)
+6_23_1,6_23_1__denoised-y1-x3,OCR confidence below 0.9,label 'ZTPZ25' confidence 0.89; candidate: susceptible ztpz 25,needs review (placeholder left)
+6_24_1,6_24_1__denoised-y1-x0,antibiotic not in current file,label text 'SCPD6' read as 'SCPD'; candidate: resistant scpd 6,needs review (placeholder left)
+6_24_1,6_24_1__denoised-y1-x0,table row paired by elimination,elimination (table text 'CPD'); candidate: resistant scpd 6,needs review (placeholder left)
+6_24_1,6_24_1__denoised-y1-x0,OCR confidence below 0.9,label 'SCPD6' confidence 0.87; candidate: resistant scpd 6,needs review (placeholder left)
+6_24_1,6_24_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.80,"written, please check"
+6_24_1,6_24_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.80,"written, please check"
+6_25_1,6_25_1__denoised-y0-x0,table digit re-read agrees with label,"first table read '9', crop re-read 6 (conf 0.94), label 6","written, please check"
+6_25_1,6_25_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.85,"written, please check"
+6_25_1,6_25_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.88,"written, please check"
+6_27_1,6_27_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.86,"written, please check"
+6_28_1,6_28_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.53,"written, please check"
+6_28_1,6_28_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.70,"written, please check"
+6_29_1,6_29_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.84,"written, please check"
+6_29_1,6_29_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.73,"written, please check"
+6_29_1,6_29_1__denoised-y2-x0,table digit re-read agrees with label,"first table read '忆纪妃', crop re-read 25 (conf 1.00), label 25","written, please check"
+6_29_1,6_29_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.51,"written, please check"
+6_29_1,6_29_1__denoised-y2-x3,OCR confidence below 0.9,table row min confidence 0.70,"written, please check"
+6_3_1,6_3_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.81,"written, please check"
+6_3_1,6_3_1__denoised-y2-x1,OCR confidence below 0.9,label 'FF17' confidence 0.84,"written, please check"
+6_3_1,6_3_1__denoised-y3-x3,table digit re-read agrees with label,"first table read '9', crop re-read 6 (conf 0.95), label 6","written, please check"
+6_30_1,6_30_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+6_30_1,6_30_1__denoised-y2-x3,OCR confidence below 0.9,table row min confidence 0.83,"written, please check"
+6_30_1,6_30_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.90,"written, please check"
+6_32_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+6_33_1,6_33_1__denoised-y0-x3,table digit re-read agrees with label,"first table read '26 122 2 32 193025', crop re-read 31 (conf 1.00), label 31","written, please check"
+6_33_1,6_33_1__denoised-y0-x3,OCR confidence below 0.9,table row min confidence 0.68,"written, please check"
+6_33_1,6_33_1__denoised-y1-x2,OCR confidence below 0.9,label 'CRO6' confidence 0.88,"written, please check"
+6_34_1,6_34_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.84,"written, please check"
+6_34_1,6_34_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.70,"written, please check"
+6_34_1,6_34_1__denoised-y0-x2,OCR confidence below 0.9,label 'FOX6' confidence 0.87,"written, please check"
+6_35_1,6_35_1__denoised-y0-x2,table row paired by elimination,elimination (table text 'XO'); candidate: susceptible fox 26,needs review (placeholder left)
+6_35_1,6_35_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.53; candidate: susceptible fox 26,needs review (placeholder left)
+6_35_1,6_35_1__denoised-y1-x0,diameter differs,"label 6, table 9 (crop re-read '61'); candidate: resistant cpd 6",needs review (placeholder left)
+6_35_1,6_35_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.61; candidate: resistant cpd 6,needs review (placeholder left)
+6_35_1,6_35_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.81,"written, please check"
+6_35_1,6_35_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.89,"written, please check"
+6_35_1,6_35_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.74,"written, please check"
+6_36_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+6_36_1,6_36_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.68,"written, please check"
+6_37_1,6_37_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.81,"written, please check"
+6_37_1,6_37_1__denoised-y2-x3,OCR confidence below 0.9,table row min confidence 0.84,"written, please check"
+6_37_1,6_37_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.82,"written, please check"
+6_38_1,6_38_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.83,"written, please check"
+6_4_1,6_4_1__denoised-y1-x0,antibiotic not in current file,label text 'CCPD6' read as 'CCPD'; candidate: resistant ccpd 6,needs review (placeholder left)
+6_4_1,6_4_1__denoised-y1-x0,table row paired by elimination,elimination (table text 'CPD'); candidate: resistant ccpd 6,needs review (placeholder left)
+6_4_1,6_4_1__denoised-y1-x0,OCR confidence below 0.9,label 'CCPD6' confidence 0.89; candidate: resistant ccpd 6,needs review (placeholder left)
+6_4_1,6_4_1__denoised-y2-x2,table digit re-read agrees with label,"first table read '2232', crop re-read 21 (conf 1.00), label 21","written, please check"
+6_4_1,6_4_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.72,"written, please check"
+6_4_1,6_4_1__denoised-y3-x3,table digit re-read agrees with label,"first table read '3030', crop re-read 30 (conf 1.00), label 30","written, please check"
+6_4_1,6_4_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.75,"written, please check"
+6_40_1,6_40_1__denoised-y3-x2,antibiotic not in current file,label text 'EPEF6' read as 'EPEF'; candidate: resistant epef 6,needs review (placeholder left)
+6_40_1,6_40_1__denoised-y3-x2,table row paired by elimination,elimination (table text 'PEF'); candidate: resistant epef 6,needs review (placeholder left)
+6_40_1,6_40_1__denoised-y3-x2,OCR confidence below 0.9,label 'EPEF6' confidence 0.89; candidate: resistant epef 6,needs review (placeholder left)
+6_40_1,6_40_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.73,"written, please check"
+6_41_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+6_41_1,6_41_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.89,"written, please check"
+6_41_1,6_41_1__denoised-y2-x3,OCR confidence below 0.9,label 'CN6' confidence 0.90,"written, please check"
+6_41_1,6_41_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.90,"written, please check"
+6_41_1,6_41_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.81,"written, please check"
+6_42_1,6_42_1__denoised-y3-x3,table digit re-read agrees with label,"first table read '220302', crop re-read 20 (conf 0.99), label 20","written, please check"
+6_42_1,6_42_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.83,"written, please check"
+6_43_1,6_43_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.88,"written, please check"
+6_44_1,6_44_1__denoised-y0-x2,OCR confidence below 0.9,label 'FOX27' confidence 0.90,"written, please check"
+6_44_1,6_44_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.77,"written, please check"
+6_45_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+6_45_1,6_45_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.90,"written, please check"
+6_45_1,6_45_1__denoised-y2-x2,table digit re-read agrees with label,"first table read '2225 205 27', crop re-read 20 (conf 1.00), label 20","written, please check"
+6_45_1,6_45_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.67,"written, please check"
+6_45_1,6_45_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+6_45_1,6_45_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.61,"written, please check"
+6_46_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+6_46_1,6_46_1__denoised-y1-x0,antibiotic not in current file,label text 'GCPD6' read as 'GCPD'; candidate: resistant gcpd 6,needs review (placeholder left)
+6_46_1,6_46_1__denoised-y1-x0,table row paired by elimination,elimination (table text 'CPD'); candidate: resistant gcpd 6,needs review (placeholder left)
+6_46_1,6_46_1__denoised-y1-x0,OCR confidence below 0.9,label 'GCPD6' confidence 0.87; candidate: resistant gcpd 6,needs review (placeholder left)
+6_47_1,6_47_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.83,"written, please check"
+6_47_1,6_47_1__denoised-y1-x2,OCR confidence below 0.9,label 'CR06' confidence 0.89,"written, please check"
+6_47_1,6_47_1__denoised-y2-x3,OCR confidence below 0.9,table row min confidence 0.86,"written, please check"
+6_47_1,6_47_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.70,"written, please check"
+6_49_1,6_49_1__denoised-y0-x2,OCR confidence below 0.9,label 'F0X6' confidence 0.87,"written, please check"
+6_49_1,6_49_1__denoised-y1-x2,OCR confidence below 0.9,label 'CRO17' confidence 0.90,"written, please check"
+6_49_1,6_49_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.74,"written, please check"
+6_5_1,6_5_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.85,"written, please check"
+6_5_1,6_5_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.66,"written, please check"
+6_5_1,6_5_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.84,"written, please check"
+6_51_1,6_51_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.74,"written, please check"
+6_51_1,6_51_1__denoised-y2-x1,OCR confidence below 0.9,table row min confidence 0.83,"written, please check"
+6_51_1,6_51_1__denoised-y2-x3,OCR confidence below 0.9,table row min confidence 0.83,"written, please check"
+6_51_1,6_51_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.82,"written, please check"
+6_53_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+6_53_1,6_53_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.81,"written, please check"
+6_55_1,6_55_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.83,"written, please check"
+6_56_1,6_56_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.72,"written, please check"
+6_56_1,6_56_1__denoised-y2-x2,table digit re-read agrees with label,"first table read '2', crop re-read 21 (conf 1.00), label 21","written, please check"
+6_56_1,6_56_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.84,"written, please check"
+6_57_1,6_57_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.79,"written, please check"
+6_58_1,(plate),disc count,15 disc labels found instead of 16,plate problem (all discs of this plate not written)
+6_59_1,6_59_1__denoised-y0-x3,table digit re-read agrees with label,"first table read '3', crop re-read 31 (conf 1.00), label 31","written, please check"
+6_59_1,6_59_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+6_6_1,6_6_1__denoised-y1-x3,antibiotic not in current file,label text 'FTPZ23' read as 'FTPZ'; candidate: susceptible ftpz 23,needs review (placeholder left)
+6_6_1,6_6_1__denoised-y1-x3,table row paired by elimination,elimination (table text 'TPZ'); candidate: susceptible ftpz 23,needs review (placeholder left)
+6_6_1,6_6_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.84,"written, please check"
+6_6_1,6_6_1__denoised-y3-x3,table digit re-read agrees with label,"first table read '33', crop re-read 31 (conf 1.00), label 31","written, please check"
+6_60_1,6_60_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.57,"written, please check"
+6_60_1,6_60_1__denoised-y1-x2,OCR confidence below 0.9,label 'CRO9' confidence 0.88,"written, please check"
+6_60_1,6_60_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.68,"written, please check"
+6_60_1,6_60_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.79,"written, please check"
+6_61_1,6_61_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.57,"written, please check"
+6_62_1,6_62_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.86,"written, please check"
+6_62_1,6_62_1__denoised-y0-x2,OCR confidence below 0.9,label 'F0X6' confidence 0.87,"written, please check"
+6_62_1,6_62_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+6_62_1,6_62_1__denoised-y1-x2,OCR confidence below 0.9,label 'CRO8' confidence 0.87,"written, please check"
+6_62_1,6_62_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+6_65_1,(plate),table header not found,header text missing or misread (screenshot cropped); fixed table position used,info (plate still processed)
+6_65_1,6_65_1__denoised-y2-x1,table result not recognised,table text ''; candidate: not read ff 20,needs review (placeholder left)
+6_65_1,6_65_1__denoised-y2-x1,table digit re-read agrees with label,"first table read 'N.read', crop re-read 20 (conf 1.00), label 20; candidate: not read ff 20",needs review (placeholder left)
+6_65_1,6_65_1__denoised-y3-x3,antibiotic not in current file,label text 'SSXT6' read as 'SSXT'; candidate: resistant ssxt 6,needs review (placeholder left)
+6_65_1,6_65_1__denoised-y3-x3,table row paired by elimination,elimination (table text 'SXT'); candidate: resistant ssxt 6,needs review (placeholder left)
+6_66_1,6_66_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.89,"written, please check"
+6_67_1,(plate),disc count,15 disc labels found instead of 16,plate problem (all discs of this plate not written)
+6_68_1,6_68_1__denoised-y0-x0,table diameter not a number,table text 'E'; candidate: resistant am10 6,needs review (placeholder left)
+6_68_1,6_68_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.82; candidate: resistant am10 6,needs review (placeholder left)
+6_68_1,6_68_1__denoised-y1-x2,table diameter not a number,table text 'E'; candidate: resistant cro 6,needs review (placeholder left)
+6_68_1,6_68_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.51; candidate: resistant cro 6,needs review (placeholder left)
+6_68_1,6_68_1__denoised-y1-x0,table diameter not a number,table text 'E'; candidate: resistant cpd 6,needs review (placeholder left)
+6_68_1,6_68_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.73; candidate: resistant cpd 6,needs review (placeholder left)
+6_68_1,6_68_1__denoised-y3-x1,table diameter not a number,table text 'E'; candidate: resistant cip 6,needs review (placeholder left)
+6_68_1,6_68_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.75; candidate: resistant cip 6,needs review (placeholder left)
+6_68_1,6_68_1__denoised-y3-x2,table diameter not a number,table text 'E'; candidate: resistant pef 6,needs review (placeholder left)
+6_68_1,6_68_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.82; candidate: resistant pef 6,needs review (placeholder left)
+6_68_1,6_68_1__denoised-y3-x0,OCR confidence below 0.9,table row min confidence 0.88,"written, please check"
+6_69_1,6_69_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.56,"written, please check"
+6_7_1,6_7_1__denoised-y1-x2,OCR confidence below 0.9,label 'CRO6' confidence 0.86,"written, please check"
+6_7_1,6_7_1__denoised-y3-x2,table digit re-read agrees with label,"first table read '9', crop re-read 6 (conf 0.91), label 6","written, please check"
+6_8_1,6_8_1__denoised-y0-x3,table digit re-read agrees with label,"first table read '15 25 32 24 2 3 29', crop re-read 32 (conf 1.00), label 32","written, please check"
+6_8_1,6_8_1__denoised-y0-x3,OCR confidence below 0.9,table row min confidence 0.65,"written, please check"
+6_8_1,6_8_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.78,"written, please check"
+6_9_1,6_9_1__denoised-y0-x1,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+6_9_1,6_9_1__denoised-y1-x2,antibiotic not in current file,label text 'GCR06' read as 'GCR'; candidate: resistant gcr 6,needs review (placeholder left)
+6_9_1,6_9_1__denoised-y1-x2,table row paired by elimination,elimination (table text 'CRO'); candidate: resistant gcr 6,needs review (placeholder left)
+6_9_1,6_9_1__denoised-y1-x2,OCR confidence below 0.9,label 'GCR06' confidence 0.84; candidate: resistant gcr 6,needs review (placeholder left)
+6_9_1,6_9_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.76,"written, please check"
+7_1_1,7_1_1__denoised-y3-x0,manual row differs from screenshot,manual: resistant CTP 18; automatic: resistant etp 18; table: resistant 18,not overwritten; please edit manually
+7_11_1,7_11_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.88,"written, please check"
+7_11_1,7_11_1__denoised-y0-x2,OCR confidence below 0.9,label 'FOX6' confidence 0.87,"written, please check"
+7_11_1,7_11_1__denoised-y1-x3,OCR confidence below 0.9,label '2TPZ6' confidence 0.88,"written, please check"
+7_11_1,7_11_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.88,"written, please check"
+7_11_1,7_11_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.68,"written, please check"
+7_11_1,7_11_1__denoised-y2-x1,OCR confidence below 0.9,table row min confidence 0.79,"written, please check"
+7_11_1,7_11_1__denoised-y3-x3,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+7_11_1,7_11_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.81,"written, please check"
+7_12_1,7_12_1__denoised-y3-x2,OCR confidence below 0.9,label 'CN18' confidence 0.89,"written, please check"
+7_13_1,7_13_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.77,"written, please check"
+7_13_1,7_13_1__denoised-y2-x1,table digit re-read agrees with label,"first table read '9', crop re-read 6 (conf 0.90), label 6","written, please check"
+7_13_1,7_13_1__denoised-y3-x2,diameter differs,"label 6, table 9 (crop re-read '6'); candidate: resistant cn 6",needs review (placeholder left)
+7_13_1,7_13_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.79; candidate: resistant cn 6,needs review (placeholder left)
+7_13_1,7_13_1__denoised-y3-x0,diameter differs,"label 6, table 9 (crop re-read '6'); candidate: resistant tob 6",needs review (placeholder left)
+7_14_1,(plate),disc count,15 disc labels found instead of 16,plate problem (all discs of this plate not written)
+7_15_1,(plate),disc count,15 disc labels found instead of 16,plate problem (all discs of this plate not written)
+7_16_1,7_16_1__denoised-y0-x0,antibiotic not in current file,label text 'AM10' read as 'AM'; candidate: None am 10,needs review (placeholder left)
+7_16_1,7_16_1__denoised-y0-x0,unexpected label color,"color 'none', box color 'none'; candidate: None am 10",needs review (placeholder left)
+7_16_1,7_16_1__denoised-y0-x0,table row paired by elimination,elimination (table text 'AM10'); candidate: None am 10,needs review (placeholder left)
+7_16_1,7_16_1__denoised-y0-x0,table diameter not a number,table text 'N.read'; candidate: None am 10,needs review (placeholder left)
+7_16_1,7_16_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.85,"written, please check"
+7_18_1,(plate),disc count,15 disc labels found instead of 16,plate problem (all discs of this plate not written)
+7_19_1,7_19_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.84,"written, please check"
+7_19_1,7_19_1__denoised-y1-x3,OCR confidence below 0.9,table row min confidence 0.81,"written, please check"
+7_19_1,7_19_1__denoised-y1-x2,diameter differs,"label 6, table 9 (crop re-read '6'); candidate: resistant cro 6",needs review (placeholder left)
+7_19_1,7_19_1__denoised-y1-x2,OCR confidence below 0.9,label 'CRO6' confidence 0.88; candidate: resistant cro 6,needs review (placeholder left)
+7_19_1,7_19_1__denoised-y2-x3,OCR confidence below 0.9,table row min confidence 0.73,"written, please check"
+7_19_1,7_19_1__denoised-y2-x2,diameter differs,"label 6, table 9 (crop re-read '6'); candidate: resistant tob 6",needs review (placeholder left)
+7_19_1,7_19_1__denoised-y3-x0,diameter differs,"label 6, table 9 (crop re-read '6'); candidate: resistant etp 6",needs review (placeholder left)
+7_20_1,7_20_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.77,"written, please check"
+7_20_1,7_20_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.64,"written, please check"
+7_20_1,7_20_1__denoised-y1-x3,table digit re-read agrees with label,"first table read '9', crop re-read 6 (conf 0.92), label 6","written, please check"
+7_21_1,7_21_1__denoised-y0-x1,OCR confidence below 0.9,table row min confidence 0.88,"written, please check"
+7_21_1,7_21_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+7_21_1,7_21_1__denoised-y0-x2,OCR confidence below 0.9,label 'FOX6' confidence 0.89,"written, please check"
+7_21_1,7_21_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.79,"written, please check"
+7_21_1,7_21_1__denoised-y1-x3,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+7_21_1,7_21_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.90,"written, please check"
+7_21_1,7_21_1__denoised-y1-x2,OCR confidence below 0.9,label 'CRO6' confidence 0.87,"written, please check"
+7_21_1,7_21_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.85,"written, please check"
+7_21_1,7_21_1__denoised-y2-x2,OCR confidence below 0.9,table row min confidence 0.81,"written, please check"
+7_22_1,(plate),disc count,15 disc labels found instead of 16,plate problem (all discs of this plate not written)
+7_23_1,7_23_1__denoised-y0-x2,OCR confidence below 0.9,label 'FOX6' confidence 0.86,"written, please check"
+7_23_1,7_23_1__denoised-y1-x3,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+7_24_1,7_24_1__denoised-y0-x3,OCR confidence below 0.9,table row min confidence 0.83,"written, please check"
+7_25_1,7_25_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+7_25_1,7_25_1__denoised-y1-x3,OCR confidence below 0.9,table row min confidence 0.88,"written, please check"
+7_25_1,7_25_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.75,"written, please check"
+7_25_1,7_25_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.80,"written, please check"
+7_25_1,7_25_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.77,"written, please check"
+7_25_1,7_25_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.80,"written, please check"
+7_25_1,7_25_1__denoised-y3-x0,OCR confidence below 0.9,table row min confidence 0.75,"written, please check"
+7_3_1,7_3_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.80,"written, please check"
+7_4_1,7_4_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.82,"written, please check"
+7_4_1,7_4_1__denoised-y2-x3,OCR confidence below 0.9,table row min confidence 0.64,"written, please check"
+7_4_1,7_4_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.85,"written, please check"
+7_5_1,7_5_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.74,"written, please check"
+7_5_1,7_5_1__denoised-y2-x1,OCR confidence below 0.9,table row min confidence 0.85,"written, please check"
+7_5_1,7_5_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.72,"written, please check"
+7_5_1,7_5_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.84,"written, please check"
+7_6_1,7_6_1__denoised-y1-x2,OCR confidence below 0.9,table row min confidence 0.81,"written, please check"
+7_6_1,7_6_1__denoised-y1-x2,OCR confidence below 0.9,label 'CRO6' confidence 0.87,"written, please check"
+7_6_1,7_6_1__denoised-y1-x3,OCR confidence below 0.9,table row min confidence 0.80,"written, please check"
+7_6_1,7_6_1__denoised-y2-x3,OCR confidence below 0.9,table row min confidence 0.90,"written, please check"
+7_6_1,7_6_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.84,"written, please check"
+7_7_1,7_7_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+7_7_1,7_7_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.87,"written, please check"
+7_7_1,7_7_1__denoised-y3-x1,OCR confidence below 0.9,table row min confidence 0.86,"written, please check"
+7_9_1,7_9_1__denoised-y0-x1,OCR confidence below 0.9,table row min confidence 0.84,"written, please check"
+7_9_1,7_9_1__denoised-y0-x0,OCR confidence below 0.9,table row min confidence 0.79,"written, please check"
+7_9_1,7_9_1__denoised-y0-x2,OCR confidence below 0.9,table row min confidence 0.88,"written, please check"
+7_9_1,7_9_1__denoised-y1-x3,OCR confidence below 0.9,table row min confidence 0.76,"written, please check"
+7_9_1,7_9_1__denoised-y1-x0,OCR confidence below 0.9,table row min confidence 0.82,"written, please check"
+7_9_1,7_9_1__denoised-y1-x1,antibiotic not in current file,label text 'PAMC6' read as 'PAMC'; candidate: resistant pamc 6,needs review (placeholder left)
+7_9_1,7_9_1__denoised-y1-x1,table row paired by elimination,elimination (table text 'AMC'); candidate: resistant pamc 6,needs review (placeholder left)
+7_9_1,7_9_1__denoised-y1-x1,OCR confidence below 0.9,table row min confidence 0.83; candidate: resistant pamc 6,needs review (placeholder left)
+7_9_1,7_9_1__denoised-y1-x1,OCR confidence below 0.9,label 'PAMC6' confidence 0.88; candidate: resistant pamc 6,needs review (placeholder left)
+7_9_1,7_9_1__denoised-y1-x2,OCR confidence below 0.9,label 'CRO6' confidence 0.88,"written, please check"
+7_9_1,7_9_1__denoised-y2-x0,OCR confidence below 0.9,table row min confidence 0.85,"written, please check"
+7_9_1,7_9_1__denoised-y3-x2,OCR confidence below 0.9,table row min confidence 0.88,"written, please check"
+7_9_1,7_9_1__denoised-y3-x0,OCR confidence below 0.9,table row min confidence 0.88,"written, please check"

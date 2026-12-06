@@ -1,0 +1,241 @@
+plate,roi,proposed_label,proposed_antibiotic,proposed_diameter,evidence,checked_in_image,apply,notes
+4_22_1,4_22_1__denoised-y0-x0,resistant,am10,6,strong - label and table agree,,yes,
+4_22_1,4_22_1__denoised-y0-x1,susceptible,fep,32,strong - label and table agree,,yes,
+4_22_1,4_22_1__denoised-y0-x3,susceptible,mem,32,strong - label and table agree,,yes,
+4_22_1,4_22_1__denoised-y0-x2,susceptible,fox,24,strong - label and table agree,,yes,
+4_22_1,4_22_1__denoised-y1-x2,susceptible,cro,31,strong - label and table agree,,yes,
+4_22_1,4_22_1__denoised-y1-x3,susceptible,tpz,22,strong - label and table agree,,yes,
+4_22_1,4_22_1__denoised-y1-x0,susceptible,cpd,26,strong - label and table agree,,yes,
+4_22_1,4_22_1__denoised-y1-x1,resistant,amc,18,strong - label and table agree,,yes,
+4_22_1,4_22_1__denoised-y2-x0,susceptible,caz,26,strong - label and table agree,,yes,
+4_22_1,4_22_1__denoised-y2-x2,susceptible,tob,24,strong - label and table agree,,yes,
+4_22_1,4_22_1__denoised-y2-x3,susceptible,cn,23,strong - label and table agree,,yes,
+4_22_1,4_22_1__denoised-y3-x1,resistant,cip,6,strong - label and table agree,,yes,
+4_22_1,4_22_1__denoised-y3-x2,resistant,pef,6,strong - label and table agree,,yes,"label text 'EPEF6' read as 'EPEF', matched to table name"
+4_22_1,4_22_1__denoised-y3-x0,susceptible,etp,34,strong - label and table agree,,yes,
+4_22_1,4_22_1__denoised-y3-x3,susceptible,sxt,23,strong - label and table agree,,yes,
+4_22_1,4_22_1__denoised-y2-x1,susceptible,ak,22,strong - label and table agree,,yes,label found in enlarged crop (x2): 'AK22' (conf 0.99)
+4_25_1,4_25_1__denoised-y0-x2,susceptible,fox,24,strong - label and table agree,,yes,
+4_25_1,4_25_1__denoised-y0-x3,susceptible,mem,29,strong - label and table agree,,yes,
+4_25_1,4_25_1__denoised-y0-x0,resistant,am10,9,strong - label and table agree,,yes,"low OCR confidence (label 0.99, table 0.90)"
+4_25_1,4_25_1__denoised-y0-x1,susceptible,fep,29,strong - label and table agree,,yes,
+4_25_1,4_25_1__denoised-y1-x2,susceptible,cro,28,strong - label and table agree,,yes,"label text 'UCR028' read as 'UCR0', matched to table name | low OCR confidence (label 0.86, table 0.97)"
+4_25_1,4_25_1__denoised-y1-x3,susceptible,tpz,23,strong - label and table agree,,yes,
+4_25_1,4_25_1__denoised-y1-x1,susceptible,amc,21,strong - label and table agree,,yes,
+4_25_1,4_25_1__denoised-y1-x0,susceptible,cpd,26,strong - label and table agree,,yes,
+4_25_1,4_25_1__denoised-y2-x2,susceptible,tob,21,strong - label and table agree,,yes,
+4_25_1,4_25_1__denoised-y2-x1,susceptible,ak,22,strong - confirmed in image,yes,yes,"table diameter unreadable ('26 27221 3') | low OCR confidence (label 0.99, table 0.63)"
+4_25_1,4_25_1__denoised-y2-x3,susceptible,cn,21,strong - confirmed in image,yes,yes,"diameter label 21 vs table 2 | low OCR confidence (label 1.00, table 0.89) | table digit misread; label confirmed in image"
+4_25_1,4_25_1__denoised-y2-x0,susceptible,caz,27,strong - label and table agree,,yes,
+4_25_1,4_25_1__denoised-y3-x1,susceptible,cip,32,strong - label and table agree,,yes,
+4_25_1,4_25_1__denoised-y3-x2,susceptible,pef,25,strong - label and table agree,,yes,
+4_25_1,4_25_1__denoised-y3-x3,susceptible,sxt,26,strong - label and table agree,,yes,
+4_25_1,4_25_1__denoised-y3-x0,susceptible,etp,33,strong - label and table agree,,yes,
+4_26_1,4_26_1__denoised-y0-x1,susceptible,fep,31,strong - label and table agree,,yes,
+4_26_1,4_26_1__denoised-y0-x2,susceptible,fox,22,strong - confirmed in image,yes,yes,table row missing for this antibiotic
+4_26_1,4_26_1__denoised-y0-x3,susceptible,mem,31,strong - label and table agree,,yes,
+4_26_1,4_26_1__denoised-y0-x0,resistant,am10,10,strong - label and table agree,,yes,
+4_26_1,4_26_1__denoised-y1-x3,susceptible,tpz,20,strong - label and table agree,,yes,"low OCR confidence (label 0.99, table 0.71)"
+4_26_1,4_26_1__denoised-y1-x0,susceptible,cpd,27,strong - label and table agree,,yes,
+4_26_1,4_26_1__denoised-y1-x1,susceptible,amc,21,strong - confirmed in image,yes,yes,"table diameter unreadable ('2823') | low OCR confidence (label 0.99, table 0.89)"
+4_26_1,4_26_1__denoised-y1-x2,susceptible,cro,28,strong - label and table agree,,yes,
+4_26_1,4_26_1__denoised-y2-x0,susceptible,caz,24,strong - label and table agree,,yes,
+4_26_1,4_26_1__denoised-y2-x1,susceptible,ak,20,strong - label and table agree,,yes,
+4_26_1,4_26_1__denoised-y2-x2,susceptible,tob,16,strong - label and table agree,,yes,
+4_26_1,4_26_1__denoised-y2-x3,susceptible,cn,20,strong - label and table agree,,yes,
+4_26_1,4_26_1__denoised-y3-x1,susceptible,cip,26,strong - confirmed in image,yes,yes,"table diameter unreadable ('272620') | low OCR confidence (label 0.99, table 0.84)"
+4_26_1,4_26_1__denoised-y3-x0,susceptible,etp,28,strong - label and table agree,,yes,
+4_26_1,4_26_1__denoised-y3-x2,susceptible,pef,24,strong - label and table agree,,yes,
+4_26_1,4_26_1__denoised-y3-x3,susceptible,sxt,29,strong - label and table agree,,yes,
+4_36_1,4_36_1__denoised-y0-x2,susceptible,fox,22,strong - label and table agree,,yes,
+4_36_1,4_36_1__denoised-y0-x0,resistant,am10,6,strong - label and table agree,,yes,"low OCR confidence (label 0.99, table 0.85)"
+4_36_1,4_36_1__denoised-y0-x1,susceptible,fep,32,strong - label and table agree,,yes,
+4_36_1,4_36_1__denoised-y0-x3,susceptible,mem,29,strong - label and table agree,,yes,
+4_36_1,4_36_1__denoised-y1-x2,susceptible,cro,36,strong - label and table agree,,yes,
+4_36_1,4_36_1__denoised-y1-x3,susceptible,tpz,26,strong - label and table agree,,yes,
+4_36_1,4_36_1__denoised-y1-x0,susceptible,cpd,31,strong - label and table agree,,yes,
+4_36_1,4_36_1__denoised-y1-x1,resistant,amc,19,strong - label and table agree,,yes,
+4_36_1,4_36_1__denoised-y2-x0,susceptible,caz,30,strong - label and table agree,,yes,
+4_36_1,4_36_1__denoised-y2-x1,susceptible,ak,23,strong - label and table agree,,yes,
+4_36_1,4_36_1__denoised-y2-x2,susceptible,tob,22,strong - label and table agree,,yes,
+4_36_1,4_36_1__denoised-y2-x3,susceptible,cn,18,strong - label and table agree,,yes,
+4_36_1,4_36_1__denoised-y3-x0,susceptible,etp,32,strong - label and table agree,,yes,
+4_36_1,4_36_1__denoised-y3-x1,intermediate,cip,23,strong - label and table agree,,yes,
+4_36_1,4_36_1__denoised-y3-x2,resistant,pef,12,strong - label and table agree,,yes,
+4_36_1,4_36_1__denoised-y3-x3,resistant,sxt,6,strong - label and table agree,,yes,"low OCR confidence (label 0.99, table 0.90)"
+4_3_1,4_3_1__denoised-y0-x0,resistant,am10,6,strong - label and table agree,,yes,
+4_3_1,4_3_1__denoised-y0-x1,susceptible,fep,33,strong - label and table agree,,yes,
+4_3_1,4_3_1__denoised-y0-x2,resistant,fox,17,strong - label and table agree,,yes,
+4_3_1,4_3_1__denoised-y0-x3,susceptible,mem,31,strong - label and table agree,,yes,
+4_3_1,4_3_1__denoised-y1-x0,susceptible,cpd,25,strong - label and table agree,,yes,
+4_3_1,4_3_1__denoised-y1-x2,susceptible,cro,33,strong - label and table agree,,yes,
+4_3_1,4_3_1__denoised-y1-x1,resistant,amc,6,strong - label and table agree,,yes,
+4_3_1,4_3_1__denoised-y1-x3,susceptible,tpz,29,strong - label and table agree,,yes,
+4_3_1,4_3_1__denoised-y2-x0,susceptible,caz,27,strong - label and table agree,,yes,
+4_3_1,4_3_1__denoised-y2-x2,resistant,f100,6,strong - label and table agree,,yes,"low OCR confidence (label 1.00, table 0.86)"
+4_3_1,4_3_1__denoised-y2-x3,susceptible,cn,23,strong - label and table agree,,yes,
+4_3_1,4_3_1__denoised-y3-x3,susceptible,sxt,25,strong - label and table agree,,yes,
+4_3_1,4_3_1__denoised-y3-x0,susceptible,etp,33,strong - label and table agree,,yes,
+4_3_1,4_3_1__denoised-y3-x1,susceptible,cip,31,strong - label and table agree,,yes,
+4_3_1,4_3_1__denoised-y3-x2,susceptible,pef,27,strong - label and table agree,,yes,
+4_3_1,4_3_1__denoised-y2-x1,not read,ff,9,strong - confirmed in image,yes,yes,label not found by OCR; values come from the table row only
+4_45_1,4_45_1__denoised-y0-x2,resistant,fox,17,strong - label and table agree,,yes,
+4_45_1,4_45_1__denoised-y0-x0,resistant,am10,6,strong - label and table agree,,yes,
+4_45_1,4_45_1__denoised-y0-x1,susceptible,fep,28,strong - label and table agree,,yes,
+4_45_1,4_45_1__denoised-y0-x3,susceptible,mem,31,strong - label and table agree,,yes,
+4_45_1,4_45_1__denoised-y1-x3,susceptible,tpz,23,strong - label and table agree,,yes,
+4_45_1,4_45_1__denoised-y1-x2,susceptible,cro,25,strong - label and table agree,,yes,"label text 'OCR025' read as 'OCR0', matched to table name | low OCR confidence (label 0.85, table 0.99)"
+4_45_1,4_45_1__denoised-y1-x0,susceptible,cpd,21,strong - label and table agree,,yes,
+4_45_1,4_45_1__denoised-y1-x1,resistant,amc,6,strong - label and table agree,,yes,
+4_45_1,4_45_1__denoised-y2-x3,susceptible,cn,19,strong - label and table agree,,yes,
+4_45_1,4_45_1__denoised-y2-x0,intermediate,caz,19,strong - label and table agree,,yes,
+4_45_1,4_45_1__denoised-y2-x1,susceptible,ak,19,strong - label and table agree,,yes,
+4_45_1,4_45_1__denoised-y3-x3,susceptible,sxt,23,strong - label and table agree,,yes,
+4_45_1,4_45_1__denoised-y3-x1,intermediate,cip,24,strong - label and table agree,,yes,
+4_45_1,4_45_1__denoised-y3-x2,resistant,pef,21,strong - label and table agree,,yes,
+4_45_1,4_45_1__denoised-y3-x0,susceptible,etp,28,strong - label and table agree,,yes,
+4_45_1,4_45_1__denoised-y2-x2,susceptible,tob,18,strong - label and table agree,,yes,label found in enlarged crop (x2): 'TOB18' (conf 0.95)
+4_48_1,4_48_1__denoised-y0-x0,resistant,am10,13,"strong - result from table, diameter from label (no diameter column), confirmed in image",yes,yes,
+4_48_1,4_48_1__denoised-y0-x1,susceptible,fep,37,"strong - result from table, diameter from label (no diameter column), confirmed in image",yes,yes,"low OCR confidence (label 1.00, table 0.84)"
+4_48_1,4_48_1__denoised-y0-x2,susceptible,fox,26,"strong - result from table, diameter from label (no diameter column), confirmed in image",yes,yes,"low OCR confidence (label 0.95, table 0.85)"
+4_48_1,4_48_1__denoised-y0-x3,susceptible,mem,34,"strong - result from table, diameter from label (no diameter column), confirmed in image",yes,yes,"low OCR confidence (label 0.99, table 0.89)"
+4_48_1,4_48_1__denoised-y1-x0,susceptible,cpd,30,"strong - result from table, diameter from label (no diameter column), confirmed in image",yes,yes,"low OCR confidence (label 1.00, table 0.82)"
+4_48_1,4_48_1__denoised-y1-x2,susceptible,cro,32,"strong - result from table, diameter from label (no diameter column), confirmed in image",yes,yes,table result unreadable ('')
+4_48_1,4_48_1__denoised-y1-x3,susceptible,tpz,26,"strong - result from table, diameter from label (no diameter column), confirmed in image",yes,yes,"low OCR confidence (label 0.99, table 0.88)"
+4_48_1,4_48_1__denoised-y1-x1,susceptible,amc,23,"strong - result from table, diameter from label (no diameter column), confirmed in image",yes,yes,"low OCR confidence (label 1.00, table 0.87)"
+4_48_1,4_48_1__denoised-y2-x0,susceptible,caz,27,"strong - result from table, diameter from label (no diameter column), confirmed in image",yes,yes,"low OCR confidence (label 1.00, table 0.82)"
+4_48_1,4_48_1__denoised-y2-x1,not read,ff,17,"strong - result from table, diameter from label (no diameter column), confirmed in image",yes,yes,table result unreadable ('')
+4_48_1,4_48_1__denoised-y2-x3,susceptible,cn,24,"strong - result from table, diameter from label (no diameter column), confirmed in image",yes,yes,"low OCR confidence (label 0.99, table 0.86)"
+4_48_1,4_48_1__denoised-y2-x2,susceptible,f100,19,"strong - result from table, diameter from label (no diameter column), confirmed in image",yes,yes,"low OCR confidence (label 1.00, table 0.83)"
+4_48_1,4_48_1__denoised-y3-x0,susceptible,etp,33,"strong - result from table, diameter from label (no diameter column), confirmed in image",yes,yes,"low OCR confidence (label 0.99, table 0.86)"
+4_48_1,4_48_1__denoised-y3-x1,susceptible,cip,34,"strong - result from table, diameter from label (no diameter column), confirmed in image",yes,yes,"low OCR confidence (label 0.99, table 0.85)"
+4_48_1,4_48_1__denoised-y3-x2,susceptible,pef,27,"strong - result from table, diameter from label (no diameter column), confirmed in image",yes,yes,"low OCR confidence (label 1.00, table 0.86)"
+4_48_1,4_48_1__denoised-y3-x3,susceptible,sxt,28,"strong - result from table, diameter from label (no diameter column), confirmed in image",yes,yes,"low OCR confidence (label 1.00, table 0.83)"
+4_60_1,4_60_1__denoised-y0-x0,resistant,am10,6,strong - label and table agree,,yes,"low OCR confidence (label 1.00, table 0.83)"
+4_60_1,4_60_1__denoised-y0-x1,susceptible,fep,37,strong - label and table agree,,yes,
+4_60_1,4_60_1__denoised-y0-x3,susceptible,mem,36,strong - label and table agree,,yes,
+4_60_1,4_60_1__denoised-y1-x1,resistant,amc,19,strong - label and table agree,,yes,
+4_60_1,4_60_1__denoised-y1-x2,susceptible,cro,34,strong - confirmed in image,yes,yes,"table diameter unreadable ('341') | low OCR confidence (label 0.93, table 0.80)"
+4_60_1,4_60_1__denoised-y1-x3,susceptible,tpz,21,strong - label and table agree,,yes,
+4_60_1,4_60_1__denoised-y1-x0,susceptible,cpd,26,strong - label and table agree,,yes,
+4_60_1,4_60_1__denoised-y2-x0,susceptible,caz,28,strong - label and table agree,,yes,
+4_60_1,4_60_1__denoised-y2-x1,susceptible,ff,31,strong - label and table agree,,yes,
+4_60_1,4_60_1__denoised-y2-x2,susceptible,f100,21,strong - label and table agree,,yes,
+4_60_1,4_60_1__denoised-y2-x3,susceptible,cn,23,strong - label and table agree,,yes,
+4_60_1,4_60_1__denoised-y3-x1,susceptible,cip,39,strong - label and table agree,,yes,
+4_60_1,4_60_1__denoised-y3-x2,susceptible,pef,29,strong - label and table agree,,yes,
+4_60_1,4_60_1__denoised-y3-x3,susceptible,sxt,25,strong - label and table agree,,yes,
+4_60_1,4_60_1__denoised-y3-x0,susceptible,etp,35,strong - label and table agree,,yes,
+4_60_1,4_60_1__denoised-y0-x2,susceptible,fox,26,strong - confirmed in image,yes,yes,label not found by OCR; values come from the table row only
+5_8_1,5_8_1__denoised-y0-x3,susceptible,mem,31,strong - label and table agree,,yes,
+5_8_1,5_8_1__denoised-y0-x0,resistant,am10,6,strong - label and table agree,,yes,"low OCR confidence (label 0.99, table 0.83)"
+5_8_1,5_8_1__denoised-y0-x1,resistant,fep,17,strong - label and table agree,,yes,
+5_8_1,5_8_1__denoised-y0-x2,susceptible,fox,21,strong - label and table agree,,yes,
+5_8_1,5_8_1__denoised-y1-x0,resistant,cpd,6,strong - label and table agree,,yes,"low OCR confidence (label 0.99, table 0.83)"
+5_8_1,5_8_1__denoised-y1-x3,resistant,tpz,16,strong - label and table agree,,yes,
+5_8_1,5_8_1__denoised-y1-x1,resistant,amc,12,strong - label and table agree,,yes,
+5_8_1,5_8_1__denoised-y1-x2,resistant,cro,9,strong - label and table agree,,yes,"low OCR confidence (label 0.92, table 0.68)"
+5_8_1,5_8_1__denoised-y2-x3,resistant,cn,6,strong - label and table agree,,yes,"low OCR confidence (label 0.99, table 0.76)"
+5_8_1,5_8_1__denoised-y2-x1,resistant,ak,17,strong - label and table agree,,yes,
+5_8_1,5_8_1__denoised-y2-x2,resistant,tob,6,strong - label and table agree,,yes,
+5_8_1,5_8_1__denoised-y2-x0,resistant,caz,6,strong - label and table agree,,yes,"low OCR confidence (label 0.99, table 0.79)"
+5_8_1,5_8_1__denoised-y3-x2,resistant,pef,6,strong - label and table agree,,yes,"low OCR confidence (label 0.99, table 0.83)"
+5_8_1,5_8_1__denoised-y3-x0,susceptible,etp,30,strong - label and table agree,,yes,
+5_8_1,5_8_1__denoised-y3-x1,resistant,cip,6,strong - label and table agree,,yes,"low OCR confidence (label 0.95, table 0.87)"
+5_8_1,5_8_1__denoised-y3-x3,resistant,sxt,6,strong - confirmed in image,yes,yes,label not found by OCR; values come from the table row only
+6_58_1,6_58_1__denoised-y0-x2,susceptible,fox,19,strong - label and table agree,,yes,"low OCR confidence (label 0.89, table 0.98)"
+6_58_1,6_58_1__denoised-y0-x0,resistant,am10,6,strong - label and table agree,,yes,
+6_58_1,6_58_1__denoised-y0-x1,resistant,fep,18,strong - label and table agree,,yes,
+6_58_1,6_58_1__denoised-y0-x3,susceptible,mem,30,strong - label and table agree,,yes,
+6_58_1,6_58_1__denoised-y1-x0,resistant,cpd,6,strong - label and table agree,,yes,
+6_58_1,6_58_1__denoised-y1-x1,resistant,amc,10,strong - label and table agree,,yes,
+6_58_1,6_58_1__denoised-y1-x2,resistant,cro,9,strong - label and table agree,,yes,"low OCR confidence (label 0.88, table 0.98)"
+6_58_1,6_58_1__denoised-y1-x3,resistant,tpz,16,strong - label and table agree,,yes,
+6_58_1,6_58_1__denoised-y2-x3,resistant,cn,6,strong - label and table agree,,yes,
+6_58_1,6_58_1__denoised-y2-x1,susceptible,ff,27,strong - label and table agree,,yes,
+6_58_1,6_58_1__denoised-y2-x2,susceptible,f100,17,strong - label and table agree,,yes,
+6_58_1,6_58_1__denoised-y3-x2,resistant,pef,6,strong - confirmed in image,yes,yes,diameter label 6 vs table 9 | table digit misread; label confirmed in image
+6_58_1,6_58_1__denoised-y3-x3,resistant,sxt,6,strong - label and table agree,,yes,
+6_58_1,6_58_1__denoised-y3-x0,susceptible,etp,30,strong - label and table agree,,yes,
+6_58_1,6_58_1__denoised-y3-x1,resistant,cip,6,strong - label and table agree,,yes,"low OCR confidence (label 0.97, table 0.88)"
+6_58_1,6_58_1__denoised-y2-x0,resistant,caz,9,strong - label and table agree,,yes,label found in enlarged crop (x2): '3CAZ9' (conf 0.92)
+6_67_1,6_67_1__denoised-y0-x0,resistant,am10,6,strong - label and table agree,,yes,
+6_67_1,6_67_1__denoised-y0-x1,susceptible,fep,28,strong - label and table agree,,yes,
+6_67_1,6_67_1__denoised-y0-x3,susceptible,mem,32,strong - label and table agree,,yes,
+6_67_1,6_67_1__denoised-y1-x0,resistant,cpd,6,strong - label and table agree,,yes,
+6_67_1,6_67_1__denoised-y1-x1,resistant,amc,20,strong - label and table agree,,yes,
+6_67_1,6_67_1__denoised-y1-x2,resistant,cro,20,strong - label and table agree,,yes,
+6_67_1,6_67_1__denoised-y1-x3,susceptible,tpz,27,strong - confirmed in image,yes,yes,"table diameter unreadable ('2 2272 2') | low OCR confidence (label 1.00, table 0.67)"
+6_67_1,6_67_1__denoised-y2-x0,susceptible,caz,22,strong - label and table agree,,yes,"label text 'WCAZ22' read as 'WCAZ', matched to table name | low OCR confidence (label 0.79, table 0.98)"
+6_67_1,6_67_1__denoised-y2-x1,susceptible,ff,37,strong - confirmed in image,yes,yes,diameter label 37 vs table 3 | table digit misread; label confirmed in image
+6_67_1,6_67_1__denoised-y2-x2,susceptible,f100,24,strong - label and table agree,,yes,
+6_67_1,6_67_1__denoised-y2-x3,resistant,cn,6,strong - label and table agree,,yes,"low OCR confidence (label 0.87, table 0.88)"
+6_67_1,6_67_1__denoised-y3-x0,susceptible,etp,38,strong - label and table agree,,yes,
+6_67_1,6_67_1__denoised-y3-x1,resistant,cip,6,strong - label and table agree,,yes,
+6_67_1,6_67_1__denoised-y3-x2,resistant,pef,6,strong - label and table agree,,yes,
+6_67_1,6_67_1__denoised-y3-x3,susceptible,sxt,32,strong - label and table agree,,yes,
+6_67_1,6_67_1__denoised-y0-x2,susceptible,fox,29,strong - confirmed in image,yes,yes,label not found by OCR; values come from the table row only
+7_14_1,7_14_1__denoised-y0-x0,not read,amc,6,strong - label and table agree,,yes,
+7_14_1,7_14_1__denoised-y0-x2,not read,tgc,17,strong - label and table agree,,yes,
+7_14_1,7_14_1__denoised-y0-x1,resistant,fep,6,strong - label and table agree,,yes,"low OCR confidence (label 0.99, table 0.89)"
+7_14_1,7_14_1__denoised-y0-x3,resistant,ipm,9,strong - label and table agree,,yes,"low OCR confidence (label 0.98, table 0.67)"
+7_14_1,7_14_1__denoised-y1-x1,resistant,tpz,6,strong - label and table agree,,yes,"label text 'PZ6' read as 'PZ', matched to table name"
+7_14_1,7_14_1__denoised-y1-x2,resistant,sam,6,strong - label and table agree,,yes,
+7_14_1,7_14_1__denoised-y1-x3,resistant,mem,6,strong - label and table agree,,yes,
+7_14_1,7_14_1__denoised-y2-x0,not read,atm,6,strong - label and table agree,,yes,"low OCR confidence (label 0.98, table 0.90)"
+7_14_1,7_14_1__denoised-y2-x1,resistant,cip,6,strong - label and table agree,,yes,
+7_14_1,7_14_1__denoised-y2-x2,resistant,lev,6,strong - label and table agree,,yes,
+7_14_1,7_14_1__denoised-y2-x3,not read,min,12,strong - label and table agree,,yes,
+7_14_1,7_14_1__denoised-y3-x3,resistant,sxt,6,strong - label and table agree,,yes,"low OCR confidence (label 0.99, table 0.80)"
+7_14_1,7_14_1__denoised-y3-x0,resistant,tob,6,strong - label and table agree,,yes,"low OCR confidence (label 0.98, table 0.89)"
+7_14_1,7_14_1__denoised-y3-x2,resistant,cn,6,strong - label and table agree,,yes,"low OCR confidence (label 0.95, table 0.78)"
+7_14_1,7_14_1__denoised-y3-x1,resistant,ak,6,strong - label and table agree,,yes,"low OCR confidence (label 0.91, table 0.87)"
+7_14_1,7_14_1__denoised-y1-x0,resistant,caz,6,strong - label and table agree,,yes,label found in enlarged crop (x2): 'CAZ6' (conf 0.91)
+7_15_1,7_15_1__denoised-y0-x1,resistant,fep,6,strong - label and table agree,,yes,
+7_15_1,7_15_1__denoised-y0-x2,resistant,fox,6,strong - label and table agree,,yes,"low OCR confidence (label 0.87, table 0.98)"
+7_15_1,7_15_1__denoised-y0-x0,resistant,am10,6,strong - label and table agree,,yes,
+7_15_1,7_15_1__denoised-y0-x3,intermediate,mem,20,strong - label and table agree,,yes,
+7_15_1,7_15_1__denoised-y1-x2,resistant,cro,6,strong - label and table agree,,yes,"low OCR confidence (label 0.88, table 0.98)"
+7_15_1,7_15_1__denoised-y1-x3,resistant,tpz,14,strong - label and table agree,,yes,
+7_15_1,7_15_1__denoised-y1-x1,resistant,amc,13,strong - label and table agree,,yes,
+7_15_1,7_15_1__denoised-y1-x0,resistant,cpd,6,strong - label and table agree,,yes,
+7_15_1,7_15_1__denoised-y2-x0,resistant,caz,6,strong - label and table agree,,yes,
+7_15_1,7_15_1__denoised-y2-x1,susceptible,ak,20,strong - label and table agree,,yes,
+7_15_1,7_15_1__denoised-y2-x2,resistant,tob,10,strong - label and table agree,,yes,
+7_15_1,7_15_1__denoised-y2-x3,resistant,cn,6,strong - label and table agree,,yes,
+7_15_1,7_15_1__denoised-y3-x0,resistant,etp,11,strong - label and table agree,,yes,
+7_15_1,7_15_1__denoised-y3-x1,resistant,cip,6,strong - label and table agree,,yes,
+7_15_1,7_15_1__denoised-y3-x2,resistant,pef,6,strong - label and table agree,,yes,
+7_15_1,7_15_1__denoised-y3-x3,not read,sxt,,needs your decision,yes,no - your decision,"white label ""SXT"" with no number or circle; table says N.read in result and diameter; no diameter to propose"
+7_18_1,7_18_1__denoised-y0-x0,resistant,am10,8,strong - label and table agree,,yes,"low OCR confidence (label 1.00, table 0.69)"
+7_18_1,7_18_1__denoised-y0-x2,resistant,fox,6,strong - confirmed in image,yes,yes,diameter label 6 vs table 9 | table digit misread; label confirmed in image
+7_18_1,7_18_1__denoised-y0-x3,resistant,mem,10,strong - label and table agree,,yes,
+7_18_1,7_18_1__denoised-y0-x1,resistant,fep,7,strong - confirmed in image,yes,yes,"diameter label 7 vs table 71 | low OCR confidence (label 0.94, table 0.89) | table digit misread; label confirmed in image"
+7_18_1,7_18_1__denoised-y1-x2,resistant,cro,6,strong - label and table agree,,yes,"low OCR confidence (label 0.93, table 0.81)"
+7_18_1,7_18_1__denoised-y1-x3,resistant,tpz,6,strong - label and table agree,,yes,"low OCR confidence (label 0.98, table 0.89)"
+7_18_1,7_18_1__denoised-y1-x1,resistant,amc,6,strong - label and table agree,,yes,"low OCR confidence (label 0.97, table 0.61)"
+7_18_1,7_18_1__denoised-y1-x0,resistant,cpd,6,strong - label and table agree,,yes,
+7_18_1,7_18_1__denoised-y2-x2,resistant,tob,6,strong - confirmed in image,yes,yes,"diameter label 6 vs table 9 | low OCR confidence (label 0.97, table 0.59) | table digit misread; label confirmed in image"
+7_18_1,7_18_1__denoised-y2-x3,resistant,cn,6,strong - label and table agree,,yes,"low OCR confidence (label 0.99, table 0.53)"
+7_18_1,7_18_1__denoised-y2-x0,resistant,caz,6,strong - label and table agree,,yes,"low OCR confidence (label 0.97, table 0.83)"
+7_18_1,7_18_1__denoised-y2-x1,resistant,ak,6,strong - confirmed in image,yes,yes,"diameter label 6 vs table 9 | low OCR confidence (label 0.97, table 0.68) | table digit misread; label confirmed in image"
+7_18_1,7_18_1__denoised-y3-x0,resistant,etp,6,strong - label and table agree,,yes,
+7_18_1,7_18_1__denoised-y3-x2,resistant,pef,6,strong - label and table agree,,yes,
+7_18_1,7_18_1__denoised-y3-x3,resistant,sxt,6,strong - label and table agree,,yes,"low OCR confidence (label 1.00, table 0.72)"
+7_18_1,7_18_1__denoised-y3-x1,resistant,cip,9,strong - confirmed in image,yes,yes,label not found by OCR; values come from the table row only
+7_22_1,7_22_1__denoised-y0-x1,resistant,fep,6,strong - label and table agree,,yes,
+7_22_1,7_22_1__denoised-y0-x2,resistant,fox,6,strong - label and table agree,,yes,"low OCR confidence (label 0.95, table 0.82)"
+7_22_1,7_22_1__denoised-y0-x3,resistant,mem,8,strong - label and table agree,,yes,
+7_22_1,7_22_1__denoised-y0-x0,resistant,am10,6,strong - label and table agree,,yes,
+7_22_1,7_22_1__denoised-y1-x1,resistant,amc,6,strong - label and table agree,,yes,
+7_22_1,7_22_1__denoised-y1-x2,resistant,cro,6,strong - label and table agree,,yes,
+7_22_1,7_22_1__denoised-y1-x3,resistant,tpz,6,strong - label and table agree,,yes,
+7_22_1,7_22_1__denoised-y1-x0,resistant,cpd,6,strong - label and table agree,,yes,
+7_22_1,7_22_1__denoised-y2-x1,susceptible,ak,25,strong - label and table agree,,yes,
+7_22_1,7_22_1__denoised-y2-x2,susceptible,tob,23,strong - label and table agree,,yes,
+7_22_1,7_22_1__denoised-y2-x3,susceptible,cn,24,strong - label and table agree,,yes,
+7_22_1,7_22_1__denoised-y3-x0,resistant,etp,6,strong - label and table agree,,yes,
+7_22_1,7_22_1__denoised-y3-x2,resistant,pef,6,strong - label and table agree,,yes,
+7_22_1,7_22_1__denoised-y3-x3,resistant,sxt,6,strong - label and table agree,,yes,
+7_22_1,7_22_1__denoised-y3-x1,resistant,cip,6,strong - label and table agree,,yes,
+7_22_1,7_22_1__denoised-y2-x0,resistant,caz,6,strong - label and table agree,,yes,label found in enlarged crop (x2): 'CAZ6' (conf 0.98)
