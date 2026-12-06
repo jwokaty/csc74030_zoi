@@ -47,15 +47,21 @@ def local_adapted_threshold(img, size, func=None, **kwargs):
 
 ## 2 Global Threshold with m = 2, 3 modes
 
+# Claude Sonnet 5.5 suggestion to fix empty group
 def new_T(img, T1, T2=None):
     if T2 is None:
         g1, g2 = img > T1, img <= T1
-        mu1, mu2 = img[g1].ravel().mean(), img[g2].ravel().mean()
-        return ((mu1 + mu2) / 2, )
-    else:
-        g1, g2, g3 = img <= T1, (T1 < img) & (img <= T2), img > T2
-        mu1, mu2, mu3 = img[g1].ravel().mean(), img[g2].ravel().mean(), img[g3].ravel().mean()
-        return ((mu1 + mu2) / 2, (mu2 + mu3) / 2)
+        if not (g1.any() and g2.any()):
+            return (T1,)
+        return ((img[g1].mean() + img[g2].mean()) / 2,)
+
+    g1, g2, g3 = img <= T1, (T1 < img) & (img <= T2), img > T2
+    new_T1, new_T2 = T1, T2
+    if g1.any() and g2.any():
+        new_T1 = (img[g1].mean() + img[g2].mean()) / 2
+    if g2.any() and g3.any():
+        new_T2 = (img[g2].mean() + img[g3].mean()) / 2
+    return (new_T1, new_T2)
 
 def global_threshold(img, T1, T2=None, limit=10):
     ts = []

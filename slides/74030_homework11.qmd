@@ -1,0 +1,246 @@
+---
+title: "csc74030 Homework 10"
+author: "Andres Wokaty and Tamoghna Chakraborty"
+format:
+  revealjs:
+    theme: default
+    smaller: true
+
+editor: visual
+---
+
+### Background
+
+:::: {.columns}
+
+::: {.column width="50%"}
+::: {style="font-size: 0.8em;"}
+Gram negative bacteria, like E. coli, have a strong barrier that makes them resistant to antibiotics \[1\]. A common two-step process first evaluates the minimal inhibitory concentrations (MICs) that depict inhibition of bacterial growth and can be used to classify a specimen as susceptible (responsive to treatment), resistant, or intermediate (treatment is less certain) \[2\]. Resistance is confirmed via a secondary diagnostic \[2\]. Kirby-Bauer disk diffusion is a common method used to initially screen for resistance; however, "reading and interpretation" are difficult to reproduce \[2\].
+:::
+:::
+
+::: {.column width="50%"}
+![](project/csc74030_zoi/slides/images11/plate.png){width="500"}
+:::
+
+::::
+
+::: {style="font-size: 0.5em;"}
+3.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
+:::
+
+------------------------------------------------------------------------
+
+### Abstract
+
+::: {style="font-size: 0.8em;"}
+This project aims to develop a system to classify antibiotic resistance observed on agar plates depicting the zones of inhibition of bacteria to antibiotics labeled by discs. The system employs computer vision techniques, such as segmentation, Haralick features, local binary pattern (LBP), and image pyramids, to process regions of interest of images taken by a SIRweb/SIRscan system. It also uses an agent to extract the ground truth labels, antibiotics, diameters, and ranges from dataset images and files. An SVM is trained to analyze the zones of inhibition to classify images by resistance.
+:::
+
+### Significance
+
+::: {style="font-size: 0.8em;"}
+-   This project contributes a denoised region of interest dataset and an augmented region of interest dataset, both with ground truth labels.
+-   The system has the potential to validate SIRscan/SIRweb readings.
+-   Demonstrates the effectiveness and reliability of using computer vision techniques with a trained SVM for diagnostics.
+:::
+
+------------------------------------------------------------------------
+
+### Pipeline
+
+::: {style="font-size: 0.8em;"}
+Our pipeline consists of data preparation, processing, generation augmented ROIs, preprocessing to reduce distortions, segmentation, feature extractions, and model training. Ground truth labels and other data are agentically extracted from images and documents.
+:::
+
+![](project/csc74030_zoi/slides/images11/zoi_pipeline_set2_colors.png){fig-align="center"}
+
+------------------------------------------------------------------------
+
+### Dataset
+
+::: {style="font-size: 0.8em;"}
+We have 225 1024 x 1024 inoculated plates with 16 antibiotics disks that may have zones of inhibition. At the time of our experiment, there are 3242 (3600) labeled regions of interest (ROI). We divide each plate into 16 ROIs. 358 ROIs are dropped that need manual verification. ROIs labeled `not read` are also dropped. The 3188 remaining ROIs have three classes of resistance: susceptible, resistant, and intermediate. The diameter class ranges from 6 to 42.
+
+| resistance   | count | \% label |
+|--------------|-------|----------|
+| susceptible  | 1989  | 61.4     |
+| resistant    | 1115  | 34.4     |
+| intermediate | 84    | 2.6      |
+:::
+
+![](images10/classes.png){fig-align="center"}
+
+::: {style="font-size: 0.5em;"}
+3.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
+:::
+
+------------------------------------------------------------------------
+
+### 1. Image Database (5)
+
+::: {style="font-size: 0.65em;"}
+We modify a set of whole slide images to simulate real world problems. We use 13 plates \* 16 roi = 208 rois with JPEG compression noise. We select all other images processed by FBCNN, a CNN to remove JPEG compression noise, as part of the high quality set. From the high quality set, we also brighten, darken, undo gamma correction, add blur, or add salt and pepper noise to an additional 
+`23 plates * 16 roi = 368 rois`. Note: JPEG compression are difficult to detect at this scale by the eye.
+:::
+
+![](project/csc74030_zoi/slides/images11/distortions.png){fig-align="center"}
+
+::: {style="font-size: 0.5em;"}
+3.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
+:::
+
+------------------------------------------------------------------------
+
+### 2. Image filtering & enhancement (10)
+
+::: {style="font-size: 0.65em;"}
+We evaluate for impulse noise and reduce by median filter. We also sharpen and apply histogram equalization to improve contrast. Although we improve the images, they are still affected by distortions.
+:::
+:::: {.columns}
+
+::: {.column width="50%"}
+![](project/csc74030_zoi/slides/images11/preprocessing1.png){width="460"}
+:::
+::: {.column width="50%"}
+![](project/csc74030_zoi/slides/images11/preprocessing2.png){width="460"}
+:::
+:::
+::: {style="font-size: 0.5em;"}
+3.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
+:::
+
+------------------------------------------------------------------------
+
+### 3. Image Segmentation (5)
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+::: {style="font-size: 0.65em;"}
+Initial experiments with segmentation failed to segment the image grouping both
+the zone of inhibition and disk due to the contrast of the two areas. Looking at the global threshold and setting $T1=1/3$ quartile and $T2=2/3$ quartile where $$
+g(x,y) =
+\begin{cases}
+a, & \text{if } f(x,y) > T_2 \\
+b, & \text{if } T_1 < f(x,y) \le T_2 \\
+c, & \text{if } f(x,y) \le T_1
+\end{cases}
+$$ and $$T = \frac{max+min}2$$we see that the disk and the zone of inhibition are generally split into different levels in the middle column on the right. However, we can combine the levels of the disk and zone of inhibition to create a custom mask to produce the column on the right.
+
+Our custom binary threshold still struggles to deal with glare, the background or edge of the plate, and other distortions.
+
+Note: `get_binary_image` uses `threshold_multiotsu` but could also use a global or multilevel threshold to segment into 3 levels.
+:::
+:::
+
+::: {.column width="50%"}
+![](project/csc74030_zoi/slides/images11/segmentation.png)
+:::
+:::
+
+::: {style="font-size: 0.5em;"}
+3.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
+:::
+
+------------------------------------------------------------------------
+
+### 4. Binary Object Feature Extraction (5)
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![](project/csc74030_zoi/slides/images11/geometric_features.png)
+:::
+::: {.column width="50%"}
+
+::: {style="font-size: 0.65em;"}
+We use the segmented image to get the area, convex area, perimeter, and
+horizontal projection.
+
+Here again we see that the background or edge of the plate as well as glare interfere with the signal in the top and bottom ROIs, both of which create a noisy projection as opposed to the middle image where the projection appears as a smooth curve.
+
+Note: To use with pyramid features, the projection will be scaled to 32 bins.
+:::
+:::
+:::
+::: {style="font-size: 0.5em;"}
+3.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
+:::
+------------------------------------------------------------------------
+
+### 5. Texture & Shape Feature Extraction (25)
+
+:::: {.columns}
+
+::: {.column width="25%"}
+::: {style="font-size: 0.55em;"}
+We will add the following as features:
+
+-   Haralick Entropy: $$C_e = - {\sum_i{\sum_j P_d(i,j) ln P_d(i,j)}}$$
+-   Haralick Energy: $$L_e={\sum^m_{i=m}{\sum^n_{i=1} |P_d(i,j)|}}$$
+-   Haralick Homogeneity: $$C_h= {\sum_i{\sum_j\frac{P_d(i,j)}{1+|i-j|}}}$$
+-   box counting
+-   chain code
+-   Local Binary Pattern
+
+Note: For Haralick features, we use 4 directions and `d=1`. For LBP, we do a simple version were we examine 8 neighbors.
+:::
+:::
+::: {.column width="75%"}
+![](project/csc74030_zoi/slides/images11/features.png)
+:::
+:::
+::: {style="font-size: 0.5em;"}
+3.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
+:::
+
+------------------------------------------------------------------------
+
+### 6. Feature Concatenation & Normalization (5)
+
+::: {style="font-size: 0.65em;"}
+We use all the features created in steps 5 with a Gaussian pyramid where the maximum number of levels `N=4` where the minimum image size is `32x32`. Due to the new levels, we group the projections in 32 bins to both make the projections comparable and reduce the number of columns.
+
+:::
+
+![](project/csc74030_zoi/slides/images11/pyramid.png)
+
+::: {style="font-size: 0.5em;"}
+3.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
+:::
+
+------------------------------------------------------------------------
+
+### 7. Classification and Inference (45)
+
+::: {style="font-size: 0.65em;"}
+:::
+
+------------------------------------------------------------------------
+
+------------------------------------------------------------------------
+
+### Conclusion
+
+::: {style="font-size: 0.65em;"}
+:::
+
+------------------------------------------------------------------------
+
+## References
+
+::: smaller
+1.  Lab Tests Guide. (2023). Gram positive vs gram negative bacteria. https://www.labtestsguide.com/gram-positive-vs-gram-negative-bacteria
+
+2.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms? Journal of Clinical Microbiology. https://doi.org/10.1128/jcm.00689-24
+
+3.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. https://doi.org/10.5061/dryad.5dv41nsfj
+
+4.  FBCNN: Jiang, J., Zhang, K., and Timofte, R. "Towards Flexible Blind JPEG Artifacts Removal." ICCV 2021. Code: https://github.com/jiaxi-jiang/FBCNN (Apache License 2.0). The denoising code is adapted from main_test_fbcnn_gray.py.
+:::
+
+## AI Acknowledgement
+
+Claude Sonnet 5.5 was used clarify concepts, troubleshoot, and write code to display image results more beneficially for the presentation. I also asked it to create a diagram of the pipeline.

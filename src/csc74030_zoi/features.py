@@ -9,11 +9,11 @@ def is_binary(image):
     values = np.unique(image)
     return bool(len(values) <= 2 and (set(values.tolist()) <= {0, 1, 255} or image.dtype == bool))
 
-def glcm(image, directions=[0, 45, 90, 135], d=1):
+def glcm(image, directions=(0, 45, 90, 135), d=1):
     """Reduces to 16"""
 
-    if len(directions) == 0 or not set(directions).issubset(set([0, 45, 90, 135])):
-        raise ValueError("Invalid direction. Must be at least one of [0, 45, 90, 135]")
+    if len(directions) == 0 or not set(directions).issubset(set((0, 45, 90, 135))):
+        raise ValueError("Invalid direction. Must be at least one of (0, 45, 90, 135)")
     # Convert to grayscale if color
     if len(image.shape) == 3:
         image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
@@ -38,7 +38,7 @@ def glcm(image, directions=[0, 45, 90, 135], d=1):
         normalized_tables[direction] = symmetric_glcm / symmetric_glcm.sum()
     return normalized_tables
 
-def haralick_features(image, k=2, n=1, directions=[0, 45, 90, 135], d=1):
+def haralick_features(image, k=2, n=1, directions=(0, 45, 90, 135), d=1):
     nt = glcm(image, directions=directions, d=d)
 
     features = {}
