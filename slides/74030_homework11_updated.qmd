@@ -510,8 +510,29 @@ Keep only the best `k` features by ANOVA F, for `k` from 10 to 1220. The ranking
 
 ### Conclusion
 
-::: {style="font-size: 0.65em;"}
+::: {style="font-size: 0.68em;"}
+-   An SVM with an RBF kernel classifies resistant against susceptible at 93.2% on 45 plates it never saw, against a 63.4% baseline.
+-   We split by plate rather than by ROI so the model cannot score well by recognising the plate instead of the zone.
+-   No single feature family carries the model. Dropping all 1024 LBP columns costs 1.3 points.
+-   Selection kept all 1220 features, and 200 features still reach 90.4%.
+-   Applying the learned cutoffs to the recorded diameters reaches 99.8%, so most of the remaining error is in measuring the zone, not in the labels or the cutoffs.
+-   The antibiotic is worth 4.3 points on its own, so part of the label is not in the image.
+-   PSNR falls after restoration because of histogram equalization, so we judge preprocessing by the classifier instead.
 :::
+
+------------------------------------------------------------------------
+
+### Future Work
+
+::: {style="font-size: 0.68em;"}
+-   412 of 3600 ROIs are unused: 358 need manual verification and the rest are labeled `not read`. Labeling them would add about 11% more data.
+-   The dataset provides fields we do not use yet. The antibiotic alone is worth 4.3 points, so other non-image fields may also help.
+-   Oversampling the 84 `intermediate` ROIs, for example with SMOTE, may make the three-class problem workable instead of dropping the class.
+-   Crop each ROI around the detected disk instead of a fixed 4 x 4 grid. 27.5% of zones are wider than the ROI can hold.
+-   Mask the plate rim and glare before thresholding, which is where segmentation fails.
+-   Replace the learned cutoffs with the published breakpoints for each antibiotic.
+:::
+
 
 ------------------------------------------------------------------------
 
