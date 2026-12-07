@@ -97,15 +97,10 @@ We modify a set of whole slide images to simulate real world problems. We use 13
 ::: {style="font-size: 0.65em;"}
 We evaluate for impulse noise and reduce by median filter. We also sharpen and apply histogram equalization to improve contrast. Although we improve the images, they are still affected by distortions.
 :::
-:::: {.columns}
 
-::: {.column width="50%"}
-![](project/csc74030_zoi/slides/images11/preprocessing1.png){width="460"}
-:::
-::: {.column width="50%"}
-![](project/csc74030_zoi/slides/images11/preprocessing2.png){width="460"}
-:::
-:::
+![](project/csc74030_zoi/slides/images11/s2_restoration_all.png){fig-align="center" width="730"}
+
+
 ::: {style="font-size: 0.5em;"}
 3.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
 :::
@@ -114,28 +109,16 @@ We evaluate for impulse noise and reduce by median filter. We also sharpen and a
 
 ### 2. Does the restoration actually help
 
-![](project/csc74030_zoi/slides/images11/s2_restoration_all.png){fig-align="center" width="730"}
 
-:::: {.columns}
-
-::: {.column width="55%"}
 ![](project/csc74030_zoi/slides/images11/s2_quality_metrics.png)
-:::
 
-::: {.column width="45%"}
 ::: {style="font-size: 0.62em;"}
 -   Equalisation is the last step for every image, so every restored histogram is flattened and spread
 -   **PSNR falls even when the image is easier to segment**, because it measures absolute pixel differences and equalisation deliberately moves them
 -   The third metric panel is the one that separates the families: intensity transforms shift the mean, noise and blur do not
 -   Judge restoration downstream, in section 7, not by PSNR
 :::
-:::
 
-::::
-
-::: {style="font-size: 0.5em;"}
-3.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
-:::
 
 ------------------------------------------------------------------------
 
@@ -195,6 +178,22 @@ Note: To use with pyramid features, the projection will be scaled to 32 bins.
 ::: {style="font-size: 0.5em;"}
 3.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
 :::
+
+------------------------------------------------------------------------
+
+### 5. How GLCM Works
+
+![](project/csc74030_zoi/slides/images11/s5_glcm_construction.png){fig-align="center" width="950"}
+
+::: {style="font-size: 0.62em;"}
+
+**GLCM** counts **pairs** of neighbouring pixels, not single pixels, so entry $(i,j)$ is how often level $i$ sits next to level $j$. Quantised to 16 levels, symmetrised, normalised. Haralick features are summaries of that matrix.
+:::
+
+::: {style="font-size: 0.5em;"}
+3.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
+:::
+
 ------------------------------------------------------------------------
 
 ### 5. Texture & Shape Feature Extraction (25)
@@ -219,23 +218,6 @@ Note: For Haralick features, we use 4 directions and `d=1`. For LBP, we do a sim
 ![](project/csc74030_zoi/slides/images11/features.png)
 :::
 :::
-::: {style="font-size: 0.5em;"}
-3.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
-:::
-
-------------------------------------------------------------------------
-
-### 5. What the texture features actually count
-
-![](project/csc74030_zoi/slides/images11/s5_glcm_construction.png){fig-align="center" width="950"}
-
-![](project/csc74030_zoi/slides/images11/s5_lbp_mechanism.png){fig-align="center" width="880"}
-
-::: {style="font-size: 0.62em;"}
--   **GLCM** counts **pairs** of neighbouring pixels, not single pixels, so entry $(i,j)$ is how often level $i$ sits next to level $j$. Quantised to 16 levels, symmetrised, normalised. Haralick features are summaries of that matrix.
--   **LBP** asks of each of the 8 neighbours "are you greater than or equal to me", giving one 8-bit code per pixel. It records **order, not magnitude**, which is why it survives a change in brightness. Code 255 is a flat region, so flat areas pile into one bin.
-:::
-
 ::: {style="font-size: 0.5em;"}
 3.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
 :::
@@ -268,31 +250,18 @@ Note: For Haralick features, we use 4 directions and `d=1`. For LBP, we do a sim
 
 ------------------------------------------------------------------------
 
-### 5. Do the features separate the classes
-
-![](project/csc74030_zoi/slides/images11/s5_features_by_class.png){fig-align="center" width="1010"}
-
-:::: {.columns}
-
-::: {.column width="58%"}
-![](project/csc74030_zoi/slides/images11/s5_lbp_by_class.png)
-:::
-
-::: {.column width="42%"}
-::: {style="font-size: 0.62em;"}
--   Susceptible ROIs have higher energy and homogeneity, lower entropy and contrast: a big smooth dark zone puts GLCM mass on the diagonal
--   Every box overlaps heavily, so **no single feature classifies anything**
--   The three mean LBP histograms look identical; the difference plot shows the signal is about 0.01 and spread over many codes
--   That is why LBP is the strongest single block and why no individual LBP bin matters
-:::
-:::
-
-::::
+### 5. LBP Histograms
 
 ::: {style="font-size: 0.5em;"}
+![](project/csc74030_zoi/slides/images11/s5_lbp_mechanism.png){fig-align="center" width="700"}
+
+**LBP** asks of each of the 8 neighbours "are you greater than or equal to me", giving one 8-bit code per pixel. It records **order, not magnitude**, which is why it survives a change in brightness. Code 255 is a flat region, so flat areas pile into one bin.
+![](project/csc74030_zoi/slides/images11/s5_lbp_by_class.png)
+
+The three mean LBP histograms look identical; the difference plot shows the signal is about 0.01 and spread over many codes
+
 3.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
 :::
-
 ------------------------------------------------------------------------
 
 ### 6. Feature Concatenation & Normalization (5)
@@ -456,7 +425,7 @@ Keep only the best `k` features by ANOVA F, for `k` from 10 to 1220. The ranking
 
 ------------------------------------------------------------------------
 
-### 7. Part of the label was never in the image
+### 7. Effect of adding nonimage feature, antibiotic
 
 :::: {.columns}
 
@@ -480,13 +449,7 @@ Keep only the best `k` features by ANOVA F, for `k` from 10 to 1220. The ranking
 
 ### 7. Where it fails, and why
 
-:::: {.columns}
-
-::: {.column width="66%"}
 ![](project/csc74030_zoi/slides/images11/s7_residuals.png)
-:::
-
-::: {.column width="34%"}
 
 ::: {style="font-size: 0.73em;"}
 -   Residuals centred, so no overall bias
@@ -500,11 +463,6 @@ Keep only the best `k` features by ANOVA F, for `k` from 10 to 1220. The ranking
 -   Mask the plate rim before thresholding
 -   Replace learned cutoffs with published breakpoints
 :::
-:::
-
-::::
-
-------------------------------------------------------------------------
 
 ------------------------------------------------------------------------
 
@@ -550,4 +508,4 @@ Keep only the best `k` features by ANOVA F, for `k` from 10 to 1220. The ranking
 
 ## AI Acknowledgement
 
-Claude Sonnet 5.5 was used clarify concepts, troubleshoot, and write code to display image results more beneficially for the presentation. I also asked it to create a diagram of the pipeline.
+Claude Sonnet 5.5 and Claude Opus 5 were used to clarify concepts, troubleshoot, and write code to display image results more beneficially for the presentation. It was also used to create a diagram of the pipeline.
