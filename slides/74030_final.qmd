@@ -55,7 +55,7 @@ This project aims to develop a system to classify antibiotic resistance observed
 ### Pipeline
 
 ::: {style="font-size: 0.65em;"}
-Our pipeline consists of data preparation, processing, generation augmented ROIs, preprocessing to reduce distortions, segmentation, feature extractions, and model training. Ground truth labels and other data are agentically extracted from images and documents. Note: although our pipeline includes segmentation, features relying on segmentation are later dropped in favor of a smaller set of discriminating features.
+Our pipeline consists of data preparation, processing, generation augmented ROIs, preprocessing to reduce distortions, segmentation, feature extractions, and model training. Ground truth labels and other data are agentically extracted from images and documents.
 :::
 
 ![](project/csc74030_zoi/slides/final/zoi_pipeline_set2_colors.png){fig-align="center"}
@@ -130,10 +130,65 @@ We evaluate for impulse noise and reduce by median filter. We also sharpen and a
 
 ------------------------------------------------------------------------
 
+### Image Segmentation
+
+:::::: columns
+:::: {.column width="50%"}
+::: {style="font-size: 0.65em;"}
+Initial experiments with segmentation failed to segment the image grouping both the zone of inhibition and disk due to the contrast of the two areas. Looking at the global threshold and setting $T1=1/3$ quartile and $T2=2/3$ quartile where $$
+g(x,y) =
+\begin{cases}
+a, & \text{if } f(x,y) > T_2 \\
+b, & \text{if } T_1 < f(x,y) \le T_2 \\
+c, & \text{if } f(x,y) \le T_1
+\end{cases}
+$$ and $$T = \frac{max+min}2$$we see that the disk and the zone of inhibition are generally split into different levels in the middle column on the right. However, we can combine the brightest and darkest levels of the disk and zone of inhibition to create a custom mask to produce a custom binary threshold on the right.
+
+Our custom binary threshold still struggles to deal with glare, the background or edge of the plate, and other distortions.
+
+Note: `get_binary_image` uses `threshold_multiotsu` but could also use a global or multilevel threshold to segment into 3 levels.
+:::
+::::
+
+::: {.column width="50%"}
+![](project/csc74030_zoi/slides/final/segmentation.png)
+:::
+::::::
+
+::: {style="font-size: 0.5em;"}
+2.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
+:::
+
+------------------------------------------------------------------------
+
+### Binary Object Feature Extraction
+
+:::::: columns
+::: {.column width="70%"}
+![](project/csc74030_zoi/slides/final/geometric_features.png)
+:::
+
+:::: {.column width="30%"}
+::: {style="font-size: 0.65em;"}
+We use the segmented image to get the area, convex area, perimeter, and both horizontal and vertical projections.
+
+Here again we see that the background or edge of the plate as well as glare interfere with the signal in the top and bottom ROIs, both of which create a noisy projection as opposed to the middle image where the projection appears as a smooth curve.
+
+Note: To use with pyramid features, we scale the projections to 32 bins.
+:::
+::::
+::::::
+
+::: {style="font-size: 0.5em;"}
+\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+:::
+
+------------------------------------------------------------------------
+
 ### Texture and Shape Feature Extraction
 
 :::::: {style="font-size: 0.65em;"}
-We use following Haralick features with 4 directions and `d=1`. We also use a simple Local Binary Pattern (LBP) algorithm that examines the surrounding 8 neighbors.
+In addition to the area, convex area, perimeter, and projections, we add Haralick features with 4 directions and `d=1`. We also add a simple Local Binary Pattern (LBP) algorithm that examines the surrounding 8 neighbors.
 
 ::::: columns
 ::: {.column width="30%"}
@@ -171,6 +226,30 @@ We use following Haralick features with 4 directions and `d=1`. We also use a si
 
 ------------------------------------------------------------------------
 
+### Shape and Boundary Features
+
+![](project/csc74030_zoi/slides/final/s5_box_counting.png){fig-align="center" width="1010"}
+
+:::::: columns
+::: {.column width="52%"}
+![](project/csc74030_zoi/slides/final/s5_chain_code.png)
+:::
+
+:::: {.column width="48%"}
+::: {style="font-size: 0.65em;"}
+-   **Box counting:** cover the mask with boxes of size $s$, count the occupied ones, shrink $s$. The slope of $\log N$ against $\log (1/s)$ is the dimension.
+-   Caveat: at $s=64$ a 256 px ROI is only 4 by 4 boxes, so $N=16$ is forced by the image size, and the largest boxes pull the fit.
+-   **Chain code:** walk the boundary and record which of 8 directions each step takes. A circle gives an even spread; a systematic excess along one axis is the scanner streaking leaking into the mask.
+:::
+::::
+::::::
+
+::: {style="font-size: 0.5em;"}
+\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+:::
+
+------------------------------------------------------------------------
+
 ### LBP Histograms
 
 ::: {style="font-size: 0.65em;"}
@@ -190,7 +269,7 @@ The three mean LBP histograms look identical; the difference plot shows the sign
 ### Feature Concatenation and Normalization
 
 ::: {style="font-size: 0.65em;"}
-We use all the features created with a Gaussian pyramid where the maximum number of levels `N=4` where the minimum image size is `32x32`. Due to the new levels, we group the projections in 32 bins to both make the projections comparable and reduce the number of columns.
+We use all the features created with a Gaussian pyramid where the maximum number of levels `N=2` where the minimum image size is `128x128`. Due to the new levels, we group the projections in 32 bins to both make the projections comparable and reduce the number of columns.
 :::
 
 ![](project/csc74030_zoi/slides/final/pyramid.png)
@@ -406,7 +485,7 @@ Keep only the best `k` features by ANOVA F, for `k` from 10 to 1220. The ranking
 
 ## References
 
-::: smaller
+::: {style="font-size: 0.65em;"}
 \[1\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “Image dataset of disk diffusion assay scanned with the SIRscan system”, Dryad. 2024. https://doi.org/10.5061/dryad.5dv41nsfj
 
 \[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
@@ -416,4 +495,6 @@ Keep only the best `k` features by ANOVA F, for `k` from 10 to 1220. The ranking
 
 ## AI Acknowledgement
 
+::: {style="font-size: 0.65em;"}
 Claude Sonnet 5.5 and Claude Opus 5 were used to clarify concepts, troubleshoot, and write code to display image results more beneficially for the presentation, including the pipeline diagram.
+:::
