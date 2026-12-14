@@ -33,7 +33,7 @@ Gram negative bacteria, like E. coli, have a strong barrier that makes them resi
 ### Abstract
 
 ::: {style="font-size: 0.65em;"}
-This project aims to develop a system to classify antibiotic resistance observed on agar plates depicting the zones of inhibition of bacteria to antibiotics labeled by disks. The system employs computer vision techniques, such as Haralick features, Local Binary Pattern (LBP), and image pyramids, to process regions of interest of images taken by a SIRweb/SIRscan system. It also uses an agent to extract the ground truth labels, antibiotics, diameters, and ranges from dataset images and files. An SVM is trained to analyze the zones of inhibition to classify images by resistance.
+This project aims to develop a system to classify antibiotic resistance observed on agar plates depicting the zones of inhibition of bacteria to antibiotics labeled by disks. The system employs computer vision techniques, such as chain codee, box counting, Haralick features, Local Binary Pattern (LBP), and image pyramids, to process regions of interest of images taken by a SIRweb/SIRscan system into features. It also uses an agent to extract the ground truth labels, antibiotics, diameters, and ranges from dataset images and files. An SVM is trained to analyze the zones of inhibition to classify images by resistance.
 :::
 
 ### Significance
@@ -170,7 +170,7 @@ Note: `get_binary_image` uses `threshold_multiotsu` but could also use a global 
 
 :::: {.column width="30%"}
 ::: {style="font-size: 0.65em;"}
-We use the segmented image to get the area, convex area, perimeter, and both horizontal and vertical projections.
+We use the segmented image to get the area, convex area, perimeter, chain code, box counting, and both horizontal and vertical projections.
 
 Here again we see that the background or edge of the plate as well as glare interfere with the signal in the top and bottom ROIs, both of which create a noisy projection as opposed to the middle image where the projection appears as a smooth curve.
 
@@ -188,7 +188,7 @@ Note: To use with pyramid features, we scale the projections to 32 bins.
 ### Texture and Shape Feature Extraction
 
 :::::: {style="font-size: 0.65em;"}
-In addition to the area, convex area, perimeter, and projections, we add Haralick features with 4 directions and `d=1`. We also add a simple Local Binary Pattern (LBP) algorithm that examines the surrounding 8 neighbors.
+We also add Haralick features with 4 directions and `d=1` and a simple Local Binary Pattern (LBP) algorithm that examines the surrounding 8 neighbors.
 
 ::::: columns
 ::: {.column width="30%"}
@@ -197,51 +197,12 @@ In addition to the area, convex area, perimeter, and projections, we add Haralic
 -   Haralick Contrast<br> $C(k, n)={\sum_{j}{\sum_{i} (i-j)^kP_b(i,j)^n}}$ where k=2, n=1
 -   Haralick Max<br> $C_m=max[P_d(i,j)]$
 -   Haralick Homogeneity<br> $C_h= {\sum_i{\sum_j\frac{P_d(i,j)}{1+|i-j|}}}$
--   Local Binary Pattern
 :::
 
 ::: {.column width="70%"}
 ![](project/csc74030_zoi/slides/final/features.png)
 :::
 :::::
-::::::
-
-::: {style="font-size: 0.5em;"}
-\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
-:::
-
-------------------------------------------------------------------------
-
-### GLCM for Haralick Features
-
-![](project/csc74030_zoi/slides/final/s5_glcm_construction.png){fig-align="center" width="950"}
-
-::: {style="font-size: 0.65em;"}
-**GLCM** counts **pairs** of neighbouring pixels, not single pixels, so entry $(i,j)$ is how often level $i$ sits next to level $j$. Quantised to 16 levels, symmetrised, normalised. Haralick features are summaries of that matrix.
-:::
-
-::: {style="font-size: 0.5em;"}
-\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
-:::
-
-------------------------------------------------------------------------
-
-### Shape and Boundary Features
-
-![](project/csc74030_zoi/slides/final/s5_box_counting.png){fig-align="center" width="1010"}
-
-:::::: columns
-::: {.column width="52%"}
-![](project/csc74030_zoi/slides/final/s5_chain_code.png)
-:::
-
-:::: {.column width="48%"}
-::: {style="font-size: 0.65em;"}
--   **Box counting:** cover the mask with boxes of size $s$, count the occupied ones, shrink $s$. The slope of $\log N$ against $\log (1/s)$ is the dimension.
--   Caveat: at $s=64$ a 256 px ROI is only 4 by 4 boxes, so $N=16$ is forced by the image size, and the largest boxes pull the fit.
--   **Chain code:** walk the boundary and record which of 8 directions each step takes. A circle gives an even spread; a systematic excess along one axis is the scanner streaking leaking into the mask.
-:::
-::::
 ::::::
 
 ::: {style="font-size: 0.5em;"}
