@@ -1,0 +1,419 @@
+---
+title: "Using Computer Vision Features to Evaluate the Zone of Inhibition"
+subtitle: "CUNY Graduate Center"
+author: "Andres Wokaty and Tamoghna Chakraborty"
+format:
+  revealjs:
+    theme: default
+    smaller: true
+
+editor: visual
+---
+
+### Background
+
+:::::: columns
+:::: {.column width="50%"}
+::: {style="font-size: 0.8em;"}
+Gram negative bacteria, like E. coli, have a strong barrier that makes them resistant to antibiotics. A common two-step process first evaluates the minimal inhibitory concentrations (MICs) that depict inhibition of bacterial growth and can be used to classify a specimen as susceptible (responsive to treatment), resistant, or intermediate (treatment is less certain) \[1\]. Resistance is confirmed via a secondary diagnostic \[1\]. Kirby-Bauer disk diffusion is a common method used to initially screen for resistance; however, "reading and interpretation" are difficult to reproduce \[1\].
+:::
+::::
+
+::: {.column width="50%"}
+![](project/csc74030_zoi/slides/final/plate.png){width="500"}
+:::
+::::::
+
+::: {style="font-size: 0.5em;"}
+\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+:::
+
+------------------------------------------------------------------------
+
+### Abstract
+
+::: {style="font-size: 0.65em;"}
+This project aims to develop a system to classify antibiotic resistance observed on agar plates depicting the zones of inhibition of bacteria to antibiotics labeled by disks. The system employs computer vision techniques, such as Haralick features, Local Binary Pattern (LBP), and image pyramids, to process regions of interest of images taken by a SIRweb/SIRscan system. It also uses an agent to extract the ground truth labels, antibiotics, diameters, and ranges from dataset images and files. An SVM is trained to analyze the zones of inhibition to classify images by resistance.
+:::
+
+### Significance
+
+::: {style="font-size: 0.65em;"}
+-   This project contributes a denoised region of interest dataset and an augmented region of interest dataset, both with ground truth labels.
+-   The system has the potential to validate SIRscan/SIRweb readings.
+-   Demonstrates the effectiveness and reliability of using computer vision techniques with a trained SVM for diagnostics.
+:::
+
+![](project/csc74030_zoi/slides/final/roi.png)
+
+::: {style="font-size: 0.5em;"}
+\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+:::
+
+------------------------------------------------------------------------
+
+### Pipeline
+
+::: {style="font-size: 0.65em;"}
+Our pipeline consists of data preparation, processing, generation augmented ROIs, preprocessing to reduce distortions, segmentation, feature extractions, and model training. Ground truth labels and other data are agentically extracted from images and documents. Note: although our pipeline includes segmentation, features relying on segmentation are later dropped in favor of a smaller set of discriminating features.
+:::
+
+![](project/csc74030_zoi/slides/final/zoi_pipeline_set2_colors.png){fig-align="center"}
+
+------------------------------------------------------------------------
+
+### Dataset
+
+::: {style="font-size: 0.65em;"}
+We have 225 1024 x 1024 inoculated plates with 16 antibiotics disks that may have zones of inhibition. At the time of our experiment, there are 3242 (3600) labeled regions of interest (ROI). We divide each plate into 16 ROIs. 358 ROIs are dropped that need manual verification. ROIs labeled `not read` are also dropped. The 3188 remaining ROIs have three classes of resistance: susceptible, resistant, and intermediate. The diameter class ranges from 6 to 42.
+:::
+
+![](project/csc74030_zoi/slides/final/classes.png){fig-align="center"}
+
+::: {style="font-size: 0.5em;"}
+\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+:::
+
+------------------------------------------------------------------------
+
+### Image Database
+
+::::::: columns
+:::: {.column width="75%"}
+::: {style="font-size: 0.65em;"}
+We modify a set of whole slide images to simulate real world problems. We use 13 plates \* 16 roi = 208 rois with JPEG compression noise. We select all other images processed by FBCNN, a CNN to remove JPEG compression noise, as part of the high quality set. From the high quality set, we also brighten, darken, undo gamma correction, add blur, or add salt and pepper noise to an additional `23 plates * 16 roi = 368 rois`. Note: JPEG compression are difficult to detect at this scale by the eye.
+:::
+::::
+
+:::: {.column width="25%"}
+::: {style="font-size: 0.5em;"}
+| resistance   | count | \% label |
+|--------------|-------|----------|
+| susceptible  | 1989  | 62.4     |
+| resistant    | 1115  | 35.0     |
+| intermediate | 84    | 2.6      |
+:::
+::::
+:::::::
+
+![](project/csc74030_zoi/slides/final/distortions.png){fig-align="center"}
+
+::: {style="font-size: 0.5em;"}
+\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+:::
+
+------------------------------------------------------------------------
+
+### Image Filtering and Enhancement
+
+::: {style="font-size: 0.65em;"}
+We evaluate for impulse noise and reduce by median filter. We also sharpen and apply histogram equalization to improve contrast. Although we improve the images, they are still affected by distortions.
+:::
+
+![](project/csc74030_zoi/slides/final/s2_restoration_all.png){fig-align="center"}
+
+::: {style="font-size: 0.5em;"}
+\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+:::
+
+------------------------------------------------------------------------
+
+### Effectiveness of Restoration
+
+![](project/csc74030_zoi/slides/final/s2_quality_metrics.png)
+
+::: {style="font-size: 0.65em;"}
+-   Equalisation is the last step for every image, so every restored histogram is flattened and spread
+-   **PSNR falls even when the image is easier to segment** because it measures absolute pixel differences and equalisation deliberately moves them
+-   On the far right, intensity separates the types of augmentations
+:::
+
+------------------------------------------------------------------------
+
+### Texture and Shape Feature Extraction
+
+:::::: {style="font-size: 0.65em;"}
+We use following Haralick features with 4 directions and `d=1`. We also use a simple Local Binary Pattern (LBP) algorithm that examines the surrounding 8 neighbors.
+
+::::: columns
+::: {.column width="30%"}
+-   Haralick Entropy<br> $C_e = - {\sum_i{\sum_j P_d(i,j) ln P_d(i,j)}}$
+-   Haralick Energy<br> $L_e={\sum_i{\sum_j P_d(i,j)^2}}$
+-   Haralick Contrast<br> $C(k, n)={\sum_{j}{\sum_{i} (i-j)^kP_b(i,j)^n}}$ where k=2, n=1
+-   Haralick Max<br> $C_m=max[P_d(i,j)]$
+-   Haralick Homogeneity<br> $C_h= {\sum_i{\sum_j\frac{P_d(i,j)}{1+|i-j|}}}$
+-   Local Binary Pattern
+:::
+
+::: {.column width="70%"}
+![](project/csc74030_zoi/slides/final/features.png)
+:::
+:::::
+::::::
+
+::: {style="font-size: 0.5em;"}
+\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+:::
+
+------------------------------------------------------------------------
+
+### GLCM for Haralick Features
+
+![](project/csc74030_zoi/slides/final/s5_glcm_construction.png){fig-align="center" width="950"}
+
+::: {style="font-size: 0.65em;"}
+**GLCM** counts **pairs** of neighbouring pixels, not single pixels, so entry $(i,j)$ is how often level $i$ sits next to level $j$. Quantised to 16 levels, symmetrised, normalised. Haralick features are summaries of that matrix.
+:::
+
+::: {style="font-size: 0.5em;"}
+\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+:::
+
+------------------------------------------------------------------------
+
+### LBP Histograms
+
+::: {style="font-size: 0.65em;"}
+![](project/csc74030_zoi/slides/final/s5_lbp_mechanism.png){fig-align="center" width="700"}
+
+**LBP** asks of each of the 8 neighbours "are you greater than or equal to me", giving one 8-bit code per pixel. It records **order, not magnitude**, which is why it survives a change in brightness. Code 255 is a flat region, so flat areas pile into one bin. ![](project/csc74030_zoi/slides/final/s5_lbp_by_class.png)
+
+The three mean LBP histograms look identical; the difference plot shows the signal is about 0.01 and spread over many codes
+:::
+
+::: {style="font-size: 0.5em;"}
+\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+:::
+
+------------------------------------------------------------------------
+
+### Feature Concatenation and Normalization
+
+::: {style="font-size: 0.65em;"}
+We use all the features created with a Gaussian pyramid where the maximum number of levels `N=4` where the minimum image size is `32x32`. Due to the new levels, we group the projections in 32 bins to both make the projections comparable and reduce the number of columns.
+:::
+
+![](project/csc74030_zoi/slides/final/pyramid.png)
+
+::: {style="font-size: 0.5em;"}
+\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+:::
+
+------------------------------------------------------------------------
+
+### Classification and Inference
+
+::: {style="font-size: 0.65em;"}
+-   84 `intermediate`ROIs are dropped due to low (2.6%) representation. For `cip` it spans 22 to 32 mm against susceptible 25 to 40 mm, so part of it is not separable from image plus drug.
+-   Task is resistant against susceptible, 3104 ROIs.
+-   **Split by plate, not by ROI.** 16 ROIs per plate share its lighting, streaking and lawn.
+-   Plates ordered by susceptible share, every fifth held out. No feature involved.
+-   Model choice, ablation, selection and cutoffs all fitted inside `GroupKFold` folds of the training plates. Held-out plates scored once.
+
+|       | plates | ROIs | resistant | susceptible | baseline |
+|-------|--------|------|-----------|-------------|----------|
+| train | 180    | 2468 | 882       | 1586        | 64.3%    |
+| test  | 45     | 636  | 233       | 403         | 63.4%    |
+:::
+
+![](project/csc74030_zoi/slides/final/s7_split.png){fig-align="center" width="1010"}
+
+------------------------------------------------------------------------
+
+### Which Features Improve Accuracy
+
+::::: columns
+::: {.column width="52%"}
+![](project/csc74030_zoi/slides/final/s7_ablation_families.png)
+:::
+
+::: {.column width="48%"}
+![](project/csc74030_zoi/slides/final/s7_ablation_pyramid.png)
+:::
+:::::
+
+::::::::: columns
+:::: {.column width="33%"}
+::: {style="font-size: 0.65em;"}
+| features             | accuracy  |
+|----------------------|-----------|
+| LBP (1024)           | 85.7%     |
+| Haralick (20)        | 81.5%     |
+| projection (128)     | 78.1%     |
+| areas (12)           | 77.2%     |
+| box counting (4)     | 74.9%     |
+| chain code (32)      | 68.2%     |
+| **all (1220)**       | **87.9%** |
+| all except LBP (196) | 86.6%     |
+:::
+::::
+
+:::: {.column width="27%"}
+::: {style="font-size: 0.65em;"}
+| pyramid levels | accuracy |
+|----------------|----------|
+| 256 only       | 86.3%    |
+| to 128         | 85.5%    |
+| to 64          | 87.6%    |
+| to 32          | 87.9%    |
+:::
+::::
+
+:::: {.column width="40%"}
+::: {style="font-size: 0.65em;"}
+-   Linear SVM, cross-validated on training plates only
+-   Baseline is 64.3%
+-   No family carries the model: dropping all 1024 LBP columns costs 1.3 points
+-   The pyramid as a whole is worth about a point over the 256 level alone
+:::
+::::
+:::::::::
+
+------------------------------------------------------------------------
+
+### How Many Features Does the Model Need
+
+:::::: columns
+::: {.column width="56%"}
+![](project/csc74030_zoi/slides/final/s7_selection_curve.png)
+:::
+
+:::: {.column width="44%"}
+::: {style="font-size: 0.65em;"}
+Keep only the best `k` features by ANOVA F, for `k` from 10 to 1220. The ranking sits **inside the pipeline**, refitted on every training fold, so it never sees the fold it scores.
+
+| kept | accuracy |     | kept     | accuracy  |
+|------|----------|-----|----------|-----------|
+| 10   | 84.4%    |     | 200      | 90.4%     |
+| 20   | 86.0%    |     | 400      | 90.6%     |
+| 50   | 87.6%    |     | 800      | 91.0%     |
+| 100  | 89.0%    |     | **1220** | **91.5%** |
+
+-   Accuracy never turns over, so selection kept everything
+-   An RBF SVM is not damaged by weak features: they barely move the kernel distance
+-   **200 features reach 90.4%**, within about a point, using one sixth of the columns
+:::
+::::
+::::::
+
+------------------------------------------------------------------------
+
+### Results on Plate ROIs Not Seen Previously by the Model
+
+![](project/csc74030_zoi/slides/final/s7_results.png){fig-align="center" width="1010"}
+
+::::::::: columns
+:::: {.column width="46%"}
+::: {style="font-size: 0.65em;"}
+**636 ROIs, 45 held-out plates**
+
+| model        | accuracy  | macro-F1  |
+|--------------|-----------|-----------|
+| baseline     | 63.4%     | 0.388     |
+| **SVM, RBF** | **93.2%** | **0.928** |
+| two-stage    | 89.3%     | 0.889     |
+| oracle       | 99.8%     | 0.998     |
+:::
+::::
+
+:::: {.column width="28%"}
+::: {style="font-size: 0.65em;"}
+**Diameter regression**
+
+|                     | mm    |
+|---------------------|-------|
+| MAE                 | 3.67  |
+| predicting the mean | 7.70  |
+| $R^2$               | 0.738 |
+:::
+::::
+
+:::: {.column width="26%"}
+::: {style="font-size: 0.65em;"}
+-   Chosen on training plates: RBF 91.5%, linear 87.9%
+-   Selection kept all 1220, so those two bars coincide
+:::
+::::
+:::::::::
+
+------------------------------------------------------------------------
+
+### Effect of Adding an Antibiotic Text Feature
+
+::::: columns
+::: {.column width="31%"}
+![](project/csc74030_zoi/slides/final/s7_antibiotic_gain.png)
+:::
+
+::: {.column width="69%"}
+![](project/csc74030_zoi/slides/final/s7_breakpoints.png)
+:::
+:::::
+
+::: {style="font-size: 0.65em;"}
+-   Antibiotic added as a one-hot block: 87.9% to 92.1%, **+4.3 points** that are metadata, not pixels
+-   Learned cutoffs span 6 to 27 mm, median 20 mm
+-   One global cutoff would be wrong for most drugs, so the second stage looks it up per antibiotic
+:::
+
+------------------------------------------------------------------------
+
+### Where the Model Fails and Why
+
+![](project/csc74030_zoi/slides/final/s7_residuals.png)
+
+::: {style="font-size: 0.65em;"}
+-   Residuals centred, so no overall bias
+-   At 6 mm it can only over-predict
+-   Above 35 mm it under-predicts
+-   ROI covers about 27.8 mm at 9.2 px per mm, and **27.5% of zones are wider than that**, so the mask is truncated and every area feature saturates
+
+**Next**
+
+-   Crop around the detected disk, not a fixed grid
+-   Mask the plate rim before thresholding
+-   Replace learned cutoffs with published breakpoints
+:::
+
+------------------------------------------------------------------------
+
+### Conclusion
+
+::: {style="font-size: 0.65em;"}
+-   An SVM with an RBF kernel classifies resistant against susceptible at 93.2% on 45 plates it never saw, against a 63.4% baseline.
+-   We split by plate rather than by ROI so the model cannot score well by recognising the plate instead of the zone.
+-   No single feature family carries the model. Dropping all 1024 LBP columns costs 1.3 points.
+-   Selection kept all 1220 features, and 200 features still reach 90.4%.
+-   Applying the learned cutoffs to the recorded diameters reaches 99.8%, so most of the remaining error is in measuring the zone, not in the labels or the cutoffs.
+-   The antibiotic is worth 4.3 points on its own, so part of the label is not in the image.
+-   PSNR falls after restoration because of histogram equalization, so we judge preprocessing by the classifier instead.
+:::
+
+------------------------------------------------------------------------
+
+### Future Work
+
+::: {style="font-size: 0.65em;"}
+-   412 of 3600 ROIs are unused: 358 need manual verification and the rest are labeled `not read`. Labeling them would add about 11% more data.
+-   The dataset provides fields we do not use yet. The antibiotic alone is worth 4.3 points, so other non-image fields may also help.
+-   Oversampling the 84 `intermediate` ROIs, for example with SMOTE, may make the three-class problem workable instead of dropping the class.
+-   Crop each ROI around the detected disk instead of a fixed 4 x 4 grid. 27.5% of zones are wider than the ROI can hold.
+-   Mask the plate rim and glare before thresholding, which is where segmentation fails.
+-   Replace the learned cutoffs with the published breakpoints for each antibiotic.
+:::
+
+------------------------------------------------------------------------
+
+## References
+
+::: smaller
+\[1\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “Image dataset of disk diffusion assay scanned with the SIRscan system”, Dryad. 2024. https://doi.org/10.5061/dryad.5dv41nsfj
+
+\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+
+\[3\] FBCNN: Jiang, J., Zhang, K., and Timofte, R. “Towards Flexible Blind JPEG Artifacts Removal,” ICCV. 2021. https://github.com/jiaxi-jiang/FBCNN
+:::
+
+## AI Acknowledgement
+
+Claude Sonnet 5.5 and Claude Opus 5 were used to clarify concepts, troubleshoot, and write code to display image results more beneficially for the presentation, including the pipeline diagram.
