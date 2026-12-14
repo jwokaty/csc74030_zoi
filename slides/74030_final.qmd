@@ -270,12 +270,12 @@ We use all the features created with a Gaussian pyramid where the maximum number
 | removed from the full set   | CV    | cost     |
 |-----------------------------|-------|----------|
 | nothing, all 674            | 92.2% |          |
-| LBP (512)                   | 90.4% | **-1.8** |
-| horizontal projection (64)  | 91.3% | **-0.9** |
+| LBP (512)                   | 90.5% | **-1.7** |
+| horizontal projection (64)  | 91.2% | **-1.0** |
 | vertical projection (64)    | 91.5% | **-0.7** |
-| Haralick (10)               | 92.3% | +0.1     |
+| Haralick (10)               | 92.4% | +0.2     |
 | box counting (2)            | 92.2% | 0.0      |
-| chain code (16)             | 92.2% | 0.0      |
+| chain code (16)             | 92.3% | +0.1     |
 :::
 ::::
 
@@ -288,7 +288,7 @@ We use all the features created with a Gaussian pyramid where the maximum number
 -   **Three contribute nothing measurable:** Haralick, box counting, chain code. Removing Haralick
     is fractionally better on both splits
 -   We keep them because the cost is zero and they are part of the method, not because they help
--   Both pyramid levels together, 92.2%, beat either alone, 91.5% and 91.7%
+-   Both pyramid levels together, 92.2%, beat either alone, 91.6% and 91.4%
 :::
 ::::
 :::::::
@@ -308,14 +308,14 @@ Keep only the best `k` columns by ANOVA F, for `k` from 10 to 674. The ranking s
 
 | kept | CV accuracy |     | kept    | CV accuracy |
 |------|-------------|-----|---------|-------------|
-| 10   | 85.7%       |     | 200     | 91.5%       |
-| 20   | 86.6%       |     | 400     | 91.7%       |
+| 10   | 85.9%       |     | 200     | 91.3%       |
+| 20   | 86.6%       |     | 400     | 91.8%       |
 | 50   | 86.9%       |     | **674** | **92.2%**   |
 | 100  | 89.2%       |     |         |             |
 
 -   Accuracy never turns over, so selection keeps everything
 -   An RBF SVM is not damaged by weak columns: they barely move the kernel distance
--   **200 columns reach 91.5%**, within 0.7 of the full set, using under a third of them
+-   **200 columns reach 91.3%**, within 0.9 of the full set, using under a third of them
 -   Selection takes **0 of 10 Haralick** and **0 of 16 chain code** columns
 :::
 ::::
@@ -336,7 +336,7 @@ Keep only the best `k` columns by ANOVA F, for `k` from 10 to 674. The ranking s
 |--------------|-----------|-----------|
 | baseline     | 63.4%     | 0.388     |
 | **SVM, RBF** | **93.2%** | **0.928** |
-| two-stage    | 92.0%     | 0.916     |
+| two-stage    | 93.2%     | 0.929     |
 | oracle       | 99.8%     | 0.998     |
 :::
 ::::
@@ -347,15 +347,15 @@ Keep only the best `k` columns by ANOVA F, for `k` from 10 to 674. The ranking s
 
 |                     | mm    |
 |---------------------|-------|
-| MAE                 | 3.09  |
+| MAE                 | 3.05  |
 | predicting the mean | 7.70  |
-| $R^2$               | 0.797 |
+| $R^2$               | 0.806 |
 :::
 ::::
 
 :::: {.column width="26%"}
 ::: {style="font-size: 0.65em;"}
--   Chosen on training plates: RBF 92.2%, linear 85.6%
+-   Chosen on training plates: RBF 92.2%, linear 86.2%
 -   Selection kept all 674, so those two bars coincide
 :::
 ::::
@@ -376,7 +376,7 @@ Keep only the best `k` columns by ANOVA F, for `k` from 10 to 674. The ranking s
 :::::
 
 ::: {style="font-size: 0.65em;"}
--   Antibiotic added as a one-hot block: 85.6% to 90.6%, **+5.0 points** that are metadata, not pixels
+-   Antibiotic added as a one-hot block: 86.2% to 90.7%, **+4.5 points** that are metadata, not pixels
 -   Learned cutoffs span 6 to 27 mm, median 20 mm
 -   One global cutoff would be wrong for most drugs, so the second stage looks it up per antibiotic
 :::
@@ -442,7 +442,7 @@ Zero the two lowest bit planes with `image & 0b11111100`, then recompute edges o
 | Fough et al. 2026, Mask R-CNN \[5\] | whole plate | yes | yes | 84.7% | MAE 0.76 mm |
 | Fough et al. 2026, Hough transform \[5\] | whole plate | yes | yes | 18.5% | MAE 4.42 mm |
 | Nguyen et al. 2025, Faster R-CNN \[6\] | whole plate | yes | yes | not reported | 89.5% tech. agreement |
-| **ours, RBF SVM on texture features** | **256 px crop** | **no** | **no** | **93.2%** | MAE 2.93 mm |
+| **ours, RBF SVM on texture features** | **256 px crop** | **no** | **no** | **93.2%** | MAE 2.80 mm |
 :::
 
 ::: {style="font-size: 0.6em;"}
@@ -463,10 +463,10 @@ Zero the two lowest bit planes with `image & 0b11111100`, then recompute edges o
 ::: {style="font-size: 0.65em;"}
 -   An SVM with an RBF kernel classifies resistant against susceptible at 93.2% on 45 plates it never saw, against a 63.4% baseline.
 -   We split by plate rather than by ROI so the model cannot score well by recognising the plate instead of the zone.
--   LBP is the one family that carries real weight: dropping all 512 LBP columns costs 1.8 points. Haralick, box counting and chain code cost nothing measurable.
--   Selection kept all 674 columns, and 200 columns still reach 91.5%.
+-   LBP is the one family that carries real weight: dropping all 512 LBP columns costs 1.7 points. Haralick, box counting and chain code cost nothing measurable.
+-   Selection kept all 674 columns, and 200 columns still reach 91.3%.
 -   Applying the learned cutoffs to the recorded diameters reaches 99.8%, so most of the remaining error is in measuring the zone, not in the labels or the cutoffs.
--   The antibiotic is worth 5.0 points on its own, so part of the label is not in the image.
+-   The antibiotic is worth 4.5 points on its own, so part of the label is not in the image.
 -   PSNR falls after restoration because of histogram equalization, so we judge preprocessing by the classifier instead.
 :::
 
@@ -476,7 +476,7 @@ Zero the two lowest bit planes with `image & 0b11111100`, then recompute edges o
 
 ::: {style="font-size: 0.65em;"}
 -   412 of 3600 ROIs are unused: 358 need manual verification and the rest are labeled `not read`. Labeling them would add about 11% more data.
--   The dataset provides fields we do not use yet. The antibiotic alone is worth 5.0 points, so other non-image fields may also help.
+-   The dataset provides fields we do not use yet. The antibiotic alone is worth 4.5 points, so other non-image fields may also help.
 -   Oversampling the 84 `intermediate` ROIs, for example with SMOTE, may make the three-class problem workable instead of dropping the class.
 -   Crop each ROI around the detected disk instead of a fixed 4 x 4 grid. 27.5% of zones are wider than the ROI can hold.
 -   Mask the plate rim and glare before thresholding, which is where segmentation fails.
