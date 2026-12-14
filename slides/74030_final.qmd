@@ -260,54 +260,38 @@ We use all the features created with a Gaussian pyramid where the maximum number
 
 ------------------------------------------------------------------------
 
-### Which Features Improve Accuracy
+### Which Features Earn Their Place
 
-::::: columns
-::: {.column width="52%"}
-![](project/csc74030_zoi/slides/final/s7_ablation_families.png)
-:::
+![](project/csc74030_zoi/slides/final/s8_slide_ablation_rbf.png){fig-align="center"}
 
-::: {.column width="48%"}
-![](project/csc74030_zoi/slides/final/s7_ablation_pyramid.png)
-:::
-:::::
-
-::::::::: columns
-:::: {.column width="33%"}
-::: {style="font-size: 0.65em;"}
-| features             | accuracy  |
-|----------------------|-----------|
-| LBP (1024)           | 85.7%     |
-| Haralick (20)        | 81.5%     |
-| projection (128)     | 78.1%     |
-| areas (12)           | 77.2%     |
-| box counting (4)     | 74.9%     |
-| chain code (32)      | 68.2%     |
-| **all (1220)**       | **87.9%** |
-| all except LBP (196) | 86.6%     |
+::::::: columns
+:::: {.column width="46%"}
+::: {style="font-size: 0.58em;"}
+| removed from the full set   | CV    | cost     |
+|-----------------------------|-------|----------|
+| nothing, all 674            | 92.2% |          |
+| LBP (512)                   | 90.4% | **-1.8** |
+| horizontal projection (64)  | 91.3% | **-0.9** |
+| vertical projection (64)    | 91.5% | **-0.7** |
+| Haralick (10)               | 92.3% | +0.1     |
+| box counting (2)            | 92.2% | 0.0      |
+| chain code (16)             | 92.2% | 0.0      |
 :::
 ::::
 
-:::: {.column width="27%"}
-::: {style="font-size: 0.65em;"}
-| pyramid levels | accuracy |
-|----------------|----------|
-| 256 only       | 86.3%    |
-| to 128         | 85.5%    |
-| to 64          | 87.6%    |
-| to 32          | 87.9%    |
+:::: {.column width="54%"}
+::: {style="font-size: 0.6em;"}
+-   RBF SVM throughout, cross-validated on the **180 training plates only**. Baseline 64.3%
+-   Read the **leave-one-out** column, not each family alone. Every family clears the baseline on
+    its own because the signal is strong, which says nothing about whether it is needed
+-   **Four earn their place:** LBP, both projections, areas
+-   **Three contribute nothing measurable:** Haralick, box counting, chain code. Removing Haralick
+    is fractionally better on both splits
+-   We keep them because the cost is zero and they are part of the method, not because they help
+-   Both pyramid levels together, 92.2%, beat either alone, 91.5% and 91.7%
 :::
 ::::
-
-:::: {.column width="40%"}
-::: {style="font-size: 0.65em;"}
--   Linear SVM, cross-validated on training plates only
--   Baseline is 64.3%
--   No family carries the model: dropping all 1024 LBP columns costs 1.3 points
--   The pyramid as a whole is worth about a point over the 256 level alone
-:::
-::::
-:::::::::
+:::::::
 
 ------------------------------------------------------------------------
 
@@ -320,18 +304,19 @@ We use all the features created with a Gaussian pyramid where the maximum number
 
 :::: {.column width="44%"}
 ::: {style="font-size: 0.65em;"}
-Keep only the best `k` features by ANOVA F, for `k` from 10 to 1220. The ranking sits **inside the pipeline**, refitted on every training fold, so it never sees the fold it scores.
+Keep only the best `k` columns by ANOVA F, for `k` from 10 to 674. The ranking sits **inside the pipeline**, refitted on every training fold, so it never sees the fold it scores.
 
-| kept | accuracy |     | kept     | accuracy  |
-|------|----------|-----|----------|-----------|
-| 10   | 84.4%    |     | 200      | 90.4%     |
-| 20   | 86.0%    |     | 400      | 90.6%     |
-| 50   | 87.6%    |     | 800      | 91.0%     |
-| 100  | 89.0%    |     | **1220** | **91.5%** |
+| kept | CV accuracy |     | kept    | CV accuracy |
+|------|-------------|-----|---------|-------------|
+| 10   | 85.7%       |     | 200     | 91.5%       |
+| 20   | 86.6%       |     | 400     | 91.7%       |
+| 50   | 86.9%       |     | **674** | **92.2%**   |
+| 100  | 89.2%       |     |         |             |
 
--   Accuracy never turns over, so selection kept everything
--   An RBF SVM is not damaged by weak features: they barely move the kernel distance
--   **200 features reach 90.4%**, within about a point, using one sixth of the columns
+-   Accuracy never turns over, so selection keeps everything
+-   An RBF SVM is not damaged by weak columns: they barely move the kernel distance
+-   **200 columns reach 91.5%**, within 0.7 of the full set, using under a third of them
+-   Selection takes **0 of 10 Haralick** and **0 of 16 chain code** columns
 :::
 ::::
 ::::::
@@ -351,27 +336,27 @@ Keep only the best `k` features by ANOVA F, for `k` from 10 to 1220. The ranking
 |--------------|-----------|-----------|
 | baseline     | 63.4%     | 0.388     |
 | **SVM, RBF** | **93.2%** | **0.928** |
-| two-stage    | 89.3%     | 0.889     |
+| two-stage    | 92.0%     | 0.916     |
 | oracle       | 99.8%     | 0.998     |
 :::
 ::::
 
 :::: {.column width="28%"}
 ::: {style="font-size: 0.65em;"}
-**Diameter regression**
+**Diameter regression**, cross-validated
 
 |                     | mm    |
 |---------------------|-------|
-| MAE                 | 3.67  |
+| MAE                 | 3.09  |
 | predicting the mean | 7.70  |
-| $R^2$               | 0.738 |
+| $R^2$               | 0.797 |
 :::
 ::::
 
 :::: {.column width="26%"}
 ::: {style="font-size: 0.65em;"}
--   Chosen on training plates: RBF 91.5%, linear 87.9%
--   Selection kept all 1220, so those two bars coincide
+-   Chosen on training plates: RBF 92.2%, linear 85.6%
+-   Selection kept all 674, so those two bars coincide
 :::
 ::::
 :::::::::
@@ -391,7 +376,7 @@ Keep only the best `k` features by ANOVA F, for `k` from 10 to 1220. The ranking
 :::::
 
 ::: {style="font-size: 0.65em;"}
--   Antibiotic added as a one-hot block: 87.9% to 92.1%, **+4.3 points** that are metadata, not pixels
+-   Antibiotic added as a one-hot block: 85.6% to 90.6%, **+5.0 points** that are metadata, not pixels
 -   Learned cutoffs span 6 to 27 mm, median 20 mm
 -   One global cutoff would be wrong for most drugs, so the second stage looks it up per antibiotic
 :::
@@ -417,15 +402,71 @@ Keep only the best `k` features by ANOVA F, for `k` from 10 to 1220. The ranking
 
 ------------------------------------------------------------------------
 
+### Removing the Two Least Significant Bit Planes
+
+:::::: columns
+::: {.column width="62%"}
+![](project/csc74030_zoi/slides/final/s8_bitplanes.png){fig-align="center"}
+:::
+
+:::: {.column width="38%"}
+::: {style="font-size: 0.6em;"}
+Zero the two lowest bit planes with `image & 0b11111100`, then recompute edges on 240 ROIs.
+
+| planes removed | Canny agreement | Sobel correlation |
+|----------------|-----------------|-------------------|
+| 1              | 0.950           | 0.9999            |
+| **2**          | **0.896**       | **0.9993**        |
+| 3              | 0.818           | 0.9968            |
+| 4              | 0.674           | 0.9863            |
+
+-   **Gradients survive.** Mean Sobel error 3.56 against a mean magnitude of 100, and Canny still
+    finds 93.9% of the original edge pixels
+-   **Haralick cannot change at all.** The GLCM quantises with `image // 16`, keeping only the top
+    four bits, so the invariance holds by construction
+-   **LBP is the one family that moves**, because it records the sign of neighbour minus centre and
+    the low bits decide that in near-flat regions, 13.1% of pixels
+:::
+::::
+::::::
+
+------------------------------------------------------------------------
+
+### Comparison With Published Work
+
+::: {style="font-size: 0.55em;"}
+| system | input | finds zone | measures mm | S/I/R | diameter error |
+|--------|-------|------------|-------------|-------|----------------|
+| Ciftci et al. 2026, YOLO11n \[4\] | whole plate | yes | yes | 94.2% | MAE 0.42 mm |
+| Fough et al. 2026, classical + OCR \[5\] | whole plate | yes | yes | 99.0% | MAE 1.18 mm |
+| Fough et al. 2026, Mask R-CNN \[5\] | whole plate | yes | yes | 84.7% | MAE 0.76 mm |
+| Fough et al. 2026, Hough transform \[5\] | whole plate | yes | yes | 18.5% | MAE 4.42 mm |
+| Nguyen et al. 2025, Faster R-CNN \[6\] | whole plate | yes | yes | not reported | 89.5% tech. agreement |
+| **ours, RBF SVM on texture features** | **256 px crop** | **no** | **no** | **93.2%** | MAE 2.93 mm |
+:::
+
+::: {style="font-size: 0.6em;"}
+-   Those systems **detect and measure**, then look S/I/R up in a breakpoint table, which is why the
+    categorical numbers are high. Fough et al. show it directly: same evaluation, 18.5% with a Hough
+    transform at 4.42 mm error against 99.0% with thresholding at 1.18 mm
+-   We classify from a fixed crop, never locate the boundary, and in **27.5% of crops the boundary is
+    not in the image at all**
+-   Ours is two-class against a 63.4% baseline; theirs are three-class, on different datasets
+-   Not a like-for-like win. Classical texture features reach the same range as published detectors on
+    a harder input, and our diameter error is the weak part
+:::
+
+------------------------------------------------------------------------
+
 ### Conclusion
 
 ::: {style="font-size: 0.65em;"}
 -   An SVM with an RBF kernel classifies resistant against susceptible at 93.2% on 45 plates it never saw, against a 63.4% baseline.
 -   We split by plate rather than by ROI so the model cannot score well by recognising the plate instead of the zone.
--   No single feature family carries the model. Dropping all 1024 LBP columns costs 1.3 points.
--   Selection kept all 1220 features, and 200 features still reach 90.4%.
+-   LBP is the one family that carries real weight: dropping all 512 LBP columns costs 1.8 points. Haralick, box counting and chain code cost nothing measurable.
+-   Selection kept all 674 columns, and 200 columns still reach 91.5%.
 -   Applying the learned cutoffs to the recorded diameters reaches 99.8%, so most of the remaining error is in measuring the zone, not in the labels or the cutoffs.
--   The antibiotic is worth 4.3 points on its own, so part of the label is not in the image.
+-   The antibiotic is worth 5.0 points on its own, so part of the label is not in the image.
 -   PSNR falls after restoration because of histogram equalization, so we judge preprocessing by the classifier instead.
 :::
 
@@ -435,7 +476,7 @@ Keep only the best `k` features by ANOVA F, for `k` from 10 to 1220. The ranking
 
 ::: {style="font-size: 0.65em;"}
 -   412 of 3600 ROIs are unused: 358 need manual verification and the rest are labeled `not read`. Labeling them would add about 11% more data.
--   The dataset provides fields we do not use yet. The antibiotic alone is worth 4.3 points, so other non-image fields may also help.
+-   The dataset provides fields we do not use yet. The antibiotic alone is worth 5.0 points, so other non-image fields may also help.
 -   Oversampling the 84 `intermediate` ROIs, for example with SMOTE, may make the three-class problem workable instead of dropping the class.
 -   Crop each ROI around the detected disk instead of a fixed 4 x 4 grid. 27.5% of zones are wider than the ROI can hold.
 -   Mask the plate rim and glare before thresholding, which is where segmentation fails.
@@ -452,6 +493,12 @@ Keep only the best `k` features by ANOVA F, for `k` from 10 to 1220. The ranking
 \[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
 
 \[3\] FBCNN: Jiang, J., Zhang, K., and Timofte, R. “Towards Flexible Blind JPEG Artifacts Removal,” ICCV. 2021. https://github.com/jiaxi-jiang/FBCNN
+
+\[4\] Ciftci, F., Erarslan, A., and Rahebi, J., “Automated detection, quantification and clinical interpretation of inhibition zones using YOLO11n,” Frontiers in Microbiology. 2026. https://doi.org/10.3389/fmicb.2026.1810754
+
+\[5\] Fough, F., Zhao, Y., Kannan, S., Salimi, P., and Fough, N., “Automated Disk Diffusion Antimicrobial Susceptibility Testing: A Comparative Framework Using Deep Learning, Image Processing, and OCR-Based Analysis,” IEEE MetroSea, pp. 246-251. 2026. https://eprints.gla.ac.uk/393430/
+
+\[6\] Nguyen, H. B., Phan, T. L., Ung, T. T., and Nguyen, T. K. L., “Disc Diffusion Reader: an AI-powered potential solution to combat antibiotic resistance in developing countries,” J Infect Dev Ctries 19(5):699-711. 2025. https://doi.org/10.3855/jidc.21108
 :::
 
 ## AI Acknowledgement
