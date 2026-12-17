@@ -190,8 +190,29 @@ def lbp(image):
             codes[i-1,j-1] = sum((2 ** np.arange(8)) * binary)
     return codes.astype(int)
 
+def faster_lbp(image):
+    """Claude Sonnet 5.5 faster version of my LBP"""
+    if len(image.shape) == 3:
+        image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    height, width = image.shape[:2]
+
+    # The center pixels: every pixel except the 1-pixel border.
+    center = image[1:height-1, 1:width-1]
+
+    # (row offset, column offset) of each neighbor, in the order of the weights 1, 2, 4, ..., 128.
+    offsets = [(0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1), (1, 0), (1, 1)]
+
+    codes = np.zeros(center.shape, dtype=int)
+    for weight_index, (row_offset, col_offset) in enumerate(offsets):
+        # Shift the image so that each center pixel lines up with its neighbor.
+        neighbor = image[1 + row_offset : height - 1 + row_offset,
+                         1 + col_offset : width - 1 + col_offset]
+        # Add 2**weight_index wherever the neighbor is >= the center pixel.
+        codes += (neighbor >= center) * (2 ** weight_index)
+    return codes
+
 def lbp_features(image):
-    codes = lbp(image)
+    codes = faster_lbp(image) # Claude's faster_lbp
     counts, _ = np.histogram(codes, bins=256, range=(0,256))
     hist = counts / codes.size
     return {f"lbp_{i}": val for i, val in enumerate(hist)}

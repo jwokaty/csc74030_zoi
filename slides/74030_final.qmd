@@ -1,5 +1,5 @@
 ---
-title: "Using Computer Vision Features to Evaluate the Zone of Inhibition"
+title: "Engineering Features to Evaluate the Zone of Inhibition"
 subtitle: "CUNY Graduate Center"
 author: "Andres Wokaty and Tamoghna Chakraborty"
 format:
@@ -10,44 +10,49 @@ format:
 editor: visual
 ---
 
-### Background
-
-:::::: columns
-:::: {.column width="50%"}
-::: {style="font-size: 0.8em;"}
-Gram negative bacteria, like E. coli, have a strong barrier that makes them resistant to antibiotics. A common two-step process first evaluates the minimal inhibitory concentrations (MICs) that depict inhibition of bacterial growth and can be used to classify a specimen as susceptible (responsive to treatment), resistant, or intermediate (treatment is less certain) \[1\]. Resistance is confirmed via a secondary diagnostic \[1\]. Kirby-Bauer disk diffusion is a common method used to initially screen for resistance; however, "reading and interpretation" are difficult to reproduce \[1\].
-:::
-::::
-
-::: {.column width="50%"}
-![](project/csc74030_zoi/slides/final/plate.png){width="500"}
-:::
-::::::
-
-::: {style="font-size: 0.5em;"}
-\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
-:::
-
-------------------------------------------------------------------------
-
 ### Abstract
 
 ::: {style="font-size: 0.65em;"}
-This project aims to develop a system to classify antibiotic resistance observed on agar plates depicting the zones of inhibition of bacteria to antibiotics labeled by disks. The system employs computer vision techniques, such as chain codee, box counting, Haralick features, Local Binary Pattern (LBP), and image pyramids, to process regions of interest of images taken by a SIRweb/SIRscan system into features. It also uses an agent to extract the ground truth labels, antibiotics, diameters, and ranges from dataset images and files. An SVM is trained to analyze the zones of inhibition to classify images by resistance.
+The threat of antimicrobial resistance necessitates the development of diagnostics methods. Our work aims to develop a system to classify antibiotic resistance observed on agar plates depicting the zones of inhibition of bacteria surrounding disks treated with antibiotics. We create two image datasets created from cropped regions of interest (ROI) of SIRweb/SIRscan images: a high-quality denoised dataset and an augmented dataset with images altered by computer vision techniques add noise mixed in high-quality images. The system uses computer vision techniques to engineer features representing the augmented dataset. An agent is prompted to extract ground truth labels, including antibiotic names, zone of inhibition diameters, and resistance ranges from the original dataset and files that may be used with both the high-quality and augmented datasets. Finally, we train an SVM with an RBF kernel on the augmented dataset to classify the zone of inhibition of an ROI.
 :::
 
-### Significance
+:::::: columns
+:::: {.column width="65%"}
+#### Significance
 
 ::: {style="font-size: 0.65em;"}
+-   An SVM with an RBF kernel capable of classifying inhibition zones by resistance.
 -   This project contributes a denoised region of interest dataset and an augmented region of interest dataset, both with ground truth labels.
 -   The system has the potential to validate SIRscan/SIRweb readings.
 -   Demonstrates the effectiveness and reliability of using computer vision techniques with a trained SVM for diagnostics.
 :::
+::::
+:::: {.column width="35%"}
+![](project/csc74030_zoi/slides/final/plate.png){width="500"}
+::::
+::::::
+::: {style="font-size: 0.5em;"}
+\[1\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+:::
 
+------------------------------------------------------------------------
+
+### Background
+
+:::::: columns
+:::: {.column width="55%"}
+::: {style="font-size: 0.8em;"}
+With the growing threat of antimicrobial resistance (AMR), new diagnostics for antimicrobial susceptibility testing (AST) are needed. Gram negative bacteria, like Escherichia coli, have a strong barrier that resists antibiotic treatment. A commonly used method for AST is Kirby-Bauer disk diffusion. The method measures the diameter of the clear area surrounding and treated by an antibiotic disk on a bacteria-inoculated plate. The diameter is evaluated in reference to established breakpoints that determine if the specimen is susceptible or resistant to treatment, or if treatment effect cannot be determined, in which case it is labeled as intermediate. These results can be used to guide clinical treatment of the bacteria; however, the inhibition zone can be difficult to evaluate due to human variability, especially when measurements are close to breakpoints [1, 2]. 
+:::
+::::
+
+::: {.column width="45%"}
 ![](project/csc74030_zoi/slides/final/roi.png)
+:::
+::::::
 
 ::: {style="font-size: 0.5em;"}
-\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+\[1\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
 :::
 
 ------------------------------------------------------------------------
@@ -71,7 +76,7 @@ We have 225 1024 x 1024 inoculated plates with 16 antibiotics disks that may hav
 ![](project/csc74030_zoi/slides/final/classes.png){fig-align="center"}
 
 ::: {style="font-size: 0.5em;"}
-\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+\[1\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
 :::
 
 ------------------------------------------------------------------------
@@ -99,7 +104,7 @@ We modify a set of whole slide images to simulate real world problems. We use 13
 ![](project/csc74030_zoi/slides/final/distortions.png){fig-align="center"}
 
 ::: {style="font-size: 0.5em;"}
-\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+\[1\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
 :::
 
 ------------------------------------------------------------------------
@@ -107,13 +112,13 @@ We modify a set of whole slide images to simulate real world problems. We use 13
 ### Image Filtering and Enhancement
 
 ::: {style="font-size: 0.65em;"}
-We evaluate for impulse noise and reduce by median filter. We also sharpen and apply histogram equalization to improve contrast. Although we improve the images, they are still affected by distortions.
+We evaluate for impulse noise and reduce by median filter. We also sharpen and apply histogram equalization to improve contrast if saturation is above 50%. Although we improve the images, they are still affected by distortions.
 :::
 
 ![](project/csc74030_zoi/slides/final/s2_restoration_all.png){fig-align="center"}
 
 ::: {style="font-size: 0.5em;"}
-\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+\[1\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
 :::
 
 ------------------------------------------------------------------------
@@ -123,7 +128,7 @@ We evaluate for impulse noise and reduce by median filter. We also sharpen and a
 ![](project/csc74030_zoi/slides/final/s2_quality_metrics.png)
 
 ::: {style="font-size: 0.65em;"}
--   Equalisation is the last step for every image, so every restored histogram is flattened and spread
+-   Equalisation is the last step for every image, so every restored histogram is flattened and spread if saturation is greater than 50%
 -   **PSNR falls even when the image is easier to segment** because it measures absolute pixel differences and equalisation deliberately moves them
 -   On the far right, intensity separates the types of augmentations
 :::
@@ -180,7 +185,7 @@ Note: To use with pyramid features, we scale the projections to 32 bins.
 ::::::
 
 ::: {style="font-size: 0.5em;"}
-\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+\[1\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
 :::
 
 ------------------------------------------------------------------------
@@ -206,7 +211,7 @@ We also add Haralick features with 4 directions and `d=1` and a simple Local Bin
 ::::::
 
 ::: {style="font-size: 0.5em;"}
-\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+\[1\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
 :::
 
 ------------------------------------------------------------------------
@@ -222,7 +227,7 @@ The three mean LBP histograms look identical; the difference plot shows the sign
 :::
 
 ::: {style="font-size: 0.5em;"}
-\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+\[1\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
 :::
 
 ------------------------------------------------------------------------
@@ -236,7 +241,7 @@ We use all the features created with a Gaussian pyramid where the maximum number
 ![](project/csc74030_zoi/slides/final/pyramid.png)
 
 ::: {style="font-size: 0.5em;"}
-\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+\[1\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
 :::
 
 ------------------------------------------------------------------------
@@ -267,26 +272,24 @@ We use all the features created with a Gaussian pyramid where the maximum number
 ::::::: columns
 :::: {.column width="46%"}
 ::: {style="font-size: 0.58em;"}
-| removed from the full set   | CV    | cost     |
-|-----------------------------|-------|----------|
-| nothing, all 674            | 92.2% |          |
-| LBP (512)                   | 90.5% | **-1.7** |
-| horizontal projection (64)  | 91.2% | **-1.0** |
-| vertical projection (64)    | 91.5% | **-0.7** |
-| Haralick (10)               | 92.4% | +0.2     |
-| box counting (2)            | 92.2% | 0.0      |
-| chain code (16)             | 92.3% | +0.1     |
+| removed from the full set  | CV    | cost     |
+|----------------------------|-------|----------|
+| nothing, all 674           | 92.2% |          |
+| LBP (512)                  | 90.5% | **-1.7** |
+| horizontal projection (64) | 91.2% | **-1.0** |
+| vertical projection (64)   | 91.5% | **-0.7** |
+| Haralick (10)              | 92.4% | +0.2     |
+| box counting (2)           | 92.2% | 0.0      |
+| chain code (16)            | 92.3% | +0.1     |
 :::
 ::::
 
 :::: {.column width="54%"}
 ::: {style="font-size: 0.6em;"}
 -   RBF SVM throughout, cross-validated on the **180 training plates only**. Baseline 64.3%
--   Read the **leave-one-out** column, not each family alone. Every family clears the baseline on
-    its own because the signal is strong, which says nothing about whether it is needed
+-   Read the **leave-one-out** column, not each family alone. Every family clears the baseline on its own because the signal is strong, which says nothing about whether it is needed
 -   **Four earn their place:** LBP, both projections, areas
--   **Three contribute nothing measurable:** Haralick, box counting, chain code. Removing Haralick
-    is fractionally better on both splits
+-   **Three contribute nothing measurable:** Haralick, box counting, chain code. Removing Haralick is fractionally better on both splits
 -   We keep them because the cost is zero and they are part of the method, not because they help
 -   Both pyramid levels together, 92.2%, beat either alone, 91.6% and 91.4%
 :::
@@ -420,12 +423,9 @@ Zero the two lowest bit planes with `image & 0b11111100`, then recompute edges o
 | 3              | 0.818           | 0.9968            |
 | 4              | 0.674           | 0.9863            |
 
--   **Gradients survive.** Mean Sobel error 3.56 against a mean magnitude of 100, and Canny still
-    finds 93.9% of the original edge pixels
--   **Haralick cannot change at all.** The GLCM quantises with `image // 16`, keeping only the top
-    four bits, so the invariance holds by construction
--   **LBP is the one family that moves**, because it records the sign of neighbour minus centre and
-    the low bits decide that in near-flat regions, 13.1% of pixels
+-   **Gradients survive.** Mean Sobel error 3.56 against a mean magnitude of 100, and Canny still finds 93.9% of the original edge pixels
+-   **Haralick cannot change at all.** The GLCM quantises with `image // 16`, keeping only the top four bits, so the invariance holds by construction
+-   **LBP is the one family that moves**, because it records the sign of neighbour minus centre and the low bits decide that in near-flat regions, 13.1% of pixels
 :::
 ::::
 ::::::
@@ -436,24 +436,20 @@ Zero the two lowest bit planes with `image & 0b11111100`, then recompute edges o
 
 ::: {style="font-size: 0.55em;"}
 | system | input | finds zone | measures mm | S/I/R | diameter error |
-|--------|-------|------------|-------------|-------|----------------|
+|------------|------------|------------|------------|------------|------------|
 | Ciftci et al. 2026, YOLO11n \[4\] | whole plate | yes | yes | 94.2% | MAE 0.42 mm |
 | Fough et al. 2026, classical + OCR \[5\] | whole plate | yes | yes | 99.0% | MAE 1.18 mm |
 | Fough et al. 2026, Mask R-CNN \[5\] | whole plate | yes | yes | 84.7% | MAE 0.76 mm |
 | Fough et al. 2026, Hough transform \[5\] | whole plate | yes | yes | 18.5% | MAE 4.42 mm |
-| Nguyen et al. 2025, Faster R-CNN \[6\] | whole plate | yes | yes | not reported | 89.5% tech. agreement |
+| Nguyen et al. 2025, Faster R-CNN \[2\] | whole plate | yes | yes | not reported | 89.5% tech. agreement |
 | **ours, RBF SVM on texture features** | **256 px crop** | **no** | **no** | **93.2%** | MAE 2.80 mm |
 :::
 
 ::: {style="font-size: 0.6em;"}
--   Those systems **detect and measure**, then look S/I/R up in a breakpoint table, which is why the
-    categorical numbers are high. Fough et al. show it directly: same evaluation, 18.5% with a Hough
-    transform at 4.42 mm error against 99.0% with thresholding at 1.18 mm
--   We classify from a fixed crop, never locate the boundary, and in **27.5% of crops the boundary is
-    not in the image at all**
+-   Those systems **detect and measure**, then look S/I/R up in a breakpoint table, which is why the categorical numbers are high. Fough et al. show it directly: same evaluation, 18.5% with a Hough transform at 4.42 mm error against 99.0% with thresholding at 1.18 mm
+-   We classify from a fixed crop, never locate the boundary, and in **27.5% of crops the boundary is not in the image at all**
 -   Ours is two-class against a 63.4% baseline; theirs are three-class, on different datasets
--   Not a like-for-like win. Classical texture features reach the same range as published detectors on
-    a harder input, and our diameter error is the weak part
+-   Not a like-for-like win. Classical texture features reach the same range as published detectors on a harder input, and our diameter error is the weak part
 :::
 
 ------------------------------------------------------------------------
@@ -488,17 +484,19 @@ Zero the two lowest bit planes with `image & 0b11111100`, then recompute edges o
 ## References
 
 ::: {style="font-size: 0.65em;"}
-\[1\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “Image dataset of disk diffusion assay scanned with the SIRscan system”, Dryad. 2024. https://doi.org/10.5061/dryad.5dv41nsfj
+[1] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24 
 
-\[2\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
+[2] Nguyen, H. B., Phan, T. L., Ung, T. T., and Nguyen, T. K. L., “Disc Diffusion Reader: an AI-powered potential solution to combat antibiotic resistance in developing countries,” J Infect Dev Ctries 19(5): 699-711. 2025. https://doi.org/10.3855/jidc.21108 
 
-\[3\] FBCNN: Jiang, J., Zhang, K., and Timofte, R. “Towards Flexible Blind JPEG Artifacts Removal,” ICCV. 2021. https://github.com/jiaxi-jiang/FBCNN
+[3] C. A. Alonso, C. Domínguez, J. Heras, E. Mata, V. Pascual, C. Torres, and M. Zarazaga, "AntibiogramJ: A tool for analysing images from disk diffusion tests", Computer Methods and Programs in Biomedicine, 143: 159-169, May 2017 
 
-\[4\] Ciftci, F., Erarslan, A., and Rahebi, J., “Automated detection, quantification and clinical interpretation of inhibition zones using YOLO11n,” Frontiers in Microbiology. 2026. https://doi.org/10.3389/fmicb.2026.1810754
+[4] Ciftci, F., Erarslan, A., and Rahebi, J., “Automated detection, quantification and clinical interpretation of inhibition zones usingYOLO11n,” Frontiers in Microbiology. 2026. https://doi.org/10.3389/fmicb.2026.1810754 
 
-\[5\] Fough, F., Zhao, Y., Kannan, S., Salimi, P., and Fough, N., “Automated Disk Diffusion Antimicrobial Susceptibility Testing: A Comparative Framework Using Deep Learning, Image Processing, and OCR-Based Analysis,” IEEE MetroSea, pp. 246-251. 2026. https://eprints.gla.ac.uk/393430/
+[5] Fough, F., Zhao, Y., Kannan, S., Salimi, P., and Fough, N., “Automated Disk Diffusion Antimicrobial Susceptibility Testing: A Comparative Framework Using Deep Learning, Image Processing, and OCR-Based Analysis,” IEEE MetroSea, pp. 246-251. 2026. https://eprints.gla.ac.uk/393430/  
 
-\[6\] Nguyen, H. B., Phan, T. L., Ung, T. T., and Nguyen, T. K. L., “Disc Diffusion Reader: an AI-powered potential solution to combat antibiotic resistance in developing countries,” J Infect Dev Ctries 19(5):699-711. 2025. https://doi.org/10.3855/jidc.21108
+[6] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “Image dataset of disk diffusion assay scanned with the SIRscan system”, Dryad. 2024. https://doi.org/10.5061/dryad.5dv41nsfj  
+
+[7] FBCNN: Jiang, J., Zhang, K., and Timofte, R. “Towards Flexible Blind JPEG Artifacts Removal,” ICCV. 2021. https://github.com/jiaxi-jiang/FBCNN 
 :::
 
 ## AI Acknowledgement
