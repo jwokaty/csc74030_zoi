@@ -71,11 +71,23 @@ Our pipeline consists of data preparation, processing, generation augmented ROIs
 
 ### Dataset
 
+:::::: columns
+:::: {.column width="58%"}
 ::: {style="font-size: 0.65em;"}
 We have 225 1024 x 1024 inoculated plates with 16 antibiotics disks that may have zones of inhibition. At the time of our experiment, there are 3242 (3600) labeled regions of interest (ROI). We divide each plate into 16 ROIs. 358 ROIs are dropped that need manual verification. ROIs labeled `not read` are also dropped. The 3188 remaining ROIs have three classes of resistance: susceptible, resistant, and intermediate. The diameter class ranges from 6 to 42.
 :::
+::::
 
-![](project/csc74030_zoi/slides/final/classes.png){fig-align="center"}
+:::: {.column width="42%"}
+![](project/csc74030_zoi/slides/final/sirscan.png)
+
+::: {style="font-size: 0.5em;"}
+The SIRscan system, which scanned the plates and produced the readings used as labels. Image: i2a Diagnostics.
+:::
+::::
+::::::
+
+![](project/csc74030_zoi/slides/final/classes.png){fig-align="center" width="600"}
 
 ::: {style="font-size: 0.5em;"}
 \[1\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A., “GPT-4 based AI agents - the new expert system for detection of antimicrobial resistance mechanisms?” Journal of Clinical Microbiology. 2024. https://doi.org/10.1128/jcm.00689-24
