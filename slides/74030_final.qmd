@@ -47,7 +47,7 @@ With the growing threat of antimicrobial resistance (AMR), new diagnostics for a
 ::::
 
 ::: {.column width="45%"}
-![](project/csc74030_zoi/slides/final/roi.png)
+![](project/csc74030_zoi/slides/final/fig1_roi_three_classes.png)
 :::
 ::::::
 
@@ -161,7 +161,7 @@ Note: `get_binary_image` uses `threshold_multiotsu` but could also use a global 
 ::::::
 
 ::: {style="font-size: 0.5em;"}
-2.  Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
+\[6\] Giske, C. G., Bressan, M., Fiechter, F., Hinic, V., Mancini, S., Nolte, O., & Egli, A. (2024). Image dataset of disk diffusion assay scanned with the SIRscan system \[Dataset\]. Dryad. <https://doi.org/10.5061/dryad.5dv41nsfj>
 :::
 
 ------------------------------------------------------------------------
@@ -267,11 +267,11 @@ We use all the features created with a Gaussian pyramid where the maximum number
 
 ### Which Features Earn Their Place
 
-![](project/csc74030_zoi/slides/final/s8_slide_ablation_rbf.png){fig-align="center"}
-
 ::::::: columns
-:::: {.column width="46%"}
+:::: {.column width="48%"}
 ::: {style="font-size: 0.58em;"}
+**Step 1. Seven families, 674 columns.** Cross-validated on the 180 training plates only.
+
 | removed from the full set  | CV    | cost     |
 |----------------------------|-------|----------|
 | nothing, all 674           | 92.2% |          |
@@ -281,17 +281,33 @@ We use all the features created with a Gaussian pyramid where the maximum number
 | Haralick (10)              | 92.4% | +0.2     |
 | box counting (2)           | 92.2% | 0.0      |
 | chain code (16)            | 92.3% | +0.1     |
+
+**Step 2. Drop the three that cost nothing.**
+
+| configuration        | CV    | held-out |
+|----------------------|-------|----------|
+| all 674              | 92.2% | 93.2%    |
+| **646, three gone**  | 92.3% | 93.2%    |
 :::
 ::::
 
-:::: {.column width="54%"}
+:::: {.column width="52%"}
 ::: {style="font-size: 0.6em;"}
--   RBF SVM throughout, cross-validated on the **180 training plates only**. Baseline 64.3%
--   Read the **leave-one-out** column, not each family alone. Every family clears the baseline on its own because the signal is strong, which says nothing about whether it is needed
+-   Read the **leave-one-out** column, not each family alone. Every family clears the 64.3% baseline on its own, which says nothing about whether it is needed
 -   **Four earn their place:** LBP, both projections, areas
--   **Three contribute nothing measurable:** Haralick, box counting, chain code. Removing Haralick is fractionally better on both splits
--   We keep them because the cost is zero and they are part of the method, not because they help
--   Both pyramid levels together, 92.2%, beat either alone, 91.6% and 91.4%
+-   **Three contribute nothing measurable:** Haralick, box counting, chain code. Selection also takes **0 of 10 Haralick** and **0 of 16 chain code** columns
+-   Removing them costs **no accuracy** and makes feature extraction **114x faster**, 1010.63 ms to 8.90 ms per ROI, because all three are per-pixel Python loops while the rest are vectorized
+-   **Everything from here uses 646 columns:** 323 per pyramid level, being 256 LBP, 32 horizontal and 32 vertical projection bins, and 3 shape measures
+
+**Ablation of what remains, 646 columns**
+
+| removed               | CV    | cost     |
+|-----------------------|-------|----------|
+| nothing, all 646      | 91.8% |          |
+| LBP (512)             | 89.2% | **-2.6** |
+| horizontal proj. (64) | 90.8% | **-0.9** |
+| vertical proj. (64)   | 91.1% | **-0.7** |
+| areas (6)             | 91.7% | -0.1     |
 :::
 ::::
 :::::::
@@ -300,66 +316,74 @@ We use all the features created with a Gaussian pyramid where the maximum number
 
 ### How Many Features Does the Model Need
 
-:::::: columns
-::: {.column width="56%"}
-![](project/csc74030_zoi/slides/final/s7_selection_curve.png)
+::: {style="font-size: 0.65em;"}
+Keep only the best `k` columns by ANOVA F, for `k` from 10 to 646. The ranking sits **inside the pipeline**, refitted on every training fold, so it never sees the fold it scores.
 :::
 
-:::: {.column width="44%"}
+::::::: columns
+:::: {.column width="42%"}
 ::: {style="font-size: 0.65em;"}
-Keep only the best `k` columns by ANOVA F, for `k` from 10 to 674. The ranking sits **inside the pipeline**, refitted on every training fold, so it never sees the fold it scores.
-
-| kept | CV accuracy |     | kept    | CV accuracy |
-|------|-------------|-----|---------|-------------|
-| 10   | 85.9%       |     | 200     | 91.3%       |
-| 20   | 86.6%       |     | 400     | 91.8%       |
-| 50   | 86.9%       |     | **674** | **92.2%**   |
-| 100  | 89.2%       |     |         |             |
-
--   Accuracy never turns over, so selection keeps everything
--   An RBF SVM is not damaged by weak columns: they barely move the kernel distance
--   **200 columns reach 91.3%**, within 0.9 of the full set, using under a third of them
--   Selection takes **0 of 10 Haralick** and **0 of 16 chain code** columns
+| kept | CV accuracy |
+|------|-------------|
+| 10   | 85.2%       |
+| 20   | 86.9%       |
+| 50   | 87.4%       |
+| 100  | 89.6%       |
+| 200  | 91.5%       |
+| 400  | 91.5%       |
+| **646** | **91.8%** |
 :::
 ::::
-::::::
+
+:::: {.column width="58%"}
+::: {style="font-size: 0.65em;"}
+-   Accuracy never turns over, so selection keeps everything
+-   An RBF SVM is not damaged by weak columns: they barely move the kernel distance
+-   **200 columns reach 91.5%**, within 0.3 of the full set, using under a third of them
+-   Of those 200, the projections survive best per column: **43 of 64** horizontal and **46 of 64** vertical, against only **107 of 512** LBP
+:::
+::::
+:::::::
 
 ------------------------------------------------------------------------
 
 ### Results on Plate ROIs Not Seen Previously by the Model
 
-![](project/csc74030_zoi/slides/final/s7_results.png){fig-align="center" width="1010"}
+![](project/csc74030_zoi/slides/final/s7_results_646.png){fig-align="center" width="1010"}
 
 ::::::::: columns
-:::: {.column width="46%"}
+:::: {.column width="40%"}
 ::: {style="font-size: 0.65em;"}
 **636 ROIs, 45 held-out plates**
 
 | model        | accuracy  | macro-F1  |
 |--------------|-----------|-----------|
 | baseline     | 63.4%     | 0.388     |
-| **SVM, RBF** | **93.2%** | **0.928** |
-| two-stage    | 93.2%     | 0.929     |
+| **SVM, RBF** | **94.3%** | **0.940** |
+| two-stage    | 92.5%     | 0.921     |
 | oracle       | 99.8%     | 0.998     |
 :::
 ::::
 
 :::: {.column width="28%"}
 ::: {style="font-size: 0.65em;"}
-**Diameter regression**, cross-validated
+**Diameter regression**
 
 |                     | mm    |
 |---------------------|-------|
-| MAE                 | 3.05  |
+| MAE, cross-val      | 3.08  |
+| MAE, held-out       | 2.81  |
 | predicting the mean | 7.70  |
-| $R^2$               | 0.806 |
+| $R^2$               | 0.791 |
 :::
 ::::
 
-:::: {.column width="26%"}
-::: {style="font-size: 0.65em;"}
--   Chosen on training plates: RBF 92.2%, linear 86.2%
--   Selection kept all 674, so those two bars coincide
+:::: {.column width="32%"}
+::: {style="font-size: 0.62em;"}
+-   Chosen on training plates: RBF 91.8%, linear 85.2%
+-   36 errors in 636
+-   **Errors sit at the breakpoints:** 14.2% between 16 and 22 mm, 0.0% above 29 mm, 1.5% at 6 mm
+-   Oracle uses the recorded diameter, no image, so the 5.5 point gap is measurement error
 :::
 ::::
 :::::::::
@@ -368,18 +392,10 @@ Keep only the best `k` columns by ANOVA F, for `k` from 10 to 674. The ranking s
 
 ### Effect of Adding an Antibiotic Text Feature
 
-::::: columns
-::: {.column width="31%"}
-![](project/csc74030_zoi/slides/final/s7_antibiotic_gain.png)
-:::
-
-::: {.column width="69%"}
-![](project/csc74030_zoi/slides/final/s7_breakpoints.png)
-:::
-:::::
+![](project/csc74030_zoi/slides/final/s7_breakpoints.png){fig-align="center" width="900"}
 
 ::: {style="font-size: 0.65em;"}
--   Antibiotic added as a one-hot block: 86.2% to 90.7%, **+4.5 points** that are metadata, not pixels
+-   Antibiotic added as a one-hot block: 85.2% to 89.8%, **+4.6 points** that are metadata, not pixels
 -   Learned cutoffs span 6 to 27 mm, median 20 mm
 -   One global cutoff would be wrong for most drugs, so the second stage looks it up per antibiotic
 :::
@@ -388,47 +404,108 @@ Keep only the best `k` columns by ANOVA F, for `k` from 10 to 674. The ranking s
 
 ### Where the Model Fails and Why
 
-![](project/csc74030_zoi/slides/final/s7_residuals.png)
-
+::::::: columns
+:::: {.column width="46%"}
 ::: {style="font-size: 0.65em;"}
--   Residuals centred, so no overall bias
--   At 6 mm it can only over-predict
--   Above 35 mm it under-predicts
+**Error rate by recorded diameter**, held-out
+
+| diameter   | n   | errors | rate      |
+|------------|-----|--------|-----------|
+| 6 mm       | 130 | 2      | 1.5%      |
+| 7 - 15 mm  | 66  | 7      | 10.6%     |
+| **16 - 22 mm** | 148 | 21 | **14.2%** |
+| 23 - 28 mm | 146 | 6      | 4.1%      |
+| 29 - 45 mm | 146 | 0      | **0.0%**  |
+:::
+::::
+
+:::: {.column width="54%"}
+::: {style="font-size: 0.62em;"}
+-   **21 of the 36 errors** fall in one band holding 23% of the data, because 16 to 22 mm is where diameters sit closest to the breakpoints
+-   Zero errors above 29 mm and almost none at 6 mm: the extremes are unambiguous
+-   At 6 mm the regression can only over-predict, and 561 ROIs sit there, 560 of them resistant
 -   ROI covers about 27.8 mm at 9.2 px per mm, and **27.5% of zones are wider than that**, so the mask is truncated and every area feature saturates
+-   Excluding the 6 mm cases, the error rate on the remaining 506 held-out ROIs is **6.7%**
 
 **Next**
 
--   Crop around the detected disk, not a fixed grid
+-   Crop around the detected disk, limited to each disk's share of the plate
 -   Mask the plate rim before thresholding
 -   Replace learned cutoffs with published breakpoints
 :::
+::::
+:::::::
 
 ------------------------------------------------------------------------
 
 ### Removing the Two Least Significant Bit Planes
 
-:::::: columns
-::: {.column width="62%"}
-![](project/csc74030_zoi/slides/final/s8_bitplanes.png){fig-align="center"}
-:::
+::::::: columns
+:::: {.column width="48%"}
+::: {style="font-size: 0.58em;"}
+Zero the lowest bit planes with `image & 0b11111100`, recompute descriptors on 240 ROIs, then refit the model.
 
-:::: {.column width="38%"}
-::: {style="font-size: 0.6em;"}
-Zero the two lowest bit planes with `image & 0b11111100`, then recompute edges on 240 ROIs.
+| planes removed | Canny agreement | Sobel corr. |
+|----------------|-----------------|-------------|
+| 1              | 0.952           | 0.9999      |
+| **2**          | **0.895**       | **0.9993**  |
+| 3              | 0.821           | 0.9969      |
+| 4              | 0.680           | 0.9868      |
 
-| planes removed | Canny agreement | Sobel correlation |
-|----------------|-----------------|-------------------|
-| 1              | 0.950           | 0.9999            |
-| **2**          | **0.896**       | **0.9993**        |
-| 3              | 0.818           | 0.9968            |
-| 4              | 0.674           | 0.9863            |
+**End to end**, held-out, baseline 94.3%
 
--   **Gradients survive.** Mean Sobel error 3.56 against a mean magnitude of 100, and Canny still finds 93.9% of the original edge pixels
--   **Haralick cannot change at all.** The GLCM quantises with `image // 16`, keeping only the top four bits, so the invariance holds by construction
--   **LBP is the one family that moves**, because it records the sign of neighbour minus centre and the low bits decide that in near-flat regions, 13.1% of pixels
+| removed  | held-out | cost     |
+|----------|----------|----------|
+| 1 lowest | 94.0%    | -0.3     |
+| **2 lowest** | **93.7%** | **-0.6** |
+| 4 lowest | 93.1%    | -1.3     |
 :::
 ::::
-::::::
+
+:::: {.column width="52%"}
+::: {style="font-size: 0.6em;"}
+-   **Gradients survive.** Mean Sobel error 3.56 against a mean magnitude of 100, and Canny still finds 93.9% of the original edge pixels
+-   **Haralick cannot change at all.** The GLCM quantizes with `image // 16`, keeping only the top four bits, so the invariance holds by construction
+-   **LBP is the one family that moves**, L1 distance 0.348, because it records the sign of neighbour minus centre and the low bits decide that in near-flat regions
+-   **End to end it costs 0.6 points**, smaller than the run-to-run variation from the unseeded salt-and-pepper noise
+
+**Removing exactly one plane**, held-out
+
+| plane | 0 | 4 | 5 | 6 | 7 |
+|-------|---|---|---|---|---|
+| cost  | -0.3 | +0.2 | **-2.5** | **-3.6** | -1.7 |
+
+-   Planes **5 and 6 matter more than plane 7**. Plane 7 only separates the bright paper disk, while 5 and 6 carry the mid-tone contrast between the clear zone and the lawn
+:::
+::::
+:::::::
+
+------------------------------------------------------------------------
+
+### What Did Not Work
+
+::::::: columns
+:::: {.column width="52%"}
+![](project/csc74030_zoi/slides/final/s9_plate_vs_roi_projection.png)
+::::
+
+:::: {.column width="48%"}
+::: {style="font-size: 0.6em;"}
+Three experiments, none improved the model, and all three fail for the same reason.
+
+| experiment | held-out effect |
+|------------|-----------------|
+| whole-plate features | **-1.6** with 70 columns, -3.0 with 674 |
+| bit plane removal | **-0.6**, no single plane helped |
+| geometric measurement | **+0.0** as a feature, 83.3% alone |
+
+-   **Whole-plate projections are grid structure.** Four humps, one per column of disks, the same shape on every plate, so identical values attach to all 16 ROIs while their labels differ
+-   **A Fough-style radial measurement** reaches only 6.38 mm MAE, and underestimates zones of 29 to 45 mm by **14.79 mm**: 3-class multi-Otsu needs all three materials in the crop, and a 40 mm zone in a 27.8 mm tile has no lawn in frame
+-   **A bigger crop cannot help either**, since the disks are 27.8 mm apart and a wider window imports the neighbours
+-   Our classifier works **because it does not need the boundary in frame.** Every measurement-based method does
+:::
+::::
+:::::::
 
 ------------------------------------------------------------------------
 
@@ -442,7 +519,7 @@ Zero the two lowest bit planes with `image & 0b11111100`, then recompute edges o
 | Fough et al. 2026, Mask R-CNN \[5\] | whole plate | yes | yes | 84.7% | MAE 0.76 mm |
 | Fough et al. 2026, Hough transform \[5\] | whole plate | yes | yes | 18.5% | MAE 4.42 mm |
 | Nguyen et al. 2025, Faster R-CNN \[2\] | whole plate | yes | yes | not reported | 89.5% tech. agreement |
-| **ours, RBF SVM on texture features** | **256 px crop** | **no** | **no** | **93.2%** | MAE 2.80 mm |
+| **ours, RBF SVM on texture features** | **256 px crop** | **no** | **no** | **94.3%** | MAE 2.81 mm |
 :::
 
 ::: {style="font-size: 0.6em;"}
@@ -457,12 +534,13 @@ Zero the two lowest bit planes with `image & 0b11111100`, then recompute edges o
 ### Conclusion
 
 ::: {style="font-size: 0.65em;"}
--   An SVM with an RBF kernel classifies resistant against susceptible at 93.2% on 45 plates it never saw, against a 63.4% baseline.
+-   An SVM with an RBF kernel classifies resistant against susceptible at **94.3%** on 45 plates it never saw, against a 63.4% baseline.
 -   We split by plate rather than by ROI so the model cannot score well by recognising the plate instead of the zone.
--   LBP is the one family that carries real weight: dropping all 512 LBP columns costs 1.7 points. Haralick, box counting and chain code cost nothing measurable.
--   Selection kept all 674 columns, and 200 columns still reach 91.3%.
--   Applying the learned cutoffs to the recorded diameters reaches 99.8%, so most of the remaining error is in measuring the zone, not in the labels or the cutoffs.
--   The antibiotic is worth 4.5 points on its own, so part of the label is not in the image.
+-   **Three of the seven feature families were removed at no cost**, leaving 646 columns and making feature extraction **114x faster**, 1010.63 ms to 8.90 ms per ROI.
+-   LBP is the family that carries real weight: dropping all 512 LBP columns costs 2.6 points. Selection kept all 646, and 200 columns still reach 91.5%.
+-   Applying the learned cutoffs to the recorded diameters reaches **99.8%**, so most of the remaining error is in measuring the zone, not in the labels or the cutoffs.
+-   **Errors concentrate at the breakpoints:** 14.2% between 16 and 22 mm, 0.0% above 29 mm.
+-   The antibiotic is worth 4.6 points on its own, so part of the label is not in the image.
 -   PSNR falls after restoration because of histogram equalization, so we judge preprocessing by the classifier instead.
 :::
 
@@ -472,11 +550,12 @@ Zero the two lowest bit planes with `image & 0b11111100`, then recompute edges o
 
 ::: {style="font-size: 0.65em;"}
 -   412 of 3600 ROIs are unused: 358 need manual verification and the rest are labeled `not read`. Labeling them would add about 11% more data.
--   The dataset provides fields we do not use yet. The antibiotic alone is worth 4.5 points, so other non-image fields may also help.
+-   The dataset provides fields we do not use yet. The antibiotic alone is worth 4.6 points, so other non-image fields may also help.
 -   Oversampling the 84 `intermediate` ROIs, for example with SMOTE, may make the three-class problem workable instead of dropping the class.
--   Crop each ROI around the detected disk instead of a fixed 4 x 4 grid. 27.5% of zones are wider than the ROI can hold.
+-   Crop each ROI around the detected disk, limited to that disk's own share of the plate. A larger square window cannot work, since the disks are only 27.8 mm apart.
 -   Mask the plate rim and glare before thresholding, which is where segmentation fails.
 -   Replace the learned cutoffs with the published breakpoints for each antibiotic.
+-   **Ensemble learning.** A measurement-based method and ours fail on different images: ours is unaffected by a zone running off the crop, a measurement is not. Combining them needs the code or weights of the published models, which are not released.
 :::
 
 ------------------------------------------------------------------------
