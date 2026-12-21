@@ -79,7 +79,7 @@ We have 225 1024 x 1024 inoculated plates with 16 antibiotics disks that may hav
 ::::
 
 :::: {.column width="42%"}
-![](project/csc74030_zoi/slides/final/SIRscan.png)
+![](project/csc74030_zoi/slides/final/sirscan.png)
 
 ::: {style="font-size: 0.5em;"}
 The SIRscan system, which scanned the plates and produced the readings used as labels. Image: i2a Diagnostics.
